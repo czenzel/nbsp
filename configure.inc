@@ -60,10 +60,9 @@ case $os in
         # use the defaults
 	;;
     NetBSD)
-	#CCWFLAGS="-Wall -Wno-char-subscripts -fno-strict-aliasing"
-	CCWFLAGS="-Wall"
+	CCWFLAGS="-Wall -fno-strict-aliasing"
 	# add the next ones to avoid spurious warnings about strncpy, etc
-	#CCWFLAGS="${CCWFLAGS} -Wno-stringop-overflow -Wno-stringop-truncation"
+	CCWFLAGS="${CCWFLAGS} -Wno-stringop-overflow -Wno-stringop-truncation"
 	#PREFIX=usr/pkg
         TCL_INCDIR="-I /usr/pkg/include"
         TCL_LIB="tcl86"

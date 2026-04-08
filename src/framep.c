@@ -677,7 +677,7 @@ static void cvt_to_lc(char *s){
   char *p = s;
 
   while(*p != '\0'){
-    *p = tolower(*p);
+    *p = tolower((unsigned char)*p);
     ++p;
   }
 }

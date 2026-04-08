@@ -285,7 +285,7 @@ static void tolower_text(char* s) {
   char *p;
 
   for(p=s; *p; ++p)
-    *p=tolower(*p);
+    *p=tolower((unsigned char)*p);
 }
 
 /* The derived parameters */

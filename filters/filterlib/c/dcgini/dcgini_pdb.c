@@ -129,7 +129,7 @@ void fill_nesdis_pdb(struct nesdis_pdb_st *npdb){
   struct tm tm;
 
   for(n = 0; n < NESDIS_WMOID_SIZE; ++n)
-    npdb->wmoid[n] = tolower(npdb->buffer[n]);
+    npdb->wmoid[n] = tolower((unsigned char)npdb->buffer[n]);
 
   npdb->wmoid[NESDIS_WMOID_SIZE] = '\0';
 

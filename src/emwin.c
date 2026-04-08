@@ -209,7 +209,7 @@ static int build_emwin_header(struct emwin_packet_st *ep){
   char fname_caps[EMWIN_HEADER_FNAMESIZE + 1];
 
   for(i = 0; i < EMWIN_HEADER_FNAMESIZE; ++i){
-    fname_caps[i] = toupper(ep->fname[i]);
+    fname_caps[i] = toupper((unsigned char)ep->fname[i]);
   }
   fname_caps[EMWIN_HEADER_FNAMESIZE] = '\0';
 

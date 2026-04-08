@@ -34,7 +34,7 @@ static int dcnids_verify_wmo_header(void *header){
 
   c = (char*)header;
   for(i = 1; i <= CTRLHDR_WMO_SIZE - 3; ++i){    
-    if(isprint(*c++) == 0)
+    if(isprint((unsigned char)*c++) == 0)
       goto end;
   }
 
@@ -57,7 +57,7 @@ static int dcnids_verify_awips_header(void *header){
   c = (char*)header;
   c += CTRLHDR_WMO_SIZE;
   for(i = 1; i <= WMO_AWIPS_SIZE; ++i){
-    if(isprint(*c++) == 0)
+    if(isprint((unsigned char)*c++) == 0)
       goto end;
   }
 

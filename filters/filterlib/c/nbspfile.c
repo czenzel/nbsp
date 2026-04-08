@@ -462,7 +462,7 @@ static int has_ccb(char *data) {
 
   int r = 1;
 
-  if(isalpha(data[0]))
+  if(isalpha((unsigned char)data[0]))
     r = 0;
 
   return(r);

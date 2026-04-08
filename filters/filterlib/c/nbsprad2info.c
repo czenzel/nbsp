@@ -165,7 +165,7 @@ int process_file(void){
   p = &header.ICAO[0];
   q = &header.icao[0];
   while(*p != '\0'){
-    *q++ = tolower(*p++);
+    *q++ = tolower((unsigned char)*p++);
   }
 
   header.seconds = (header.julianday - 1)*24*3600 + header.milliseconds/1000;

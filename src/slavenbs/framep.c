@@ -393,7 +393,7 @@ static void cvt_to_uc(char *s){
   char *p = s;
 
   while(*p != '\0'){
-    *p = toupper(*p);
+    *p = toupper((unsigned char)*p);
     ++p;
   }
 }

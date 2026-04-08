@@ -267,7 +267,7 @@ int sbn_unpack_frame(struct sbn_frame *sbnf){
    */
 
   if(sbnf->ctrlhdr != NULL){
-    if(isalpha(sbnf->ctrlhdr[0])){
+    if(isalpha((unsigned char)sbnf->ctrlhdr[0])){
       sbnf->ccb = NULL;
       sbnf->ccb_size = 0;
     }else{
@@ -293,7 +293,7 @@ int sbn_unpack_frame(struct sbn_frame *sbnf){
       pdata_size = sbnf->frdata_size;
     }
 
-    if(isalpha(pdata[0])){
+    if(isalpha((unsigned char)pdata[0])){
       sbnf->ccb = NULL;
       sbnf->ccb_size = 0;
     }else{
@@ -388,7 +388,7 @@ int split_wmo_header(struct sbn_frame *sbnf,
   int data_size;
 
   if(sbnf->ctrlhdr != NULL){
-    if(isalpha(sbnf->ctrlhdr[0])){
+    if(isalpha((unsigned char)sbnf->ctrlhdr[0])){
       wmo = &sbnf->ctrlhdr[0];
       data_size = sbnf->ctrlhdr_size;
     }else{
@@ -466,7 +466,7 @@ int split_wmo_header(struct sbn_frame *sbnf,
    * isalnum() character.
    */
 
-  if(isalpha(wmo[0]) == 0){
+  if(isalpha((unsigned char)wmo[0]) == 0){
     /*
      * There are no ascii characters. Copy the wmobbb (if there is one)
      * to the notawips.
@@ -491,7 +491,7 @@ int split_wmo_header(struct sbn_frame *sbnf,
     while((b < WMO_NOTAWIPS_SIZE) && (b < n)){
       wmo_notawips[b] = wmo[b];
 
-      if(isalnum(wmo_notawips[b]) == 0)
+      if(isalnum((unsigned char)wmo_notawips[b]) == 0)
 	break;
       
       ++b;
@@ -568,7 +568,7 @@ static int validate_wmo(char *wmo_id, char *wmo_station, char *wmo_time,
   /*check the content */
   p = wmo_id;
   while(*p != '\0'){
-    if(isalnum(*p) == 0)
+    if(isalnum((unsigned char)*p) == 0)
       return(1);
 
     ++p;
@@ -576,7 +576,7 @@ static int validate_wmo(char *wmo_id, char *wmo_station, char *wmo_time,
 
   p = wmo_station;
   while(*p != '\0'){
-    if(isalpha(*p) == 0)
+    if(isalpha((unsigned char)*p) == 0)
       return(1);
 
     ++p;
@@ -584,7 +584,7 @@ static int validate_wmo(char *wmo_id, char *wmo_station, char *wmo_time,
 
   p = wmo_time;
   while(*p != '\0'){
-    if(isdigit(*p) == 0)
+    if(isdigit((unsigned char)*p) == 0)
       return(1);
 
     ++p;
@@ -592,7 +592,7 @@ static int validate_wmo(char *wmo_id, char *wmo_station, char *wmo_time,
 
   p = wmo_bbb;
   while(*p != '\0'){
-    if(isalnum(*p) == 0)
+    if(isalnum((unsigned char)*p) == 0)
       return(1);
 
     ++p;

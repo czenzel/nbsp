@@ -7,17 +7,20 @@
 set usage {Usage: startstop <start|stop>};
 
 # Common defaults
-source "/usr/local/etc/nbsp/filters.conf";
+set defaultsfile "/usr/local/etc/nbsp/filters.conf";
+if {[file exists $defaultsfile] == 0} {
+    puts "$argv0 disabled: $defaultsfile not found.";
+    return 1;
+}
+source $defaultsfile;
 
 ## The filter error function library
 package require nbsp::filterserrlib;
 
-#
-# Default schedule
-#
+# name of the rc file
 set startstop(rc) "startstop.rc";
 
-# Location (use the last one found)
+# directories to look for rc files (main, defaults, site)
 set startstop(confdirs)  [linsert $common(localconfdirs) 0 $common(confdir)];
 
 #
@@ -33,26 +36,23 @@ if {($startstop(stage) ne "start") && ($startstop(stage) ne "stop")} {
     return 1;
 }
 
-set conffile "";
+# load the start/stop lists from each rc file found
+set start [list];
+set stop [list];
+
 foreach _d $startstop(confdirs) {
     set _f [file join ${_d} $startstop(rc)]; 
     if {[file exists ${_f}]} {
-	set conffile ${_f};
+        source ${_f}
     }
 }
-if {$conffile == ""} {
-    log_msg "$startstop(rc) not found.";
-    return 1;
-}
 
-set start [list];
-set stop [list];
-source $conffile;
+# set the script list for this stage (start or stop)
 eval set script_list \$$startstop(stage);
 
 foreach script $script_list {
 
-    # The eval causes the $program string to be split on blanks
+    # The eval causes the $script string to be split on blanks
     # in case there are options, and any variables to be substituted
     # by their value.
 
@@ -61,6 +61,6 @@ foreach script $script_list {
     } errmsg];
 
     if {$status != 0} {
-	log_msg $errmsg;
+        log_msg $errmsg;
     }     
 }

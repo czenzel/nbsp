@@ -7,17 +7,20 @@
 set usage {Usage: startstop <start|stop>};
 
 # Common defaults
-source "/usr/local/etc/nbsp/filters.conf";
+set defaultsfile "/usr/local/etc/nbsp/filters.conf";
+if {[file exists $defaultsfile] == 0} {
+    puts "$argv0 disabled: $defaultsfile not found.";
+    return 1;
+}
+source $defaultsfile;
 
 ## The filter error function library
 package require nbsp::filterserrlib;
 
-#
-# Default schedule
-#
+# name of the rc file
 set startstop(rc) "startstop.rc";
 
-# Location (use the last one found)
+# directories to look for rc files (main, defaults, site - use the last one)
 set startstop(confdirs)  [linsert $common(localconfdirs) 0 $common(confdir)];
 
 #

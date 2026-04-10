@@ -2,13 +2,14 @@
 # $Id$
 #
 
-# This is the configuration file for the start/stop scripts.
+# This is the rc file for the startstop script, that the
+# the nbsp-start/nbsp-stop scripts call at program start/stop.
 # Each script is executed once, and this file is ``sourced'' (as a tcl script)
 # both times.
 #
-# The start/stop script looks for the file named "startstop.conf" first in the
-# "site" subdirectory, then the "defaults" subdirectory and finally
-# in the main directory, and uses the first one that it finds.
+# The startstop script looks for the file named "startstop.rc" first in the
+# "main" directory, then the "defaults" subdirectory and finally
+# in the "site" directory, and uses the last one that it finds.
 #
 # When this script is run, PATH is set to
 #

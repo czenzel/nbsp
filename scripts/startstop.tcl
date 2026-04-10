@@ -6,13 +6,8 @@
 #
 set usage {Usage: startstop <start|stop>};
 
-# Common defaults
-set defaultsfile "/usr/local/etc/nbsp/filters.conf";
-if {[file exists $defaultsfile] == 0} {
-    puts "$argv0 disabled: $defaultsfile not found.";
-    return 1;
-}
-source $defaultsfile;
+## The common defaults
+source "/usr/local/etc/nbsp/filters.conf";
 
 ## The filter error function library
 package require nbsp::filterserrlib;

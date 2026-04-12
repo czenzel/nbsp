@@ -1,4 +1,9 @@
--
+To start the nbspd daemon automatically set the variable
+
+    nbspd_enable=1
+
+in /etc/rc.conf.local.
+
 The configuration files are installed in /usr/local/etc/nbsp.
 
 The installation process should have created various directories
@@ -12,13 +17,6 @@ or
 
 The program will run in this default installation without further
 configuration.
-
-To start the nbspd daemon automatically out of the local rc.d directory,
-set the variable
-
-    nbspd_enable=1
-
-in /etc/rc.conf.local.
 -
 
 NOTE:

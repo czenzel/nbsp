@@ -1,9 +1,9 @@
-To start the nbspd daemon automatically out of the local rc.d directory,
-set the variable
+To start the nbspd daemon automatically set the variable
 
 nbspd=1
 
-in /etc/rc.conf, and a line such as
+in /etc/rc.conf. If the nbspd rc script is installed in the local rc
+directory (e.g., as "/usr/local/etc/rc.d/nbspd") then add a line such as
 
 [ -x /usr/local/etc/rc.d/nbspd ] && /usr/local/etc/rc.d/nbspd start
 

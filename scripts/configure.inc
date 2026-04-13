@@ -19,6 +19,8 @@ case $os in
     NetBSD) 
 	RCINIT=nbspd.sh-netbsd
 	HOURLYCONF=hourly-cleanup.conf-bsd
+	# STARTSTOPRC is the same as in freebsd
+	POSTINSTALLSRC=../build/netbsd/pkg-postinstall
     	;;
     OpenBSD) 
 	RCINIT=nbspd.sh-generic
@@ -40,7 +42,6 @@ case $os in
 	[ $flavor = debian ] && RCCONF=nbspd.sh.conf-debian
 	[ $flavor = debian ] && POSTINSTALLSRC=../build/debian/postinst
 	[ $flavor = redhat ] && SYSTEMDCONF=nbsp.service-redhat
-
 	[ $flavor = redhat ] && POSTINSTALLSRC=../build/rpm/rpm-postinstall
     	;;
     Darwin)

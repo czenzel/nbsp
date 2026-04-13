@@ -1,4 +1,12 @@
-[ -f /usr/local/etc/rc.d/nbspd ] && rm /usr/local/etc/rc.d/nbspd
+#
+# so that pkg_delete runs it only once 
+#
+name=$1
+key=$2
+[ "$key" = "POST-DEINSTALL" ] || exit 0
+
+# uninstall the rc script
+[ -f /etc/rc.d/nbspd ] && rm /etc/rc.d/nbspd
 
 cat <<EOF
 

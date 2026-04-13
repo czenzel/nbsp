@@ -24,8 +24,6 @@
 #
 set nbspconfdir /usr/local/etc/nbsp;
 set nbsplogdir /var/log/nbsp;
-set nbspcspooldir /var/noaaport/nbsp/cspool;
-set nbsprundir /var/run/nbsp;
 set nbspdbpanicfile /var/run/nbsp/nbspd.bdbpanic;
 
 # Execute the start cleanup script
@@ -34,25 +32,23 @@ lappend start {
 	$nbsplogdir/start-cleanup.log
 }
 
-# Start with a clean cspool
-lappend start {
-  foreach f [glob -dir $nbspcspooldir -nocomplain *] {
-    file delete $f;
-  }
-}
-
-# MacOSX needs this. If the program runs as root this is ok here,
-# otherwise the equivalent of this must appear in the init script.
-#
-# lappend start {
-#  file mkdir $nbsprundir;
-# }
-
+# If there is bdb panic file, clean the bdb
 lappend stop {
   if {[file exists $nbspdbpanicfile]} {
     exec nbsppanic -b -r &;
   }
 }
+
+#
+# Start with a clean cspool (no longer needed since the cspool was removed)
+#
+# set nbspcspooldir /var/noaaport/nbsp/cspool;
+# lappend start {
+#  foreach f [glob -dir $nbspcspooldir -nocomplain *] {
+#    file delete $f;
+#  }
+# }
+#
 
 #
 # local additions

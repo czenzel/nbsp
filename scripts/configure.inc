@@ -7,10 +7,10 @@ RCINIT=nbspd.sh-freebsd
 RCFPATH=/usr/local/etc/rc.d/nbspd
 RCCONF=
 HOURLYCONF=hourly-cleanup.conf-freebsd
-CLEANUP=nbspcleanup.tcl
 STARTCLEANCONF=start-cleanup.conf-freebsd
-STARTSTOPRC=startstop.rc-freebsd
 POSTINSTALLSRC=../build/freebsd/pkg-postinstall.in
+CLEANUP=nbspcleanup.tcl
+STARTSTOPRC=startstop.rc
 SYSTEMDCONF=
 
 case $os in
@@ -18,13 +18,14 @@ case $os in
     	;;
     NetBSD) 
 	RCINIT=nbspd.sh-netbsd
-	HOURLYCONF=hourly-cleanup.conf-bsd
-	# STARTSTOPRC is the same as in freebsd
+	HOURLYCONF=hourly-cleanup.conf-generic
+	STARTCLEANCONF=start-cleanup.conf-generic
 	POSTINSTALLSRC=../build/netbsd/pkg-postinstall
     	;;
     OpenBSD) 
 	RCINIT=nbspd.sh-generic
-	HOURLYCONF=hourly-cleanup.conf-bsd
+	HOURLYCONF=hourly-cleanup.conf-generic
+	STARTCLEANCONF=start-cleanup.conf-generic
     	;;
     SunOS)
 	RCINIT=nbspd.sh-generic
@@ -38,7 +39,6 @@ case $os in
 	RCFPATH=/etc/init.d/nbspd
 	SYSTEMDCONF=nbsp.service-generic
 
-	[ $flavor = debian ] && STARTSTOPRC=startstop.rc-debian
 	[ $flavor = debian ] && RCCONF=nbspd.sh.conf-debian
 	[ $flavor = debian ] && POSTINSTALLSRC=../build/debian/postinst
 	[ $flavor = redhat ] && SYSTEMDCONF=nbsp.service-redhat
@@ -47,6 +47,5 @@ case $os in
     Darwin)
 	RCINIT=nbspd.sh-macosx
 	HOURLYCONF=hourly-cleanup.conf-generic
-	STARTSTOPRC=startstop.rc-macosx
 	;;
 esac

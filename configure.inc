@@ -74,8 +74,8 @@ case $os in
 	DB_DUMP_BIN="db5_dump"
 	DB_STAT_BIN="db5_stat"
 
-        LOCAL_LIBDIR="-L /usr/pkg/lib"
 	LOCAL_INCDIR="-I /usr/pkg/include"
+        LOCAL_LIBDIR="-L /usr/pkg/lib -Wl,-R/usr/pkg/lib"
         ;;
     OpenBSD) 
         # use the defaults

@@ -16,9 +16,16 @@
 # in /etc/rc.local
 #
 name=nbspd
+rcvar=$name
 command=/usr/local/sbin/${name}
+start_precmd="nbspd_prestart"
 [ -z "$nbspd" ] && nbspd=0
 
-rcvar=$name
+nbspd_prestart() {
+
+    [ -d /var/run/nbsp ]  || \
+	{ install -d -o noaaport -g noaaport /var/run/nbsp; }
+}
+
 load_rc_config $name
 run_rc_command "$1"

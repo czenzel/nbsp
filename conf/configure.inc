@@ -10,8 +10,15 @@ UDPRECVSIZEDEFAULTS=udprecvsize.conf-freebsd
 NBSPCONFIGURE_UPDATEDB=nbspconfigure-updatedb.tcl-freebsd
 
 case $os in
-    *BSD) 
+    FeeBSD) 
     	;;
+    NetBSD)
+	NBSPDDEFAULTS=nbspd.conf-netbsd
+	SYSCTLDEFAULTS=sysctl.conf-netbsd
+	SYSCTLCONFLOCAL=sysctl.conf.noaaport
+	UDPRECVSIZEDEFAULTS=udprecvsize.conf-netbsd
+	NBSPCONFIGURE_UPDATEDB=nbspconfigure-updatedb.tcl-netbsd
+ 	;;	
     Linux)
 	NBSPDDEFAULTS=nbspd.conf-linux
 	SYSCTLDEFAULTS=sysctl.conf-linux

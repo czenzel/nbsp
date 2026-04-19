@@ -89,7 +89,10 @@
 #define NBSP_IFIP	NULL
 
 /* 
- * In FreeBSD the default is around 41 KB and the maximum 221 KB.
+ * In FreeBSD the default is 42080 (42 KB) and the maximum 2097152 (2 MB).
+ * To check:
+ *    sysctl net.inet.udp.recvspace
+ *    sysctl kern.ipc.maxsockbuf
  * In linux the default is around 109 KB and the maximum 255 KB, but
  * it has autotuning and manually setting it is not recommended.
  * In MacOSX the default is 262 KB and the maximum around 7450 KB.
@@ -98,8 +101,9 @@
  *
  * #define UDP_RCV_SIZE (128 * 1024)
  *
- * A setting of -1 uses the OS default. This can be overriden in the
- * runtime configuration file.
+ * A setting of -1 uses the OS default. Then this can be overriden in the
+ * runtime configuration file (nbspd.conf) with the convenient settings
+ * for each OS.
  */
 #define UDP_RCV_SIZE		-1
 

@@ -277,9 +277,17 @@ static int open_channel(int id){
 		  &sa, &sa_len, &gai_code);
 
   if(sfd < 0){
-    if((gai_code == 0) || (gai_code == EAI_SYSTEM))
+    /*
+     * The gai_code is the response from getaddrinfo(), which is called
+     * by udp_client. If it is zero, it means that getaddrinfo() returned 0,
+     * and then the error comes from other calls made in udp_client after
+     * calling getaddrinfo, or other calls in mcast_rcv after calling
+     * udp_client.
+     */
+    if(gai_code == 0)
       return(-1);
     else{
+      /* The error comes from getaddrinfo */
       log_errx("getaddrinfo gai_code %d: %s",
 	       gai_code, gai_strerror(gai_code));
       return(1);

@@ -13,8 +13,8 @@
 #
 # should then be edited as indicated there.
 
-# Maximum udp buffer size (1024 * 1024 * 4)
-kern.ipc.maxsockbuf=4194304
+# Maximum udp buffer size (1024 * 1024 * 9)
+kern.ipc.maxsockbuf=9437184
 
 # Maximum number of fragments in queue (-1 => no limit)
 net.inet.ip.maxfragpackets=-1

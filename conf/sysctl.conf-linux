@@ -13,8 +13,8 @@
 #
 # should then be edited as indicated there.
 
-# Maximum udp buffer size (4 MB)
-net.core.rmem_max = 4194304
+# Maximum udp buffer size (2 MB for each channel (9))
+net.core.rmem_max = 18874368
 
 # Maximum number of fragments in queue (0 => no limit)
 net.ipv4.ipfrag_max_dist = 0

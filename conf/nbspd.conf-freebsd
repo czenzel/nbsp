@@ -4,9 +4,15 @@
 # This file contains configuration settings that are different for
 # the various operating systems.
 
-# See the note in nbspd.conf for explanation of this setting
-set udprcvsize	[expr 224 * 1024]
-
+# In FreeBSD the default is 42080 (42 KB) and the maximum 2097152 (2 MB).
+# To check:
+#    sysctl net.inet.udp.recvspace
+#    sysctl kern.ipc.maxsockbuf
+# The maximum is split among the total number of channels. Assuming 9
+# channels we can set, for each channel,
+#
+# set udprcvsize	[expr 224 * 1024]
+#
 # For correct reception of dvb-s2 a higher value is recommended,
 #
 ### set udprcvsize [expr 1024 * 1024]

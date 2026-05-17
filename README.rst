@@ -61,3 +61,16 @@ are required. Some usage guidelines and easily reproducible
 examples are in the *nbspgislibmap*
 `wiki
 <https://bitbucket.org/noaaport/nbspgislibmap/wiki>`_.
+
+UPDATE (Sun May 17 12:00:00 AST 2026)
+-------------------------------------
+
+A configuration to download the files from "internet feeds" (instead
+of using the C-band dish and receiver) has been implemented.
+A "live" instance of this configuration is
+
+	* http://sp2.volkron.net:8015
+
+To configure nbsp this way, install npemwin as well, and follow
+the instructions given in the **satftp.README** file in the
+npemwin distribution.

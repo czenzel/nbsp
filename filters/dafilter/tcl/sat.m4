@@ -109,6 +109,10 @@ match_sat_aws($rc(station), aw01,
 sat/goesr/[subst $dafilter(sat_dirfmt_aw01)],
 [subst $dafilter(sat_namefmt_aw01)])
 
+match_sat_aws_zone($rc(station), aw01,
+sat/goesr/[subst $dafilter(sat_dirfmt_aw01_zone)],
+[subst $dafilter(sat_namefmt_aw01_zone)])
+
 match_sat_archive($rc(station), aw01,
 sat/goesr/[subst $dafilter(archive_sat_dirfmt_aw01)],
 [subst $dafilter(archive_sat_namefmt_aw01)],

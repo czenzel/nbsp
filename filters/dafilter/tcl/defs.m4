@@ -148,7 +148,17 @@ lappend action {
 
 define(match_sat_aws,
 lappend cond {
-  [regexp {$2} $1]
+  [regexp {$2} $1] && ($rc_nawips eq "")
+}
+lappend action {
+  set rc_status 0;
+  filter_sat $rc(seq) $rc(fpath) "$3" "$4" 1;
+  $5
+})
+
+define(match_sat_aws_zone,
+lappend cond {
+  [regexp {$2} $1] && ($rc_nawips ne "")
 }
 lappend action {
   set rc_status 0;

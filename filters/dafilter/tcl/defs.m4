@@ -148,7 +148,7 @@ lappend action {
 
 define(match_sat_aws,
 lappend cond {
-  [regexp {$2} $1] && ($rc_nawips eq "")
+  [regexp {$2} $1] && ($rc(nawips) eq "")
 }
 lappend action {
   set rc_status 0;
@@ -158,7 +158,7 @@ lappend action {
 
 define(match_sat_aws_zone,
 lappend cond {
-  [regexp {$2} $1] && ($rc_nawips ne "")
+  [regexp {$2} $1] && ($rc(nawips) ne "")
 }
 lappend action {
   set rc_status 0;

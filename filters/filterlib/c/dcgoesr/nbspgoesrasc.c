@@ -110,7 +110,7 @@ struct {
   int outfname_length;		/* length of the output file name */
   struct cutasc_st *ca;
   int *data;
-} g = {0, NULL, DCGOESRASC_OUTPUT_PREFIX, DCGOESRASC_OUTPUT_SUFFIX, NULL,
+} g = {0, 0, NULL, DCGOESRASC_OUTPUT_PREFIX, DCGOESRASC_OUTPUT_SUFFIX, NULL,
        NULL, 0, NULL, NULL};
 
 static void init(void);

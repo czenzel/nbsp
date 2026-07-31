@@ -1,76 +1,110 @@
-Overview
-========
+Nbsp
+====
 
-The *Noaaport Broadcast System Processor* (**Nbsp**) is a software suite
-for receiving, processing and distributing the contents of the
-*NOAAPort* data stream. Nbsp comes with extensive and flexible
-facilities to enable product arrival notifications, database
-insertions, web site transfers and many other extensions.
-The core module of **Nbsp** is written in C and the post-processing
-facilities are based on a comprehensive set of
-`Tcl
-<http://wiki.tcl.tk/41439?redir=36636>`_
-libraries and scripts.
+Description
+-----------
 
-**Nbsp** can run standalone, or in a master-slave mode combination. In
-a master-slave setup, the master instance of nbsp receives the
-broadcast stream in one computer, and then transmits the complete
-files to a slave instance of nbsp running in a different computer
-for further processing and/or distribution of the files.
+**Nbsp** is the Noaaport Broadcast System Processor. It is a software
+suite for receiving, processing, and distributing the contents of the
+NOAAPort data stream.
 
-Extensive and flexible capabilities exist for processing the files
-further by any number of postprocessors or filters. The filters,
-which can be written in any language, can be used to rewrite the
-files in any format, or to save them in different directories or
-using a particular naming convention, or for distributing the files
-using any external program. These facilities can be used for
-configuring the system for specialized tasks, such as installing a
-notification system when particular files are received, or to fit
-specific customized storage, backup and retrieval schemes.
+The core receiver and processing path is written in C. The post-processing
+and distribution layers are built from Tcl libraries and scripts. Nbsp can
+run as a standalone system or in a master-slave arrangement, where one
+instance receives the broadcast feed and another instance performs further
+processing or redistribution.
 
-Nbsp can distribute the files through the network in various formats,
-including standad http and ftp channels, or the (old) QBT (Quick Block
-Transfer *byte blaster*) format used by emwin (pure text bulletins
-as well as jpg satellite images and gif radar images). It has the
-capability to distribute the files by nntp, via an inn news gateway,
-and by RSS feeds accessible from the built-in web server. **Nbsp** has
-a web interface for monitoring its activities. The built-in web
-server supplies information about the files received, and can report
-various statistics that nbsp keeps about its internal state.
+Nbsp is used to:
+
+* filter and store selected products,
+* trigger notifications and database updates,
+* redistribute data by network services and local file layouts,
+* support web-based monitoring and statistics,
+* integrate with custom scripts and external programs.
+
+The tree also includes supporting components such as ``tclhttpd``,
+``tclgempak``, ``tclgrads``, ``tclldm``, ``tclmetar``, ``tclssh``, and
+``tclupperair``.
+
+License
+-------
+
+This repository is distributed under the ISC License. See the root
+``LICENSE`` file for the full text.
+
+Details
+-------
+
+Current development is tracked at version ``2.3.9r2``.
+
+The 2025/2026 updates in this tree include:
+
+* updated GOES-R handling and related filter support,
+* support for internet-feed based operation instead of a local C-band
+  receive chain,
+* the Ubuntu 26.10 migration and build bootstrap fixes,
+* automatic Ubuntu dependency installation from ``configure.sh`` when
+  packages are missing.
+
+Ubuntu 26.10 changes
+--------------------
+
+The top-level ``configure.sh`` now checks ``/etc/os-release`` and, on
+Ubuntu, verifies the build prerequisites before continuing. If required
+packages are missing, it installs them with ``apt-get``.
+
+The current Ubuntu package set is:
+
+* ``pkg-config``
+* ``tcl-dev``
+* ``libdb-dev``
+* ``libpng-dev``
+* ``libwrap0-dev``
+* ``libncurses-dev``
+* ``libbz2-dev``
+* ``libnetcdf-dev``
+
+If the script is not running as root, it uses ``sudo`` and prompts for the
+administrator password before installing the missing packages.
+
+Build instructions for Ubuntu 26.10
+-----------------------------------
+
+1. Install the repository checkout and open a shell in the top-level
+   directory.
+2. Run:
+
+   .. code-block:: sh
+
+      ./configure.sh
+      make
+
+3. When ``configure.sh`` detects missing Ubuntu build packages, it will
+   ask for your password through ``sudo`` and install the required
+   dependencies automatically.
+
+If you prefer to install packages manually, install the list above first
+and then rerun ``./configure.sh``.
 
 What's New
-==========
+----------
 
 Thu Jan 16 20:20:52 AST 2025
 ----------------------------
 
-The processing of the satellite files has been updated,
-in particular the processing of the Goes-R files.
-The current version (**nbsp-2.3.9r**) produces images directly
-(and "automatically") from the data files, by means of new programs
-**nbspgoesr** and **nbspgoesrinfo** (and corresponding libraries
-`nbspgislib
-<https://bitbucket.org/noaaport/nbspgislib>`_
-and
-`nbspgislibmap
-<https://bitbucket.org/noaaport/nbspgislibmap>`_
-)
-with the appropriate updates to the relevant filters
-(e.g., **rstfilter, dafilter**). No external applications (e.g., Gempak or such)
-are required. Some usage guidelines and easily reproducible
-examples are in the *nbspgislibmap*
-`wiki
-<https://bitbucket.org/noaaport/nbspgislibmap/wiki>`_.
+The processing of satellite files was updated, especially GOES-R files.
+The current version (``nbsp-2.3.9r``) produces images directly from the
+data files using the new ``nbspgoesr`` and ``nbspgoesrinfo`` programs and
+the corresponding ``nbspgislib`` and ``nbspgislibmap`` libraries.
 
-UPDATE (Sun May 17 12:00:00 AST 2026)
--------------------------------------
+Sun May 17 12:00:00 AST 2026
+----------------------------
 
-A configuration to download the files from "internet feeds" (instead
-of using the C-band dish and receiver) has been implemented.
-A "live" instance of this configuration is
+Support was added for downloading files from internet feeds instead of
+using a C-band dish and receiver. A live instance of that configuration is
 
-	* http://sp2.volkron.net:8015
+* http://sp2.volkron.net:8015
 
-To configure nbsp this way, install npemwin as well, and follow
-the instructions given in the **satftp.README** file in the
-npemwin distribution.
+To configure Nbsp this way, install ``npemwin`` as well and follow the
+instructions in the ``satftp.README`` file from the ``npemwin``
+distribution.

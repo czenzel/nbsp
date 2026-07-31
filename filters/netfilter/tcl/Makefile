@@ -1,0 +1,41 @@
+#
+# Copyright (c) 2005 Jose F. Nieves <nieves@ltp.upr.clu.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../../Makefile.inc
+
+TCLTARGET =	netfilter.tcl
+TCLSOURCES =	netfilter.tcl.in
+FILTERNAME =	netfilter
+RCSOURCE =	netfilter.rc
+DEFAULTS =	netfilter.rc-defaults netfilter.conf-defaults
+SAMPLES =	netfilter.conf-sample \
+		netfilter.rc-sample
+EXAMPLES =	netfilter-mspoolbdb.conf-ex \
+		netfilter.rc-ex
+
+TARGET =	${TCLTARGET} ${SAMPLES}
+
+TCLSH =		/usr/bin/tclsh8.6
+INSTALL =	install
+
+all: ${TARGET}
+
+${TCLTARGET}: ${TCLSOURCES}
+	sed -e /%TCLSH%/s##${TCLSH}# ${TCLSOURCES} > ${TCLTARGET}
+
+netfilter.conf-sample: netfilter.conf
+	cp netfilter.conf netfilter.conf-sample
+
+netfilter.rc-sample: netfilter.rc 
+	cp netfilter.rc netfilter.rc-sample
+
+install: ${TARGET}
+	${INSTALL} -m 644 ${TCLTARGET} ${MYLIBEXECDIR}/${FILTERNAME}
+	${INSTALL} -m 644 ${SAMPLES} ${DEFAULTS} ${EXAMPLES} ${MYCONFDIR}
+
+clean:
+	rm -f *~ ${TARGET} Makefile

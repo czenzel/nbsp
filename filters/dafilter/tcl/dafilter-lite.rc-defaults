@@ -1,0 +1,363 @@
+#
+# $Id$
+#
+
+
+lappend cond {
+  [regexp {^sdus[235678]} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_rad $rc(seq) $rc(fpath) "nexrad/nids/[subst $dafilter(rad_dirfmt)]" "[subst $dafilter(rad_namefmt)]";
+  
+}
+
+lappend cond {
+  [regexp {^sdus[235678]} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_rad_archive rc $rc(seq) $rc(fpath) "nexrad/nids/[subst $dafilter(archive_rad_dirfmt)]" "[subst $dafilter(archive_rad_namefmt)]";
+  
+}
+
+lappend cond {
+  [regexp {^sdus[2-8]} $rc(wmoid)]
+} 
+lappend action {
+  break;
+}
+
+lappend cond {
+  [regexp {^level2} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0; 
+  filter_rad $rc(seq) $rc(fpath) "nexrad/craft/[subst $dafilter(rad2_dirfmt)]" "[subst $dafilter(rad2_namefmt)]" 1;
+  
+}
+
+lappend cond {
+  [regexp {^level2} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_rad_archive rc $rc(seq) $rc(fpath) "nexrad/craft/[subst $dafilter(archive_rad2_dirfmt)]" "[subst $dafilter(archive_rad2_namefmt)]";
+  
+}
+
+lappend cond {
+  [regexp {^level2} $rc(wmoid)]
+} 
+lappend action {
+  break;
+}
+
+
+# The only grib files processed here are the most common ones,
+# and in particular those that DA can read. The rules in which the files
+# are saved all in one big file are disabled here because that is
+# done in the gribfilter.
+
+# NAM(ETA)/GFS(AVN)/NGM/RUC (211) model on Lambert conformal CONUS grid
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {^kwb} $rc(station)] && [regexp {^([yz]).(q.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/$rc(gribmodel)/$rc(gribymdh)" "[dafilter_make_default_grbname rc 1]";
+  
+  break;
+}
+#
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {^kwb} $rc(station)] && [regexp {^([yz]).(q.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/$rc(gribmodel)" "[dafilter_make_default_grbname rc 0]";
+  
+  break;
+}
+
+# RUC2 model on Lambert conformal CONUS grid
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {kwbg} $rc(station)] && [regexp {^(y).(w.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/ruc2/$rc(gribymdh)" "[dafilter_make_default_grbname rc 1 ruc2]";
+  
+  break;
+}
+
+#
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {kwbg} $rc(station)] && [regexp {^(y).(w.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "[dafilter_make_default_grbname rc 0]" "";
+  
+  break;
+}
+
+# ECMWF model on global 2.5 x 2.5 degree grid
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {ecmf} $rc(station)] && [regexp {^(h).([a-l].)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/ecmwf/$rc(gribymdh)" "[dafilter_make_default_grbname rc 1]";
+  
+  break;
+}
+#
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {ecmf} $rc(station)] && [regexp {^(h).([a-l].)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "[dafilter_make_default_grbname rc 0]" "";
+  
+  break;
+}
+
+# MRF Grid 205 (Puerto Rico)
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {kwbh} $rc(station)] && [regexp {^(y).(l.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/mrf/$rc(gribymdh)" "[dafilter_make_default_grbname rc 1]";
+  
+  break;
+}
+#
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {kwbh} $rc(station)] && [regexp {^(y).(l.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/mrf" "[dafilter_make_default_grbname rc 0]";
+  
+  break;
+}
+
+lappend cond {
+  [regexp {^grib} $rc(nawips)]
+} 
+lappend action {
+  break;
+}
+
+
+
+
+
+
+# 
+# Duplicates of warnings for grlevelx programs
+#
+lappend cond {
+  [regexp {svr|tor|ffw|svs|smw|mws} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "warnings" "${ymdh}.$rc(AWIPS1)";
+  
+}
+
+#
+# The new GR scheme
+#
+lappend cond {
+  [regexp {svr|tor|ffw|svs|smw|mws} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "warnings" "warnings_${ymd_h}.txt";
+  
+}
+
+
+#
+# Duplicate of nhc hurricane-related products.
+#
+lappend cond {
+  [regexp {tcm} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "hurricane/track" "$yyyy.$rc(awips)";
+  
+}
+lappend cond {
+  [regexp {tcm|tcp|tcd|pws} $rc(awips1)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "hurricane/forecast" "$rc(awips).txt";
+  
+}
+
+lappend cond {
+  [regexp {chg} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "hurricane/model" "$yyyy.$rc(awips)";
+  
+}
+lappend cond {
+  [regexp {chg} $rc(awips1)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "hurricane/model" "$rc(awips).txt";
+  
+}
+
+
+##
+## Decoders data
+##
+
+# dcmetr
+lappend cond {
+  [regexp {^s[ap]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "surface" "$ymdh.sao";	
+  
+  break;
+}
+
+# Synoptic land reports
+lappend cond {
+  [regexp {(^s[im]v[igns])|(^snv[ins])|(^s[imn](w[kz]|[^vw]))} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "syn" "$ymdh.syn";	
+  
+  break;
+}
+
+# 6 Hour Ship Observations
+lappend cond {
+  [regexp {^s[imn]v[^gins]|^s[imn]w[^kz]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "ship6hr" "$ymdh.ship";	
+  
+  break;
+}
+
+# Upper air reports
+lappend cond {
+  [regexp {^u[ab]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "pirep" "${ymdh}.airep";
+  
+}
+lappend cond {
+  [regexp {^ud} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "acars" "${ymdh}.amdar";
+  
+}
+lappend cond {
+  [regexp {^u[efklms]} $rc(wmoid)] && [regexp {^tt(aa|bb|cc|dd)} $rc(nawips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "upperair" "${ymdh}.fm35";
+  
+}
+
+##
+## End of decoders data
+##
+
+
+# SPC Products
+# Severe Weather Outlook (Day 1-3) ACUS0[1-3]
+lappend cond {
+  [regexp {swody([0-9])} $rc(awips) s s1]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "nwx/spc/day$s1" "latest";
+  
+}
+lappend cond {
+  [regexp {swody([0-9])} $rc(awips) s s1]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/day$s1" "$ymdh.day$s1";	
+  
+  break;
+}
+
+# Coded Fronts Analysis
+lappend cond {
+  [regexp {asus01} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "nwx/hpc/fronts" "latest";
+  
+}
+lappend cond {
+  [regexp {asus01} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/fronts" "$ymdh.front";	
+  
+  break;
+}
+
+# Coded Fronts Forecast
+lappend cond {
+  [regexp {fsus02} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "nwx/hpc/forecast" "latest";
+  
+}
+lappend cond {
+  [regexp {fsus02} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/forecast" "$ymdh.fcst";	
+  
+  break;
+}
+

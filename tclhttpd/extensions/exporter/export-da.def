@@ -1,0 +1,763 @@
+#
+# $Id$
+#
+#
+# Variables:
+#
+# %{ymd_hm} %{ymdh} %{awips} %{awips1} %{awips2} %{wmoid}
+#
+
+#
+# $Id$
+#
+#
+# NWX datasets 
+#
+
+# Average Monthly Weather outlook (LOCAL)
+set export(dirs,da/nwx/extend.f30) "Average Monthly Weather Outlook,digatmos/nwx/extend,%{ymdh}.f30"
+
+# Fire Weather bulletins
+set export(dirs,da/nwx/fire/fwd.fwddy1) "Fire Weather,digatmos/nwx/fire/fwd,%{ymdh}.fwddy1"
+set export(dirs,da/nwx/fire/fwd.fwddy2) "Fire Weather,digatmos/nwx/fire/fwd,%{ymdh}.fwddy2"
+
+# SPC Products
+# Severe Weather Outlook (Day 1-3) ACUS0[1-3]
+set export(dirs,da/nwx/spc/day1.day1) "Severe Weather Outlook Day 1,digatmos/nwx/spc/day1,%{ymdh}.day1"
+set export(dirs,da/nwx/spc/day2.day2) "Severe Weather Outlook Day 1,digatmos/nwx/spc/day2,%{ymdh}.day2"
+set export(dirs,da/nwx/spc/day3.day3) "Severe Weather Outlook Day 1,digatmos/nwx/spc/day3,%{ymdh}.day3"
+
+# Convective Outlook Areal Outline (Day 1-3) WUUS0[1-3] KWNS
+set export(dirs,da/nwx/spc/day1.ptsdy1) "Convective Outlook Areal Outline Day 1,digatmos/nwx/spc/day1,%{ymdh}.ptsdy1"
+set export(dirs,da/nwx/spc/day2.ptsdy2) "Convective Outlook Areal Outline Day 2,digatmos/nwx/spc/day2,%{ymdh}.ptsdy2"
+set export(dirs,da/nwx/spc/day3.ptsdy3) "Convective Outlook Areal Outline Day 3,digatmos/nwx/spc/day3,%{ymdh}.ptsdy3"
+
+# Thunderstorm/Tornado Watch Areas + Discussion
+set export(dirs,da/nwx/spc/watch.watch) "Thunderstorm/Tornado Watch Discussion,digatmos/nwx/spc/watch,%{ymdh}.watch"
+
+# Thunderstorm/Tornado Watch Areas
+set export(dirs,da/nwx/spc/watch.wtch2) "Thunderstorm/Tornado Watch Areas,digatmos/nwx/spc/watch,%{ymdh}.wtch2"
+
+# Watch outline update (WOU)
+set export(dirs,da/nwx/spc/wou) "Watch Outline Update,digatmos/nwx/spc/wou,%{ymdh}.wou"
+
+# Public Outlook
+set export(dirs,da/nwx/spc/public) "Public Outlook,digatmos/nwx/spc/public,%{ymdh}.public"
+
+# Severe Weather Summary
+set export(dirs,da/nwx/spc/svr_summ) "Severe Weather Summary,digatmos/nwx/spc/svr_summ,%{ymdh}.svr"
+
+# Hourly Status Report
+set export(dirs,da/nwx/spc/stahry) "Hourly Status Report,digatmos/nwx/spc/stahry,%{ymdh}.hry"
+
+# Daily Status Report
+set export(dirs,da/nwx/spc/stadts) "Daily Status Report,digatmos/nwx/spc/stadts,%{ymdh}.dts"
+
+# Tornado Totals and Related Deaths (local addition)
+set export(dirs,da/nwx/spc/stamts) "Tornado Totals and Related Deaths,digatmos/nwx/spc/stamts,%{ymdh}.mts"
+
+# Mesoscale Discussion
+set export(dirs,da/nwx/spc/meso) "Mesoscale Discussion,digatmos/nwx/spc/meso,%{ymdh}.meso"
+
+# Hazardous Weather
+set export(dirs,da/nwx/spc/hzrd) "Hazardous Weather,digatmos/nwx/spc/hzrd,%{ymdh}.hzrd"
+
+# Status Report
+set export(dirs,da/nwx/spc/status) "Status Report,digatmos/nwx/spc/status,%{ymdh}.stat"
+
+# Watch County List
+set export(dirs,da/nwx/spc/sev) "Watch County List,digatmos/nwx/spc/sev,%{ymdh}.sev"
+
+# Watch Summary
+set export(dirs,da/nwx/spc/sevmkc) "Watch Summary,digatmos/nwx/spc/sevmkc,%{ymdh}.sevmkc"
+
+# International Temp/Precip Summary
+set export(dirs,da/nwx/spc/tp_summ) "International Temp/Precip Summary,digatmos/nwx/spc/tp_summ,%{ymdh}.tp_summ"
+
+# Outlook Points Product
+set export(dirs,da/nwx/spc/otlkpts.ptsdy1) "Outlook Points Product 1,digatmos/nwx/spc/otlkpts,%{ymdh}.ptsdy1"
+set export(dirs,da/nwx/spc/otlkpts.ptsdy2) "Outlook Points Product 2,digatmos/nwx/spc/otlkpts,%{ymdh}.ptsdy2"
+set export(dirs,da/nwx/spc/otlkpts.ptsdy3) "Outlook Points Product 3,digatmos/nwx/spc/otlkpts,%{ymdh}.ptsdy3"
+
+# Earthquake and Tsunami messages/warnings
+set export(dirs,da/nwx/seismic.tsuww) "Earthquake and Tsunami warnings,digatmos/nwx/seismic,%{ymdh}.tsuww"
+set export(dirs,da/nwx/seismic.info) "Earthquake and Tsunami messages,digatmos/nwx/seismic,%{ymdh}.info"
+
+#
+# NHC Products
+#
+
+# Outlooks
+set export(dirs,da/nwx/nhc/outlook) "Outlooks,digatmos/nwx/nhc/outlook,%{ymdh}.outlk"
+
+# Discussions
+set export(dirs,da/nwx/nhc/disc) "Discussions,digatmos/nwx/nhc/disc,%{ymdh}.disc"
+
+# Public Forecasts
+set export(dirs,da/nwx/nhc/public) "Public Forecasts,digatmos/nwx/nhc/public,%{ymdh}.pblc"
+
+# Marine Forecasts
+set export(dirs,da/nwx/nhc/marine) "Marine Forecasts,digatmos/nwx/nhc/marine,%{ymdh}.mar"
+
+# Model Forecasts
+set export(dirs,da/nwx/nhc/model) "Model Forecasts,digatmos/nwx/nhc/model,%{ymdh}.mdl"
+
+# Recon Flights
+set export(dirs,da/nwx/nhc/recon.rcn) "Recon Flights,digatmos/nwx/nhc/recon,%{ymdh}.rcn"
+
+# Tropical Discussions
+set export(dirs,da/nwx/nhc/tdsc) "Tropical Discussions,digatmos/nwx/nhc/tdsc,%{ymdh}.tdsc"
+
+# Strike probabilities
+set export(dirs,da/nwx/nhc/probs) "Strike probabilities,digatmos/nwx/nhc/probs,%{ymdh}.probs"
+
+#
+# Tropical Pacific Products
+#
+
+# Tropical Weather Outlook & Summary
+set export(dirs,da/nwx/tropical/trpwxou) "Tropical Weather Outlook and Summary,digatmos/nwx/tropical/trpwxou,%{ymdh}.trpwxou"
+
+# Tropical Weather Summary
+set export(dirs,da/nwx/tropical/trpwxsu) "Tropical Weather Summary,digatmos/nwx/tropical/trpwxsu,%{ymdh}.trpwxsu"
+
+# Tropical Weather Discussion
+set export(dirs,da/nwx/tropical/trpwxdi) "Tropical Weather Discussion,digatmos/nwx/tropical/trpwxdi,%{ymdh}.trpwxdi"
+
+# Marine/Aviation Tropical Cyclone Advisory
+set export(dirs,da/nwx/tropical/maravnt) "Marine/Aviation Tropical Cyclone Advisory,digatmos/nwx/tropical/maravnt,%{ymdh}.maravnt"
+
+# Public Tropical Cyclone Advisory
+set export(dirs,da/nwx/tropical/pubtrpc) "Public Tropical Cyclone Advisory,digatmos/nwx/tropical/pubtrpc,%{ymdh}.pubtrpc"
+
+# Tropical Cyclone Discussion
+set export(dirs,da/nwx/tropical/trpcycd) "Tropical Cyclone Discussion,digatmos/nwx/tropical/trpcycd,%{ymdh}.trpcycd"
+
+# Tropical Cyclone Position Estimate
+set export(dirs,da/nwx/tropical/trpcycp) "Tropical Cyclone Position Estimate,digatmos/nwx/tropical/trpcycp,%{ymdh}.trpcycp"
+
+# Tropical Cyclone Update
+set export(dirs,da/nwx/tropical/trpcycu.trpcycu) "Tropical Cyclone Update,digatmos/nwx/tropical/trpcycu,%{ymdh}.trpcycu"
+
+# Unnumbered Depression and Suspicious Area Advisory
+set export(dirs,da/nwx/tropical/unnumdp.unnumdp) "Unnumbered Depression and Suspicious Area Advisory,digatmos/nwx/tropical/unnumdp,%{ymdh}.unnumdp"
+
+#
+# Additional Recon Flights (USAF)
+#
+
+# Plan of the Day
+set export(dirs,da/nwx/nhc/recon.pod) "Plan of the Day,digatmos/nwx/nhc/recon,%{ymdh}.pod"
+
+# Tropical RECO (Atlantic)
+set export(dirs,da/nwx/nhc/recon.areco) "Tropical RECO Atlantic,digatmos/nwx/nhc/recon,%{ymdh}.areco"
+
+# Vortex Msg (Atlantic)
+set export(dirs,da/nwx/nhc/recon.avortex) "Vortex Msg Atlantic,digatmos/nwx/nhc/recon,%{ymdh}.avortex"
+
+# Supp Vortex Msg (Atlantic)
+set export(dirs,da/nwx/nhc/recon.asupvort) "Supp Vortex Msg Atlantic,digatmos/nwx/nhc/recon,%{ymdh}.asupvort"
+
+# Non-tropical RECO (Pacific)
+set export(dirs,da/nwx/nhc/recon.pntreco) "Non-tropical RECO Pacific,digatmos/nwx/nhc/recon,%{ymdh}.pntreco"
+
+# Tropical RECO (Pacific)
+set export(dirs,da/nwx/nhc/recon.preco) "Tropical RECO Pacific,digatmos/nwx/nhc/recon,%{ymdh}.preco"
+
+# Supp Vortex Msg (Pacific)
+set export(dirs,da/nwx/nhc/recon.psupvort) "Supp Vortex Msg Pacific,digatmos/nwx/nhc/recon,%{ymdh}.psupvort"
+
+# Drops (Atlantic)
+set export(dirs,da/nwx/nhc/recon.adrops) "Drops Atlantic,digatmos/nwx/nhc/recon,%{ymdh}.adrops"
+
+# Drops (E Pacific)
+set export(dirs,da/nwx/nhc/recon.pdrops) "Drops E Pacific,digatmos/nwx/nhc/recon,%{ymdh}.pdrops"
+
+# Drops (E Pacific) (I believe it is Western Pacific)
+set export(dirs,da/nwx/nhc/recon.wpdrops) "Drops W Pacicif,digatmos/nwx/nhc/recon,%{ymdh}.wpdrops"
+
+# Hold recon pact stuff (testing)
+set export(dirs,da/nwx/nhc/recon.tst) "Hold recon pact stuff (testing),digatmos/nwx/nhc/recon,%{ymdh}.tst"
+
+#
+# Flash Flood Guidance
+#
+
+# Satellite Precipitaion Estimates
+set export(dirs,da/nwx/flood/satest) "Satellite Precipitaion Estimates,digatmos/nwx/flood/satest,%{ymdh}.satest"
+
+# Coast Guard Reports (SXUS08, SXUS86, SXUS40)
+set export(dirs,da/nwx/marine/cguard) "Coast Guard Reports,digatmos/nwx/marine/cguard,%{ymdh}.cgr"
+
+#
+# Aviation Forecasts
+#
+
+# Area Forecasts
+set export(dirs,da/nwx/old/aviation/area) "Area Forecasts,digatmos/nwx/old/aviation/area,%{ymdh}.area"
+
+# Convective Sigmets
+set export(dirs,da/nwx/aviation/conv) "Convective SIGMETS,digatmos/nwx/aviation/conv,%{ymdh}.conv"
+
+# International Sigmets
+set export(dirs,da/nwx/aviation/intlsig) "International SIGMETS,digatmos/nwx/aviation/intlsig,%{ymdh}.intl"
+
+# SIGMETS
+set export(dirs,da/nwx/aviation/sigmet.sgmt) "Sigmets,digatmos/nwx/aviation/sigmet,%{ymdh}.sgmt"
+
+# AIRMETS
+set export(dirs,da/nwx/old/aviation/airmet) "Airmets,digatmos/nwx/old/aviation/airmet,%{ymdh}.airm"
+
+# Offshore Area
+set export(dirs,da/nwx/aviation/offshore) "Offshore Area,digatmos/nwx/aviation/offshore,%{ymdh}.offsh"
+
+# CWA
+set export(dirs,da/nwx/aviation/cwa) "CWA,digatmos/nwx/aviation/cwa,%{ymdh}.cwa"
+
+# Meteorological Impact Statements (MIS)
+set export(dirs,da/nwx/aviation/mis) "Meteorological Impact Statements,digatmos/nwx/aviation/mis,%{ymdh}.mis"
+
+#
+# MOS
+#
+
+# NGM MOS
+set export(dirs,da/nwx/mos/ngm.ngmmos) "NGM MOS,digatmos/nwx/mos/ngm,%{ymdh}.ngmmos" 
+
+# NGM City Guidance -- US, Canada, and the Gulf of Mexico
+set export(dirs,da/nwx/mos/ngm.ngmgd) "NGM City Guidance,digatmos/nwx/mos/ngm,%{ymdh}.ngmgd"
+
+# ETA City Guidance -- US, Canada, and the Gulf of Mexico
+set export(dirs,da/nwx/mos/eta) "ETA City Guidance,digatmos/nwx/mos/eta,%{ymdh}.etagd"
+
+# GFS Marine
+set export(dirs,da/nwx/mos/marine) "GFS Marine,digatmos/nwx/mos/marine,%{ymdh}.marnmos"
+
+#
+# HPC Discussions
+#
+
+# Model Discussion
+set export(dirs,da/nwx/hpc/prog.disc) "Model Discussion,digatmos/nwx/hpc/prog,%{ymdh}.disc"
+
+# Extended Forecast Discussion
+set export(dirs,da/nwx/hpc/extend) "Extended Forecast Discussion,digatmos/nwx/hpc/extend,%{ymdh}.extend"
+
+# Hemispheric Map Discussion and 500mb Map Type Correlations
+set export(dirs,da/nwx/hpc/hemi) "Hemispheric Map Discussion and 500mb Map Type Correlations,digatmos/nwx/hpc/hemi,%{ymdh}.hemi"
+
+# NMC Prognostic Discussion (Basic Weather)
+set export(dirs,da/nwx/hpc/prog.prog) "NMC Prognostic Discussion (Basic Weather),digatmos/nwx/hpc/prog,%{ymdh}.prog"
+
+# Quantitative Precipitation Forecast Discussion
+set export(dirs,da/nwx/hpc/qpf.qpf) "Quantitative Precipitation Forecast Discussion,digatmos/nwx/hpc/qpf,%{ymdh}.qpf"
+
+# Quantitative Precipitation Forecast Excessive Rainfall Discussion
+set export(dirs,da/nwx/hpc/qpf.qpferp) "Quantitative Precipitation Forecast Excessive Rainfall Discussion,digatmos/nwx/hpc/qpf,%{ymdh}.qpferp"
+
+# Heavy Snowfall Discussion
+set export(dirs,da/nwx/hpc/hvysnow) "Heavy Snowfall Discussion,digatmos/nwx/hpc/hvysnow,%{ymdh}.hvysnow"
+
+# Coded Fronts Analysis
+set export(dirs,da/nwx/hpc/fronts) "Coded Fronts Analysis,digatmos/nwx/hpc/fronts,%{ymdh}.front"
+
+# Coded Fronts Forecast
+set export(dirs,da/nwx/hpc/forecast) "Coded Fronts Forecast,digatmos/nwx/hpc/forecast,%{ymdh}.fcst"
+
+# Extended Pacific Forecast
+set export(dirs,da/nwx/hpc/expac) "Extended Pacific Forecast,digatmos/nwx/hpc/expac,%{ymdh}.expac"
+
+# Heat Index - Mean
+set export(dirs,da/nwx/hpc/heat.hmean) "Heat Index - Mean,digatmos/nwx/hpc/heat,%{ymdh}.hmean"
+
+# Heat Index - Max
+set export(dirs,da/nwx/hpc/heat.hmax) "Heat Index - Max,digatmos/nwx/hpc/heat,%{ymdh}.hmax"
+
+# Heat Index - Min
+set export(dirs,da/nwx/hpc/heat.hmin) "Heat Index - Min,digatmos/nwx/hpc/heat,%{ymdh}.hmin"
+
+# SDM Messages
+set export(dirs,da/nwx/hpc/sdm) "SDM Messages,digatmos/nwx/hpc/sdm,%{ymdh}.sdm"
+
+# International Messages
+set export(dirs,da/nwx/hpc/intl) "International Messages,digatmos/nwx/hpc/intl,%{ymdh}.intl"
+
+# Storm Summaries
+set export(dirs,da/nwx/hpc/storm) "Storm Summaries,digatmos/nwx/hpc/storm,%{ymdh}.storm"
+
+#
+# CPC Products
+#
+
+# 6-10 Day Forecast
+set export(dirs,da/nwx/cpc/6_10_fcst) "6-10 Day Forecast,digatmos/nwx/cpc/6_10_fcst,%{ymdh}.f610"
+
+# 6-10 Day Narative
+set export(dirs,da/nwx/cpc/6_10_nrtv) "6-10 Day Narative,digatmos/nwx/cpc/6_10_nrtv,%{ymdh}.n610"
+
+# 30 Day Narative
+set export(dirs,da/nwx/cpc/30_nrtv) "30 Day Narative,digatmos/nwx/cpc/30_nrtv,%{ymdh}.n30"
+
+# 90 Day Narative
+set export(dirs,da/nwx/cpc/90_nrtv) "90 Day Narative,digatmos/nwx/cpc/90_nrtv,%{ymdh}.n90"
+
+# 30 & 90 Day Narative for Hawaii
+set export(dirs,da/nwx/cpc/hawaii) "30 and 90 Day Narative for Hawaii,digatmos/nwx/cpc/hawaii,%{ymdh}.hawaii"
+
+# Threats Assessment Discussion
+set export(dirs,da/nwx/cpc/threats) "Threats Assessment Discussion,digatmos/nwx/cpc/threats,%{ymdh}.threats"
+
+# U.S. Drought Monitor Analysis Discussion
+set export(dirs,da/nwx/cpc/drought) "U.S. Drought Monitor Analysis Discussion,digatmos/nwx/cpc/drought,%{ymdh}.drought"
+
+#
+# Volcano Products
+#
+
+# Volcanic Ash Advisory Statements
+set export(dirs,da/nwx/volcano/volcano) "Volcanic Ash Advisory Statements,digatmos/nwx/volcano/volcano,%{ymdh}.volc"
+
+# Volcano Warnings/SIGMETS
+set export(dirs,da/nwx/volcano/volcwarn) "Volcano Warnings/Sigmets,digatmos/nwx/volcano/volcwarn,%{ymdh}.vlcw"
+
+# Volcano Ash Forecast/Avalanch Forecast
+set export(dirs,da/nwx/volcano/volcfcst) "Volcano Ash Forecast/Avalanch Forecast,digatmos/nwx/volcano/volcfcst,%{ymdh}.vlcf"
+
+# Alerts and Administrative Messages
+set export(dirs,da/nwx/admin/ada) "Alerts and Administrative Messages,digatmos/nwx/admin/ada,%{ymdh}.ada"
+set export(dirs,da/nwx/admin/adm) "Alerts and Administrative Messages,digatmos/nwx/admin/adm,%{ymdh}.adm"
+set export(dirs,da/nwx/admin/adr) "Alerts and Administrative Messages,digatmos/nwx/admin/adr,%{ymdh}.adr"
+set export(dirs,da/nwx/admin/adx) "Alerts and Administrative Messages,digatmos/nwx/admin/adx,%{ymdh}.adx"
+set export(dirs,da/nwx/admin/ini) "Alerts and Administrative Messages,digatmos/nwx/admin/ini,%{ymdh}.ini"
+
+# Agricultural products
+set export(dirs,da/nwx/ag_prod/agf) "Agricultural Products,digatmos/nwx/ag_prod/agf,%{ymdh}.agf"
+set export(dirs,da/nwx/ag_prod/ago) "Agricultural Products,digatmos/nwx/ag_prod/ago,%{ymdh}.ago"
+set export(dirs,da/nwx/ag_prod/fwl) "Agricultural Products,digatmos/nwx/ag_prod/fwl,%{ymdh}.fwl"
+set export(dirs,da/nwx/ag_prod/saf) "Agricultural Products,digatmos/nwx/ag_prod/saf,%{ymdh}.saf"
+set export(dirs,da/nwx/ag_prod/wcr) "Agricultural Products,digatmos/nwx/ag_prod/wcr,%{ymdh}.wda"
+
+# Air Quality Products
+set export(dirs,da/nwx/air_qual/apg) "Air Quality Products,digatmos/nwx/air_qual/apg,%{ymdh}.apg"
+set export(dirs,da/nwx/air_qual/aqi) "Air Quality Products,digatmos/nwx/air_qual/aqi,%{ymdh}.aqi"
+set export(dirs,da/nwx/air_qual/asa) "Air Quality Products,digatmos/nwx/air_qual/asa,%{ymdh}.asa"
+
+# ASOS summaries
+set export(dirs,da/nwx/asos/rr6) "ASOS summaries,digatmos/nwx/asos/rr6,%{ymdh}.rr6"
+set export(dirs,da/nwx/asos/rr7) "ASOS summaries,digatmos/nwx/asos/rr7,%{ymdh}.rr7"
+
+# Avalanche
+set export(dirs,da/nwx/avalanche/ava) "Avalanche,digatmos/nwx/avalanche/ava,%{ymdh}.ava"
+set export(dirs,da/nwx/avalanche/avm) "Avalanche,digatmos/nwx/avalanche/avm,%{ymdh}.avm"
+set export(dirs,da/nwx/avalanche/avw) "Avalanche,digatmos/nwx/avalanche/avw,%{ymdh}.avw"
+set export(dirs,da/nwx/avalanche/sab) "Avalanche,digatmos/nwx/avalanche/sab,%{ymdh}.sab"
+set export(dirs,da/nwx/avalanche/sag) "Avalanche,digatmos/nwx/avalanche/sag,%{ymdh}.sag"
+set export(dirs,da/nwx/avalanche/swe) "Avalanche,digatmos/nwx/avalanche/swe,%{ymdh}.swe"
+set export(dirs,da/nwx/avalanche/wsw) "Avalanche,digatmos/nwx/avalanche/wsw,%{ymdh}.wsw"
+
+# Aviation
+set export(dirs,da/nwx/aviation/aww) "Aviation,digatmos/nwx/aviation/aww,%{ymdh}.aww"
+set export(dirs,da/nwx/aviation/oav) "Aviation,digatmos/nwx/aviation/oav,%{ymdh}.oav"
+set export(dirs,da/nwx/aviation/rfr) "Aviation,digatmos/nwx/aviation/rfr,%{ymdh}.rfr"
+set export(dirs,da/nwx/aviation/sad) "Aviation,digatmos/nwx/aviation/sad,%{ymdh}.sad"
+set export(dirs,da/nwx/aviation/sam) "Aviation,digatmos/nwx/aviation/sam,%{ymdh}.sam"
+set export(dirs,da/nwx/aviation/sig) "Aviation,digatmos/nwx/aviation/sig,%{ymdh}.sig"
+set export(dirs,da/nwx/aviation/wst) "Aviation,digatmos/nwx/aviation/wst,%{ymdh}.wst"
+set export(dirs,da/nwx/aviation/wsv) "Aviation,digatmos/nwx/aviation/wsv,%{ymdh}.wsv"
+set export(dirs,da/nwx/aviation/area) "Aviation,digatmos/nwx/aviation/area,%{ymdh}.area"
+set export(dirs,da/nwx/aviation/airmet) "Aviation,digatmos/nwx/aviation/airmet,%{ymdh}.airm"
+set export(dirs,da/nwx/aviation/sigmet.sgmt) "Aviation,digatmos/nwx/aviation/sigmet,%{ymdh}.sgmt"
+
+# Civil Advisory Products
+set export(dirs,da/nwx/civil_advs/awg) "Civil Advisory Products,digatmos/nwx/civil_advs/awg,%{ymdh}.awg"
+set export(dirs,da/nwx/civil_advs/cae) "Civil Advisory Products,digatmos/nwx/civil_advs/cae,%{ymdh}.cae"
+set export(dirs,da/nwx/civil_advs/cdw) "Civil Advisory Products,digatmos/nwx/civil_advs/cdw,%{ymdh}.cdw"
+set export(dirs,da/nwx/civil_advs/cem) "Civil Advisory Products,digatmos/nwx/civil_advs/cem,%{ymdh}.cem"
+set export(dirs,da/nwx/civil_advs/evi) "Civil Advisory Products,digatmos/nwx/civil_advs/evi,%{ymdh}.evi"
+set export(dirs,da/nwx/civil_advs/hmw) "Civil Advisory Products,digatmos/nwx/civil_advs/hmw,%{ymdh}.hmw"
+set export(dirs,da/nwx/civil_advs/lae) "Civil Advisory Products,digatmos/nwx/civil_advs/lae,%{ymdh}.lae"
+set export(dirs,da/nwx/civil_advs/lew) "Civil Advisory Products,digatmos/nwx/civil_advs/lew,%{ymdh}.lew"
+set export(dirs,da/nwx/civil_advs/nuw) "Civil Advisory Products,digatmos/nwx/civil_advs/nuw,%{ymdh}.nuw"
+set export(dirs,da/nwx/civil_advs/rhw) "Civil Advisory Products,digatmos/nwx/civil_advs/rhw,%{ymdh}.rhw"
+set export(dirs,da/nwx/civil_advs/sds) "Civil Advisory Products,digatmos/nwx/civil_advs/sds,%{ymdh}.sds"
+set export(dirs,da/nwx/civil_advs/spw) "Civil Advisory Products,digatmos/nwx/civil_advs/spw,%{ymdh}.spw"
+set export(dirs,da/nwx/civil_advs/sto) "Civil Advisory Products,digatmos/nwx/civil_advs/sto,%{ymdh}.sto"
+set export(dirs,da/nwx/civil_advs/toe) "Civil Advisory Products,digatmos/nwx/civil_advs/toe,%{ymdh}.toe"
+
+# Climate
+set export(dirs,da/nwx/climate/cf6) "Climate,digatmos/nwx/climate/cf6,%{ymdh}.cf6"
+set export(dirs,da/nwx/climate/cli) "Climate,digatmos/nwx/climate/cli,%{ymdh}.cli"
+set export(dirs,da/nwx/climate/clm) "Climate,digatmos/nwx/climate/clm,%{ymdh}.clm"
+set export(dirs,da/nwx/climate/cmm) "Climate,digatmos/nwx/climate/cmm,%{ymdh}.cmm"
+
+# Fire
+set export(dirs,da/nwx/fire/fdi) "Fire,digatmos/nwx/fire/fdi,%{ymdh}.fdi"
+set export(dirs,da/nwx/fire/frw) "Fire,digatmos/nwx/fire/frw,%{ymdh}.frw"
+set export(dirs,da/nwx/fire/fwa) "Fire,digatmos/nwx/fire/fwa,%{ymdh}.fwa"
+set export(dirs,da/nwx/fire/fwe) "Fire,digatmos/nwx/fire/fwe,%{ymdh}.fwe"
+set export(dirs,da/nwx/fire/fwf) "Fire,digatmos/nwx/fire/fwf,%{ymdh}.fwf"
+set export(dirs,da/nwx/fire/fwm) "Fire,digatmos/nwx/fire/fwm,%{ymdh}.fwm"
+set export(dirs,da/nwx/fire/fwn) "Fire,digatmos/nwx/fire/fwn,%{ymdh}.fwn"
+set export(dirs,da/nwx/fire/fwo) "Fire,digatmos/nwx/fire/fwo,%{ymdh}.fwo"
+set export(dirs,da/nwx/fire/fws) "Fire,digatmos/nwx/fire/fws,%{ymdh}.fws"
+set export(dirs,da/nwx/fire/fww) "Fire,digatmos/nwx/fire/fww,%{ymdh}.fww"
+set export(dirs,da/nwx/fire/pbf) "Fire,digatmos/nwx/fire/pbf,%{ymdh}.pbf"
+set export(dirs,da/nwx/fire/rfd) "Fire,digatmos/nwx/fire/rfd,%{ymdh}.rfd"
+set export(dirs,da/nwx/fire/rfw) "Fire,digatmos/nwx/fire/rfw,%{ymdh}.rfw"
+set export(dirs,da/nwx/fire/smf) "Fire,digatmos/nwx/fire/smf,%{ymdh}.smf"
+
+# Flood/Flash Flood Products
+set export(dirs,da/nwx/flood/esf) "Flood/Flash Flood Products,digatmos/nwx/flood/esf,%{ymdh}.esf"
+set export(dirs,da/nwx/flood/ffa) "Flood/Flash Flood Products,digatmos/nwx/flood/ffa,%{ymdh}.ffa"
+set export(dirs,da/nwx/flood/ffg) "Flood/Flash Flood Products,digatmos/nwx/flood/ffg,%{ymdh}.ffg"
+set export(dirs,da/nwx/flood/ffh) "Flood/Flash Flood Products,digatmos/nwx/flood/ffh,%{ymdh}.ffh"
+set export(dirs,da/nwx/flood/ffs) "Flood/Flash Flood Products,digatmos/nwx/flood/ffs,%{ymdh}.ffs"
+set export(dirs,da/nwx/flood/fln) "Flood/Flash Flood Products,digatmos/nwx/flood/fln,%{ymdh}.fln"
+set export(dirs,da/nwx/flood/fls) "Flood/Flash Flood Products,digatmos/nwx/flood/fls,%{ymdh}.fls"
+set export(dirs,da/nwx/flood/ffw) "Flood/Flash Flood Products,digatmos/nwx/flood/ffw,%{ymdh}.ffw"
+set export(dirs,da/nwx/flood/flw) "Flood/Flash Flood Products,digatmos/nwx/flood/flw,%{ymdh}.flw"
+
+# Coded analysis/forecast
+set export(dirs,da/nwx/fronts/cod) "Coded analysis/forecast,digatmos/nwx/fronts/cod,%{ymdh}.cod"
+
+# Hydrometeorological Messages/Discussions/Products
+set export(dirs,da/nwx/hydro/hcm) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/hcm,%{ymdh}.hcm"
+set export(dirs,da/nwx/hydro/hmd) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/hmd,%{ymdh}.hmd"
+set export(dirs,da/nwx/hydro/hyd) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/hyd,%{ymdh}.hyd"
+set export(dirs,da/nwx/hydro/hym) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/hym,%{ymdh}.hym"
+set export(dirs,da/nwx/hydro/rr1) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr1,%{ymdh}.rr1"
+set export(dirs,da/nwx/hydro/rr2) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr2,%{ymdh}.rr2"
+set export(dirs,da/nwx/hydro/rr3) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr3,%{ymdh}.rr3"
+set export(dirs,da/nwx/hydro/rr4) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr4,%{ymdh}.rr4"
+set export(dirs,da/nwx/hydro/rr5) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr5,%{ymdh}.rr5"
+set export(dirs,da/nwx/hydro/rr6) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr6,%{ymdh}.rr6"
+set export(dirs,da/nwx/hydro/rr7) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr7,%{ymdh}.rr7"
+set export(dirs,da/nwx/hydro/rr8) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr8,%{ymdh}.rr8"
+set export(dirs,da/nwx/hydro/rr9) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rr9,%{ymdh}.rr9"
+set export(dirs,da/nwx/hydro/rra) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rra,%{ymdh}.rra"
+set export(dirs,da/nwx/hydro/rrm) "Hydrometeorological Messages/Discussions/Products,digatmos/nwx/hydro/rrm,%{ymdh}.rrm"
+
+# Coastal/Great Lakes/Offshore/Ice Marine Products
+set export(dirs,da/nwx/marine/cfw) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/cfw,%{ymdh}.cfw"
+set export(dirs,da/nwx/marine/cwf) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/cwf,%{ymdh}.cwf"
+set export(dirs,da/nwx/marine/glf) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/glf,%{ymdh}.glf"
+set export(dirs,da/nwx/marine/gls) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/gls,%{ymdh}.gls"
+set export(dirs,da/nwx/marine/hsf) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/hsf,%{ymdh}.hsf"
+set export(dirs,da/nwx/marine/ice) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/ice,%{ymdh}.ice"
+set export(dirs,da/nwx/marine/iob) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/iob,%{ymdh}.iob"
+set export(dirs,da/nwx/marine/lsh) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/lsh,%{ymdh}.lsh"
+set export(dirs,da/nwx/marine/maw) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/maw,%{ymdh}.maw"
+set export(dirs,da/nwx/marine/mim) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/mim,%{ymdh}.mim"
+set export(dirs,da/nwx/marine/mrp) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/mrp,%{ymdh}.mrp"
+set export(dirs,da/nwx/marine/mvf) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/mvf,%{ymdh}.mvf"
+set export(dirs,da/nwx/marine/mws) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/mws,%{ymdh}.mws"
+set export(dirs,da/nwx/marine/nsh) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/nsh,%{ymdh}.nsh"
+set export(dirs,da/nwx/marine/ocd) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/ocd,%{ymdh}.ocd"
+set export(dirs,da/nwx/marine/off) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/off,%{ymdh}.off"
+set export(dirs,da/nwx/marine/omr) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/omr,%{ymdh}.omr"
+set export(dirs,da/nwx/marine/osw) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/osw,%{ymdh}.osw"
+set export(dirs,da/nwx/marine/pls) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/pls,%{ymdh}.pls"
+set export(dirs,da/nwx/marine/smw) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/smw,%{ymdh}.smw"
+set export(dirs,da/nwx/marine/srf) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/srf,%{ymdh}.srf"
+set export(dirs,da/nwx/marine/tid) "Coastal/Great Lakes/Offshore/Ice Marine Products,digatmos/nwx/marine/tid,%{ymdh}.tid"
+
+#
+# Miscellaneous Products
+#
+set export(dirs,da/nwx/misc/esg) "Extended Streamflow Guidance,digatmos/nwx/misc/esg,%{ymdh}.esg"
+set export(dirs,da/nwx/misc/esp) "Extended Streamflow Prediction,digatmos/nwx/misc/esp,%{ymdh}.esp"
+set export(dirs,da/nwx/misc/ess) "Water Supply Outlook,digatmos/nwx/misc/ess,%{ymdh}.ess"
+set export(dirs,da/nwx/misc/gsm) "General Status Message,digatmos/nwx/misc/gsm,%{ymdh}.gsm"
+set export(dirs,da/nwx/misc/stq) "Spot Forecast Request,digatmos/nwx/misc/stq,%{ymdh}.stq"
+set export(dirs,da/nwx/misc/twb) "Transcribed Weather Broadcast,digatmos/nwx/misc/twb,%{ymdh}.twb"
+
+# PMD - Prognostic_Meteorological_Discussion (Basic Weather)
+set export(dirs,da/nwx/misc/pmdca) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdca,%{ymdh}.pmdca"
+set export(dirs,da/nwx/misc/pmdhi) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdhi,%{ymdh}.pmdhi"
+set export(dirs,da/nwx/misc/pmdsa) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdsa,%{ymdh}.pmdsa"
+set export(dirs,da/nwx/misc/pmdepd) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdepd,%{ymdh}.pmdepd"
+set export(dirs,da/nwx/misc/pmdep3) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdep3,%{ymdh}.pmdep3"
+set export(dirs,da/nwx/misc/pmdep4) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdep4,%{ymdh}.pmdep4"
+set export(dirs,da/nwx/misc/pmdep5) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdep5,%{ymdh}.pmdep5"
+set export(dirs,da/nwx/misc/pmdep6) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdep6,%{ymdh}.pmdep6"
+set export(dirs,da/nwx/misc/pmdep7) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdep7,%{ymdh}.pmdep7"
+set export(dirs,da/nwx/misc/pmdspd) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdspd,%{ymdh}.pmdspd"
+set export(dirs,da/nwx/misc/pmdthr) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdthr,%{ymdh}.pmdthr"
+set export(dirs,da/nwx/misc/pmdhmd) "Prognostic Meteorological Discussion,digatmos/nwx/misc/pmdhmd,%{ymdh}.pmdhmd"
+set export(dirs,da/nwx/misc/preepd) "Prognostic Meteorological Discussion,digatmos/nwx/misc/preepd,%{ymdh}.preepd"
+
+# EFP - 3_to_5_Day_Extended_Forecast
+set export(dirs,da/nwx/extend/efp) "3 to 5 Day Extended Forecast,digatmos/nwx/extend/efp,%{ymdh}.efp"
+
+# Extended Forecast Discussion
+set export(dirs,da/nwx/extend.extend) "Extended Forecast Discussion,digatmos/nwx/extend,%{ymdh}.extend"
+
+# Hemispheric Map Discussion AND 500mb Map Type Correlations
+set export(dirs,da/nwx/hemi) "Hemispheric Map Discussion AND 500mb Map Type Correlations,digatmos/nwx/hemi,%{ymdh}.hemi"
+
+#
+# Model Products
+#
+set export(dirs,da/nwx/model/fan) "Model Products,digatmos/nwx/model/fan,%{ymdh}.fan"
+set export(dirs,da/nwx/model/fmr) "Model Products,digatmos/nwx/model/fmr,%{ymdh}.fmr"
+set export(dirs,da/nwx/model/foh) "Model Products,digatmos/nwx/model/foh,%{ymdh}.foh"
+set export(dirs,da/nwx/model/frh) "Model Products,digatmos/nwx/model/frh,%{ymdh}.frh"
+set export(dirs,da/nwx/model/ftj) "Model Products,digatmos/nwx/model/ftj,%{ymdh}.ftj"
+set export(dirs,da/nwx/model/ftp) "Model Products,digatmos/nwx/model/ftp,%{ymdh}.ftp"
+set export(dirs,da/nwx/model/fwc) "Model Products,digatmos/nwx/model/fwc,%{ymdh}.fwc"
+set export(dirs,da/nwx/model/fzl) "Model Products,digatmos/nwx/model/fzl,%{ymdh}.fzl"
+set export(dirs,da/nwx/model/mav) "Model Products,digatmos/nwx/model/mav,%{ymdh}.mav"
+set export(dirs,da/nwx/model/met) "Model Products,digatmos/nwx/model/met,%{ymdh}.met"
+set export(dirs,da/nwx/model/mex) "Model Products,digatmos/nwx/model/mex,%{ymdh}.mex"
+set export(dirs,da/nwx/model/pfm) "Model Products,digatmos/nwx/model/pfm,%{ymdh}.pfm"
+set export(dirs,da/nwx/model/rdf) "Model Products,digatmos/nwx/model/rdf,%{ymdh}.rdf"
+set export(dirs,da/nwx/model/rdg) "Model Products,digatmos/nwx/model/rdg,%{ymdh}.rdg"
+
+#
+# Non-Weather Events Productsdnl non_weather_events
+#
+# EQR - Earthquake_report
+# EQW - Earthquake_warning
+set export(dirs,da/nwx/non_wx_events/eqr) "Earthquake Report,digatmos/nwx/non_wx_events/eqr,%{ymdh}.eqr"
+set export(dirs,da/nwx/non_wx_events/eqw) "Earthquake Warning,digatmos/nwx/non_wx_events/eqw,%{ymdh}.eqw"
+
+# Observation Data Products
+set export(dirs,da/nwx/obs_data/lco) "Observation Data Products,digatmos/nwx/obs_data/lco,%{ymdh}.lco"
+set export(dirs,da/nwx/obs_data/scd) "Observation Data Products,digatmos/nwx/obs_data/scd,%{ymdh}.scd"
+set export(dirs,da/nwx/obs_data/taf) "Observation Data Products,digatmos/nwx/obs_data/taf,%{ymdh}.taf"
+
+# Outlook Products
+set export(dirs,da/nwx/outlook/eol) "Outlook Products,digatmos/nwx/outlook/eol,%{ymdh}.eol"
+set export(dirs,da/nwx/outlook/eon) "Outlook Products,digatmos/nwx/outlook/eon,%{ymdh}.eon"
+set export(dirs,da/nwx/outlook/hwo) "Outlook Products,digatmos/nwx/outlook/hwo,%{ymdh}.hwo"
+
+# Precipitation Products
+set export(dirs,da/nwx/precip/map) "Precipitation Products,digatmos/nwx/precip/map,%{ymdh}.map"
+
+# Public products
+set export(dirs,da/nwx/pub_prod/afd) "Public Products,digatmos/nwx/pub_prod/afd,%{ymdh}.afd"
+set export(dirs,da/nwx/pub_prod/afm) "Public Products,digatmos/nwx/pub_prod/afm,%{ymdh}.afm"
+set export(dirs,da/nwx/pub_prod/afp) "Public Products,digatmos/nwx/pub_prod/afp,%{ymdh}.afp"
+set export(dirs,da/nwx/pub_prod/aws) "Public Products,digatmos/nwx/pub_prod/aws,%{ymdh}.aws"
+set export(dirs,da/nwx/pub_prod/awu) "Public Products,digatmos/nwx/pub_prod/awu,%{ymdh}.awu"
+set export(dirs,da/nwx/pub_prod/ccf) "Public Products,digatmos/nwx/pub_prod/ccf,%{ymdh}.ccf"
+set export(dirs,da/nwx/pub_prod/lfp) "Public Products,digatmos/nwx/pub_prod/lfp,%{ymdh}.lfp"
+set export(dirs,da/nwx/pub_prod/lsr) "Public Products,digatmos/nwx/pub_prod/lsr,%{ymdh}.lsr"
+set export(dirs,da/nwx/pub_prod/mis) "Public Products,digatmos/nwx/pub_prod/mis,%{ymdh}.mis"
+set export(dirs,da/nwx/pub_prod/now) "Public Products,digatmos/nwx/pub_prod/now,%{ymdh}.now"
+set export(dirs,da/nwx/pub_prod/opu) "Public Products,digatmos/nwx/pub_prod/opu,%{ymdh}.opu"
+set export(dirs,da/nwx/pub_prod/pns) "Public Products,digatmos/nwx/pub_prod/pns,%{ymdh}.pns"
+set export(dirs,da/nwx/pub_prod/rec) "Public Products,digatmos/nwx/pub_prod/rec,%{ymdh}.rec"
+set export(dirs,da/nwx/pub_prod/rer) "Public Products,digatmos/nwx/pub_prod/rer,%{ymdh}.rer"
+set export(dirs,da/nwx/pub_prod/rtp) "Public Products,digatmos/nwx/pub_prod/rtp,%{ymdh}.rtp"
+set export(dirs,da/nwx/pub_prod/rws) "Public Products,digatmos/nwx/pub_prod/rws,%{ymdh}.rws"
+set export(dirs,da/nwx/pub_prod/rzf) "Public Products,digatmos/nwx/pub_prod/rzf,%{ymdh}.rzf"
+set export(dirs,da/nwx/pub_prod/scc) "Public Products,digatmos/nwx/pub_prod/scc,%{ymdh}.scc"
+set export(dirs,da/nwx/pub_prod/scs) "Public Products,digatmos/nwx/pub_prod/scs,%{ymdh}.scs"
+set export(dirs,da/nwx/pub_prod/sfp) "Public Products,digatmos/nwx/pub_prod/sfp,%{ymdh}.sfp"
+set export(dirs,da/nwx/pub_prod/sft) "Public Products,digatmos/nwx/pub_prod/sft,%{ymdh}.sft"
+set export(dirs,da/nwx/pub_prod/sls) "Public Products,digatmos/nwx/pub_prod/sls,%{ymdh}.sls"
+set export(dirs,da/nwx/pub_prod/sps) "Public Products,digatmos/nwx/pub_prod/sps,%{ymdh}.sps"
+set export(dirs,da/nwx/pub_prod/stp) "Public Products,digatmos/nwx/pub_prod/stp,%{ymdh}.stp"
+set export(dirs,da/nwx/pub_prod/swr) "Public Products,digatmos/nwx/pub_prod/swr,%{ymdh}.swr"
+set export(dirs,da/nwx/pub_prod/tav) "Public Products,digatmos/nwx/pub_prod/tav,%{ymdh}.tav"
+set export(dirs,da/nwx/pub_prod/tpt) "Public Products,digatmos/nwx/pub_prod/tpt,%{ymdh}.tpt"
+set export(dirs,da/nwx/pub_prod/tvl) "Public Products,digatmos/nwx/pub_prod/tvl,%{ymdh}.tvl"
+set export(dirs,da/nwx/pub_prod/wcn) "Public Products,digatmos/nwx/pub_prod/wcn,%{ymdh}.wcn"
+set export(dirs,da/nwx/pub_prod/wvm) "Public Products,digatmos/nwx/pub_prod/wvm,%{ymdh}.wvm"
+set export(dirs,da/nwx/pub_prod/zfp) "Public Products,digatmos/nwx/pub_prod/zfp,%{ymdh}.zfp"
+
+#
+# Quantitative Precipitation Forecast Products
+#
+# QPF - QPF - the PTR, RSA and STR products
+set export(dirs,da/nwx/qpf/qpf) "Quantitative Precipitation Forecast Products,digatmos/nwx/qpf/qpf,%{ymdh}.qpf"
+
+# QPFERD - QPF - Excessive Rainfall
+# QPFHSD - QPF - Heavy Snowfall
+# QPFPFD - QPF - Quantitative precipitation forecast discussion
+set export(dirs,da/nwx/qpf/qpferd) "Excessive Rainfall,digatmos/nwx/qpf/qpferd,%{ymdh}.qpferd"
+set export(dirs,da/nwx/qpf/qpfhsd) "Heavy Snowfall,digatmos/nwx/qpf/qpfhsd,%{ymdh}.qpfhsd"
+set export(dirs,da/nwx/qpf/qpfpfd) "Quantitative Precipitation Forecast Discussion,digatmos/nwx/qpf/qpfpfd,%{ymdh}.qpfpfd"
+
+# QPS - Quantitavive_Precipitation_Statement
+set export(dirs,da/nwx/qpf/qps) "Quantitavive_Precipitation_Statement,digatmos/nwx/qpf/qps,%{ymdh}.qps"
+
+# Radar Products
+# FTM - WSR88_Radar_Outage_Notification/Free_Text_Message
+# MRM - Missing_Radar_Message_(WSR_88D)
+set export(dirs,da/nwx/radar/ftm) "WSR88 Radar Outage Notification,digatmos/nwx/radar/ftm,%{ymdh}.ftm"
+set export(dirs,da/nwx/radar/mrm) "Missing Radar Message,digatmos/nwx/radar/mrm,%{ymdh}.mrm"
+
+# River Products
+set export(dirs,da/nwx/river/rva) "River Products,digatmos/nwx/river/rva,%{ymdh}.rva"
+set export(dirs,da/nwx/river/rvd) "River Products,digatmos/nwx/river/rvd,%{ymdh}.rvd"
+set export(dirs,da/nwx/river/rvf) "River Products,digatmos/nwx/river/rvf,%{ymdh}.rvf"
+set export(dirs,da/nwx/river/rvi) "River Products,digatmos/nwx/river/rvi,%{ymdh}.rvi"
+set export(dirs,da/nwx/river/rvm) "River Products,digatmos/nwx/river/rvm,%{ymdh}.rvm"
+set export(dirs,da/nwx/river/rvr) "River Products,digatmos/nwx/river/rvr,%{ymdh}.rvr"
+set export(dirs,da/nwx/river/rvs) "River Products,digatmos/nwx/river/rvs,%{ymdh}.rvs"
+
+# Satellite Products
+set export(dirs,da/nwx/satellite/scp) "Satellite Products,digatmos/nwx/satellite/scp,%{ymdh}.scp"
+set export(dirs,da/nwx/satellite/scv) "Satellite Products,digatmos/nwx/satellite/scv,%{ymdh}.scv"
+set export(dirs,da/nwx/satellite/sim) "Satellite Products,digatmos/nwx/satellite/sim,%{ymdh}.sim"
+
+# Space Products
+set export(dirs,da/nwx/space/mon) "Space Products,digatmos/nwx/space/mon,%{ymdh}.mon"
+
+# Statistical Products
+set export(dirs,da/nwx/stats/mef) "Statistical Products,digatmos/nwx/stats/mef,%{ymdh}.mef"
+set export(dirs,da/nwx/stats/par) "Statistical Products,digatmos/nwx/stats/par,%{ymdh}.par"
+set export(dirs,da/nwx/stats/pvm) "Statistical Products,digatmos/nwx/stats/pvm,%{ymdh}.pvm"
+set export(dirs,da/nwx/stats/sta) "Statistical Products,digatmos/nwx/stats/sta,%{ymdh}.sta"
+set export(dirs,da/nwx/stats/ver) "Statistical Products,digatmos/nwx/stats/ver,%{ymdh}.ver"
+
+# Tropical Products
+set export(dirs,da/nwx/tropical/chg) "Tropical Products,digatmos/nwx/tropical/chg,%{ymdh}.chg"
+set export(dirs,da/nwx/tropical/dsa) "Tropical Products,digatmos/nwx/tropical/dsa,%{ymdh}.dsa"
+set export(dirs,da/nwx/tropical/hls) "Tropical Products,digatmos/nwx/tropical/hls,%{ymdh}.hls"
+set export(dirs,da/nwx/tropical/psh) "Tropical Products,digatmos/nwx/tropical/psh,%{ymdh}.psh"
+set export(dirs,da/nwx/tropical/tca) "Tropical Products,digatmos/nwx/tropical/tca,%{ymdh}.tca"
+set export(dirs,da/nwx/tropical/tcd) "Tropical Products,digatmos/nwx/tropical/tcd,%{ymdh}.tcd"
+set export(dirs,da/nwx/tropical/tce) "Tropical Products,digatmos/nwx/tropical/tce,%{ymdh}.tce"
+set export(dirs,da/nwx/tropical/tcm) "Tropical Products,digatmos/nwx/tropical/tcm,%{ymdh}.tcm"
+set export(dirs,da/nwx/tropical/tcp) "Tropical Products,digatmos/nwx/tropical/tcp,%{ymdh}.tcp"
+set export(dirs,da/nwx/tropical/tcs) "Tropical Products,digatmos/nwx/tropical/tcs,%{ymdh}.tcs"
+set export(dirs,da/nwx/tropical/tcu) "Tropical Products,digatmos/nwx/tropical/tcu,%{ymdh}.tcu"
+set export(dirs,da/nwx/tropical/tma) "Tropical Products,digatmos/nwx/tropical/tma,%{ymdh}.tma"
+set export(dirs,da/nwx/tropical/tsm) "Tropical Products,digatmos/nwx/tropical/tsm,%{ymdh}.tsm"
+set export(dirs,da/nwx/tropical/tsu) "Tropical Products,digatmos/nwx/tropical/tsu,%{ymdh}.tsu"
+set export(dirs,da/nwx/tropical/twd) "Tropical Products,digatmos/nwx/tropical/twd,%{ymdh}.twd"
+set export(dirs,da/nwx/tropical/two) "Tropical Products,digatmos/nwx/tropical/two,%{ymdh}.two"
+set export(dirs,da/nwx/tropical/tws) "Tropical Products,digatmos/nwx/tropical/tws,%{ymdh}.tws"
+
+# Ultraviolet Index Products
+set export(dirs,da/uvi) "Ultraviolet Index Products,digatmos/uvi,%{ymdh}.nwx/uvi/uvi"
+
+# Volcano Products
+set export(dirs,da/nwx/volcano/vva) "Volcano Products,digatmos/nwx/volcano/vva,%{ymdh}.vva"
+set export(dirs,da/nwx/volcano/vow) "Volcano Products,digatmos/nwx/volcano/vow,%{ymdh}.vow"
+
+# Watch and Warning Products
+set export(dirs,da/nwx/watch_warn/npw) "Watch and Warning Products,digatmos/nwx/watch_warn/npw,%{ymdh}.npw"
+set export(dirs,da/nwx/watch_warn/svr) "Watch and Warning Products,digatmos/nwx/watch_warn/svr,%{ymdh}.svr"
+set export(dirs,da/nwx/watch_warn/svs) "Watch and Warning Products,digatmos/nwx/watch_warn/svs,%{ymdh}.svs"
+set export(dirs,da/nwx/watch_warn/tor) "Watch and Warning Products,digatmos/nwx/watch_warn/tor,%{ymdh}.tor"
+set export(dirs,da/nwx/watch_warn/wsw) "Watch and Warning Products,digatmos/nwx/watch_warn/wsw,%{ymdh}.wsw"
+set export(dirs,da/nwx/watch_warn/ffw) "Watch and Warning Products,digatmos/nwx/watch_warn/ffw,%{ymdh}.ffw"
+set export(dirs,da/nwx/watch_warn/flw) "Watch and Warning Products,digatmos/nwx/watch_warn/flw,%{ymdh}.flw"
+#
+# $Id$
+#
+##
+## Decoders data
+##
+
+# dcmetr
+set export(dirs,da/surface) "Surface,digatmos/surface,%{ymdh}.sao"
+
+# Synoptic land reports - dclsfc
+set export(dirs,da/syn) "Synoptic land reports,digatmos/syn,%{ymdh}.syn"
+
+# ship, buoy and CMAN - dcmsfc
+set export(dirs,da/ship) "Ship Buoy and CMAN,digatmos/ship,%{ymdh}.sb"
+
+# 6 Hour Ship Observations
+set export(dirs,da/ship6hr) "6 Hour Ship Observations,digatmos/ship6hr,%{ymdh}.ship"
+
+# Wave Observations (from the ncep pqact.conf)
+set export(dirs,da/wavobs) "Wave Observations,digatmos/wavobs,%{ymdh}.wvob"
+
+# upper air reports and dropsonde reports - dcuair
+set export(dirs,da/upperair) "Upper Air Reports,digatmos/upperair,%{ymdh}.upa"
+set export(dirs,da/drops) "Dropsonde Reports,digatmos/drops,%{ymdh}.drop"
+
+# ngm Mos - dcnmos
+set export(dirs,da/mos.nmos) "NGM Mos,digatmos/mos,%{ymdh}.nmos"
+
+# Decoder for GFS MOS - dcgmos
+set export(dirs,da/mos.gmos) "GFS MOS,digatmos/mos,%{ymdh}.gmos"
+
+# Decoder for GFSX MOS
+set export(dirs,da/mos.xmos) "GFSX MOS,digatmos/mos,%{ymdh}.xmos"
+
+# Decoder for global sea-ice drift bulletins - dcidft
+set export(dirs,da/idft.idft) "Sea-Ice drift,digatmos/idft,%{ymdh}.idft"
+
+# Alaska sea ice bulletins - dcidft
+set export(dirs,da/idft.idak) "Alaska Sea Ice,digatmos/idft,%{ymdh}.idak"
+
+# SPC storm reports - dcstorm [NWUS20 (daily), NWUS22 (Hourly)]
+set export(dirs,da/storm/sels) "SPC Storm Reports,digatmos/storm/sels,%{ymdh}.sels"
+
+# Watch box coordinates - dcwatch
+set export(dirs,da/storm/watches) "Watch box coordinates,digatmos/storm/watches,%{ymdh}.watches"
+
+# dcwarn
+set export(dirs,da/storm/warn) "Warnings,digatmos/storm/warn,%{ymdh}.warn"
+
+# dcwtch
+set export(dirs,da/storm/wtch) "Watches,digatmos/storm/wtch,%{ymdh}.wtch"
+
+# dcwcp
+set export(dirs,da/storm/wcp) "WCP,digatmos/storm/wcp,%{ymdh}.wcp"
+
+# Watchbox outlines /pSLSxx (WWUS32 and WWUS6[1-5])
+set export(dirs,da/storm/svrl) "Watchbox Outlines,digatmos/storm/svrl,%{ymdh}.svrl"
+
+# Hurricane/tropical storm positions and forecasts - dctrop
+set export(dirs,da/storm/tropic/epacific) "Hurricane/tropical storms,digatmos/storm/tropic/epacific,%{ym}.%{wmoid}"
+set export(dirs,da/storm/tropic/wpacific) "Hurricane/tropical storms,digatmos/storm/tropic/wpacific,%{ym}.%{wmoid}"
+set export(dirs,da/storm/tropic/cpacific) "Hurricane/tropical storms,digatmos/storm/tropic/cpacific,%{ym}.%{wmoid}"
+set export(dirs,da/storm/tropic/atlantic) "Hurricane/tropical storms,digatmos/storm/tropic/atlantic,%{ym}.%{wmoid}"
+
+# dchrcn XXXX
+set export(dirs,da/storm/hrcn) "HCRN,digatmos/storm/hrcn,%{ymdh}.hrcn"
+
+# Winter Warnings, Watches and Advisories - dcwstm
+set export(dirs,da/storm/wstm) "Winter Warnings/Watches and Advisories,digatmos/storm/wstm,%{ymdh}.wstm"
+
+# flash flood watches - dcffa
+set export(dirs,da/storm/ffa) "Flash Flood Watches,digatmos/storm/ffa,%{ymdh}.ffa"
+
+# flash flood guidance - dcffg
+set export(dirs,da/storm/ffg) "Flash Flood Guidance,digatmos/storm/ffg,%{ymdh}.ffg"
+
+# Supplemental Climatological Data (SCD) - dcscd
+set export(dirs,da/scd) "Supplemental Climatological Data,digatmos/scd,%{ymdh}.scd"
+
+# Aircraft Observations - dcacft
+set export(dirs,da/acft) "Aircraft Observations,digatmos/acft,%{ymdh}.acf"
+
+# Airmets - dcairm
+set export(dirs,da/airm) "Airmets,digatmos/airm,%{ymdh}.airm"
+
+# International Sigmets - dcisig
+set export(dirs,da/isig) "International Sigmets,digatmos/isig,%{ymdh}.isig"
+
+# Non-convective Sigmets - dcncon
+set export(dirs,da/ncon) "Non-convective Sigmets,digatmos/ncon,%{ymdh}.sgmt"
+
+# Convective Sigmets - dccsig
+set export(dirs,da/csig) "Convective Sigmets,digatmos/csig,%{ymdh}.conv"
+
+# TAFs - dctaf
+set export(dirs,da/taf) "TAFs,digatmos/taf,%{ymdh}.taf"
+
+# Regional Digital Forecasts/Point Forecast Matrices - dcrdf
+set export(dirs,da/rdf) "Regional Digital Forecasts/Point Forecast Matrices,digatmos/rdf,%{ymdh}.rdf"
+
+# watch outline updates - dcwou
+set export(dirs,da/storm/wou) "Watch Outline Updates,digatmos/storm/wou,%{ymd_hm}.wou"
+set export(dirs,da/storm/wcn) "Watch Outline Updates,digatmos/storm/wcn,%{ymd_hm}.wcn"
+
+##
+## End of decoders data
+##
+#
+# $Id$
+#
+
+# Radar (nids) data files
+set export(dirs,da/nexrad/nids/%{awips2}/%{awips1}) "Nids,digatmos/nexrad/nids/%{awips2}/%{awips1},%{awips}_%{ymd_hm}.nids"

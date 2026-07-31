@@ -2,6 +2,39 @@
 # $Id$
 #
 
+pkg_config_exists () {
+    command -v pkg-config >/dev/null 2>&1 || return 1
+    pkg-config --exists "$1" >/dev/null 2>&1
+}
+
+pkg_config_cflags () {
+    command -v pkg-config >/dev/null 2>&1 || return 1
+    pkg-config --cflags "$1" 2>/dev/null
+}
+
+pkg_config_libs () {
+    command -v pkg-config >/dev/null 2>&1 || return 1
+    pkg-config --libs "$1" 2>/dev/null
+}
+
+pkg_config_libname () {
+    command -v pkg-config >/dev/null 2>&1 || return 1
+    set -- `pkg-config --libs-only-l "$1" 2>/dev/null`
+    [ $# -gt 0 ] || return 1
+    printf '%s\n' "${1#-l}"
+}
+
+pick_binary () {
+    for bin in "$@"
+    do
+        command -v "$bin" >/dev/null 2>&1 && {
+            command -v "$bin"
+            return 0
+        }
+    done
+    return 1
+}
+
 # defaults (FreeBSD)
 INCLUDE=".include"
 Q='"'
@@ -88,9 +121,9 @@ case $os in
 
 	TCL_INCDIR=
 	TCL_LIB="tcl8.6"
-	TCLSH=/usr/bin/tclsh8.6
-	WISH=/usr/bin/wish
-	EXPECT=/usr/bin/expect
+	TCLSH=`pick_binary tclsh8.6 tclsh`
+	WISH=`pick_binary wish8.6 wish`
+	EXPECT=`pick_binary expect`
 	#
 	DB_INCDIR=
 	DB_LIB="db-5.3"
@@ -101,40 +134,53 @@ case $os in
 	LOCAL_INCDIR=
 	LOCAL_LIBDIR=
 
+	if pkg_config_exists tcl
+	then
+	   TCL_INCDIR=`pkg_config_cflags tcl`
+	   TCL_LIB=`pkg_config_libname tcl`
+	elif pkg_config_exists tcl8.6
+	then
+	   TCL_INCDIR=`pkg_config_cflags tcl8.6`
+	   TCL_LIB=`pkg_config_libname tcl8.6`
+	elif [ -d /usr/include/tcl8.6 ]
+	then
+	   TCL_INCDIR="-I /usr/include/tcl8.6"
+	fi
+
+	if pkg_config_exists db-5.3
+	then
+	   DB_INCDIR=`pkg_config_cflags db-5.3`
+	   DB_LIB=`pkg_config_libname db-5.3`
+	elif pkg_config_exists db5.3
+	then
+	   DB_INCDIR=`pkg_config_cflags db5.3`
+	   DB_LIB=`pkg_config_libname db5.3`
+	elif pkg_config_exists db
+	then
+	   DB_INCDIR=`pkg_config_cflags db`
+	   DB_LIB=`pkg_config_libname db`
+	elif [ -d /usr/include/db5.3 ]
+	then
+	   DB_INCDIR="-I /usr/include/db5.3"
+	fi
+
 	if [ $flavor = redhat ]
 	then
 	   # alma linux 8
-	   TCL_INCDIR=
-	   TCL_LIB="tcl8.6"
-	   TCLSH=/usr/bin/tclsh8.6
-	   DB_INCDIR=
-	   DB_LIB="db-5.3"
+	   [ -z "$TCL_INCDIR" ] && TCL_INCDIR=
+	   [ -z "$TCL_LIB" ] && TCL_LIB="tcl8.6"
+	   TCLSH=`pick_binary tclsh8.6 tclsh`
+	   [ -z "$DB_INCDIR" ] && DB_INCDIR=
+	   [ -z "$DB_LIB" ] && DB_LIB="db-5.3"
 	   DB_BINDIR=
 	   DB_DUMP_BIN="db5.3_dump"
 	   DB_STAT_BIN="db5.3_stat"
 	elif [ $flavor = debian ]
 	then
-	   # debian 11 or 12
-	   if [ $debian = "11" -o $debian = "12" ]
+	   # debian and ubuntu families
+	   if [ -z "$TCL_INCDIR" ] && [ -d /usr/include/tcl8.6 ]
 	   then
 		TCL_INCDIR="-I /usr/include/tcl8.6"
-	   	TCL_LIB="tcl8.6"
-	   	TCLSH=/usr/bin/tclsh8.6
-	   	DB_INCDIR=
-	   	DB_LIB="db-5.3"
-		DB_BINDIR=
-		DB_DUMP_BIN="db5.3_dump"
-		DB_STAT_BIN="db5.3_stat"
-	   elif [ $ubuntu = "20.04" -o $ubuntu = "24.04" ]
-	   then
- 	   	TCL_INCDIR="-I /usr/include/tcl8.6"
-	   	TCL_LIB="tcl8.6"
-	   	TCLSH=/usr/bin/tclsh8.6
-	   	DB_INCDIR=
-	   	DB_LIB="db-5.3"
-		DB_BINDIR=
-		DB_DUMP_BIN="db5.3_dump"
-		DB_STAT_BIN="db5.3_stat"
 	   fi
     	fi
 	;;

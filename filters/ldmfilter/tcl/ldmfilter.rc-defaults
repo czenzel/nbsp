@@ -1,0 +1,64 @@
+
+
+# First the specific ones.
+lappend cond {
+  [regexp {^sdus} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  set rc_ldmfeed "NNEXRAD";
+  append rc_ldmprodid $rc(WMOHEADER) " /p" $rc(AWIPS);
+  break;
+}
+
+lappend cond {
+  [regexp {^ti[cdgt]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  set rc_ldmfeed "NIMAGE";
+  append rc_ldmprodid [mk_ldm_sat_prodid rc];
+  break;
+}
+
+lappend cond {
+  [regexp {^ti[prs]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  set rc_ldmfeed "NOTHER";
+  append rc_ldmprodid $rc(WMOHEADER);
+  break;
+}
+
+lappend cond {
+  [regexp {^grib$} $rc(nawips)]
+}
+lappend action {
+  set rc_status 0;
+  set rc_ldmfeed "NGRID";
+  append rc_ldmprodid [mk_ldm_grib_prodid rc];
+  break;
+}
+
+# These catch the rest.
+lappend cond {
+  ([regexp {^$} $rc(awips)] == 0)
+}
+lappend action {
+  set rc_status 0;
+  set rc_ldmfeed "WMO";
+  append rc_ldmprodid $rc(WMOHEADER) " /p" $rc(AWIPS);
+  break;
+}
+
+lappend cond {
+  ([regexp {^$} $rc(nawips)] == 0)
+}
+lappend action {
+  set rc_status 0;
+  set rc_ldmfeed "HDS";
+  append rc_ldmprodid $rc(WMOHEADER);
+  break;
+}
+

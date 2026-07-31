@@ -1,0 +1,110 @@
+#
+# Copyright (c) 2005-2007 Jose F. Nieves <nieves@ltp.upr.clu.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../../Makefile.inc
+
+SOURCES = nbspfile.c nbspunz.c nbspz.c nbsppipe.c \
+	nbspgrib.c nbspgrib2.c nbspcat.c nbsprad2info.c \
+	err.c util.c unz.c mfile.c io.c misc.c
+
+COMMONOBJECTS = err.o util.o unz.o io.o misc.o
+
+ALLOBJECTS = nbspfile.o nbspunz.o nbspz.o nbsppipe.o \
+	nbspgrib.o nbspgrib2.o nbspcat.o nbsprad2info.o \
+	${COMMONOBJECTS} ${SHAREDOBJECTS} mfile.o
+
+SHAREDHEADERS = common.h strsplit.h
+SHAREDSOURCES = strsplit.c
+SHAREDOBJECTS =	strsplit.o
+HEADERS = err.h util.h unz.h mfile.h io.h misc.h \
+	const.h config.h ${SHAREDHEADERS}
+
+TARGET_DCNIDS = nbspradinfo nbspradgis
+TARGET_DCGINI = nbspsat nbspsatinfo nbspsatgis
+TARGET_DCGOESR = nbspgoesr nbspgoesrinfo nbspgoesrgis nbspgoesrasc
+TARGET = nbspfile nbspcat nbsppipe nbspunz nbspz \
+	nbspgrib nbspgrib2 \
+	nbsprad2info \
+	${TARGET_DCNIDS} ${TARGET_DCGINI} ${TARGET_DCGOESR}
+
+INCDIRS =       -iquote .  -I/usr/include/libpng16
+LIBDIRS =       
+LIBS =          -lpng16
+INSTALL =       install
+CC =		cc
+CCWFLAGS =	-Wall -Wextra -Wformat-security -Werror
+
+CFLAGS +=	${DEBUGFLAGS} -c ${CCWFLAGS} ${INCDIRS}
+DEBUGFLAGS =	-g
+#DEBUGFLAGS =	-DNDEBUG
+LDFLAGS +=	${LIBDIRS} ${LIBS}
+
+all: ${TARGET}
+
+%.o: %.c ${HEADERS}
+	${CC} ${CFLAGS} $<
+
+common.h: ../../../src/common.h
+	cp ../../../src/common.h .
+
+strsplit.c: ../../../src/strsplit.c
+	cp ../../../src/strsplit.c .
+
+strsplit.h: ../../../src/strsplit.h
+	cp ../../../src/strsplit.h .
+
+nbspfile: nbspfile.o ${COMMONOBJECTS}
+	${CC} -o nbspfile nbspfile.o ${COMMONOBJECTS} ${LDFLAGS}
+
+nbspunz: nbspunz.o ${COMMONOBJECTS} mfile.o
+	${CC} -o nbspunz nbspunz.o ${COMMONOBJECTS} mfile.o ${LDFLAGS}
+
+nbspz: nbspz.o ${COMMONOBJECTS}
+	${CC} -o nbspz nbspz.o ${COMMONOBJECTS} ${LDFLAGS}
+
+nbsppipe: nbsppipe.o ${COMMONOBJECTS}
+	${CC} -o nbsppipe nbsppipe.o ${COMMONOBJECTS} ${LDFLAGS}
+
+nbspgrib: nbspgrib.o ${COMMONOBJECTS}
+	${CC} -o nbspgrib nbspgrib.o ${COMMONOBJECTS} ${LDFLAGS}
+
+nbspgrib2: nbspgrib2.o ${COMMONOBJECTS}
+	${CC} -o nbspgrib2 nbspgrib2.o ${COMMONOBJECTS} ${LDFLAGS}
+
+nbspcat: nbspcat.o ${COMMONOBJECTS} ${SHAREDOBJECTS}
+	${CC} -o nbspcat nbspcat.o ${COMMONOBJECTS} ${SHAREDOBJECTS} ${LDFLAGS}
+
+nbsprad2info: nbsprad2info.o ${COMMONOBJECTS}
+	${CC} -o nbsprad2info nbsprad2info.o ${COMMONOBJECTS} ${LDFLAGS}
+
+${TARGET_DCGINI}:
+	cd dcgini; ${MAKE}
+	mv dcgini/nbspsatinfo .
+	mv dcgini/nbspsatgis .
+	mv dcgini/nbspsat .
+
+${TARGET_DCNIDS}:
+	cd dcnids; ${MAKE}
+	mv dcnids/nbspradinfo .
+	mv dcnids/nbspradgis .
+
+${TARGET_DCGOESR}:
+	cd dcgoesr; ${MAKE}
+	mv dcgoesr/nbspgoesr .
+	mv dcgoesr/nbspgoesrinfo .
+	mv dcgoesr/nbspgoesrgis .
+	mv dcgoesr/nbspgoesrasc .
+
+install:
+	${INSTALL} -m 755 ${TARGET} ${BINDIR}
+
+clean:
+	cd dcnids; ${MAKE} clean
+	cd dcgini; ${MAKE} clean
+	cd dcgoesr; ${MAKE} clean
+	rm -f *~ Makefile ${TARGET} ${ALLOBJECTS} \
+	${SHAREDHEADERS} ${SHAREDSOURCES}

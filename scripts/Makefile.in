@@ -23,6 +23,8 @@ LIBFILES =	nbspd-start.tcl nbspd-stop.tcl
 DOCS =		nbspd.sh-sample
 EXTRA_DOCS =	${RCCONF} ${SYSTEMDCONF}
 TARGET = 	${SAMPLES} ${BINTOOLS} ${LIBTOOLS} ${DOCS}
+SYSTEMDINIT =	nbspd-systemd.conf
+SYSTEMDDIR =	/etc/systemd/system
 
 all: ${TARGET}
 
@@ -66,7 +68,16 @@ startstop.rc-sample: ${STARTSTOPRC}
 	cp ${STARTSTOPRC} startstop.rc-sample
 
 install:
+	if [ -e "${MYCONFDIR}" ] && [ ! -d "${MYCONFDIR}" ]; then \
+		rm -f "${MYCONFDIR}"; \
+	fi
+	${INSTALL} -d ${MYCONFDIR}
 	${INSTALL} -m 0644 ${SAMPLES} ${MYCONFDIR}
+	${INSTALL} -m 0644 ${SYSTEMDINIT} ${MYCONFDIR}
+	if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then \
+		${INSTALL} -d ${SYSTEMDDIR}; \
+		${INSTALL} -m 0644 ${SYSTEMDCONF} ${SYSTEMDDIR}/nbspd.service; \
+	fi
 	${INSTALL} -m 0644 ${DOCS} ${EXTRA_DOCS} ${MYDOCDIR}
 	${INSTALL} -m 0755 ${BINTOOLS} ${BINDIR}
 	${INSTALL} -m 0755 ${LIBTOOLS} ${MYLIBEXECDIR}

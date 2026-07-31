@@ -1,0 +1,21 @@
+#!/usr/bin/tclsh8.5
+#
+# $Id: aaaa6fa09be7eb62d731689f071e1a89e79b49d4 $
+#
+package require grads;
+
+grads::init;
+grads::open "yq";
+
+grads::get_times times;
+set t 1;
+foreach date $times {
+    grads::exec set t $t;
+    grads::exec d "skip(ugrdprs,3);skip(vgrdprs,3);tmpprs";
+    grads::exec draw title Wind/Temp $date;
+    grads::exec printim uvt-$date.png;
+    grads::exec clear;
+    incr t;
+}
+
+grads::end;

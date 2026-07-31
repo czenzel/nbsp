@@ -1,0 +1,24 @@
+#
+# $Id$
+#
+include ../Makefile.inc
+
+TCLGRADS_DIR = tclgrads
+TCLGRADS_LDIR = ${TCLGRADS_DIR}/src/lib
+TCLGRADS_LIB =	${TCLGRADS_LDIR}/grads.tcl
+TCLGRADS_PKGINDEX = ${TCLGRADS_LDIR}/pkgIndex.tcl
+TCLGRADS_FILES = ${TCLGRADS_LIB} ${TCLGRADS_PKGINDEX}
+TCLGRADS_INSTALLDIR = ${MYLIBEXECDIR}/tclgrads
+
+INSTALL =       install
+TCLSH =		@TCLSH@
+
+all:
+	cd ${TCLGRADS_DIR}; ${MAKE}
+
+install: all
+	${INSTALL} -m 644 ${TCLGRADS_FILES} ${TCLGRADS_INSTALLDIR}
+
+clean:
+	cd ${TCLGRADS_DIR}; ${MAKE} clean
+	rm -f *~ Makefile

@@ -1,0 +1,21 @@
+#
+# $Id$
+#
+# Variables:
+#
+# %{ymdh} %{m} %{g} %{fh}
+#
+
+
+
+#
+# $Id$
+#
+
+#
+# grib datasets 
+#
+set export(dirs,grib/gfs_211) \
+  "GFS,grib/data/grb/gfs/%{ymdh},gfs_211_%{ymdh}_%{fh}.grb"
+set export(dirs,grib/gfs_161) \
+  "GFS,grib/data/grb/gfs/%{ymdh},gfs_161_%{ymdh}_%{fh}.grb2"

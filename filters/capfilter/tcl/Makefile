@@ -1,0 +1,64 @@
+#
+# Copyright (c) 2006-2014 Jose F. Nieves <nieves@ltp.uprrp.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../../Makefile.inc
+
+TCLTARGET =	capfilter.tcl nbspcapcleanup nbspcapcatalog nbspcapbuild
+TCLSOURCES =	capfilter.tcl.in capfilter.init \
+			nbspcapcleanup.tcl nbspcapcatalog.tcl
+SAMPLES =	capfilter.conf-sample \
+		capfilter.rc-sample \
+		capfilter.def-sample
+TXMLSOURCES =	global.txml state.txml zone.txml
+TXMLTARGET =	captxml-templates.tgz
+TXMLDIR =	cap
+
+TARGET =	${TCLTARGET} ${SAMPLES} ${TXMLTARGET}
+
+TCLSH =		/usr/bin/tclsh8.6
+INSTALL =	install
+
+all: ${TARGET}
+
+capfilter.tcl: capfilter.tcl.in
+	sed -e /%TCLSH%/s##${TCLSH}# capfilter.tcl.in > capfilter.tcl
+
+capfilter.conf-sample: capfilter.conf
+	cp capfilter.conf capfilter.conf-sample
+
+capfilter.rc-sample: capfilter.rc 
+	cp capfilter.rc capfilter.rc-sample
+
+capfilter.def-sample: capfilter.def
+	cp capfilter.def capfilter.def-sample
+
+nbspcapcleanup: nbspcapcleanup.tcl
+	sed -e /%TCLSH%/s##${TCLSH}# nbspcapcleanup.tcl > nbspcapcleanup
+
+nbspcapcatalog: nbspcapcatalog.tcl
+	sed -e /%TCLSH%/s##${TCLSH}# nbspcapcatalog.tcl > nbspcapcatalog
+
+nbspcapbuild: nbspcapbuild.tcl
+	sed -e /%TCLSH%/s##${TCLSH}# nbspcapbuild.tcl > nbspcapbuild
+
+${TXMLTARGET}: ${TXMLSOURCES}
+	rm -rf ${TXMLDIR}
+	mkdir ${TXMLDIR}
+	cp ${TXMLSOURCES} ${TXMLDIR}
+	tar -czf ${TXMLTARGET} ${TXMLDIR}
+
+install: ${TARGET}
+	${INSTALL} -m 755 capfilter.tcl ${MYLIBEXECDIR}/capfilter
+	${INSTALL} -m 644 capfilter.init ${MYLIBEXECDIR}
+	${INSTALL} -m 644 ${SAMPLES} ${M4TARGET} ${TXMLTARGET} ${MYCONFDIR}
+	${INSTALL} -m 755 nbspcapcleanup ${BINDIR}
+	${INSTALL} -m 755 nbspcapcatalog ${BINDIR}
+	${INSTALL} -m 755 nbspcapbuild ${BINDIR}
+
+clean:
+	rm -f *~ ${TARGET} Makefile
+	rm -rf ${TXMLDIR}

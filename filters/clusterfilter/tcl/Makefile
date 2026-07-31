@@ -1,0 +1,39 @@
+#
+# Copyright (c) 2005 Jose F. Nieves <nieves@ltp.upr.clu.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../../Makefile.inc
+
+TCLTARGET =	clusterfilter.tcl
+TCLSOURCES =	clusterfilter.tcl.in
+FILTERNAME =	clusterfilter
+FILTERINIT =	clusterfilter.init
+CONFEXAMPLE =	clusterfilter.conf-ex
+TARGET =	${TCLTARGET} ${SAMPLES}
+SAMPLES =	clusterfilter.conf-sample \
+		clusterfilter-schedule.rc-sample
+
+TCLSH =		/usr/bin/tclsh8.6
+INSTALL =	install
+
+all: ${TARGET}
+
+${TCLTARGET}: ${TCLSOURCES}
+	sed -e /%TCLSH%/s##${TCLSH}# ${TCLSOURCES} > ${TCLTARGET}
+
+clusterfilter.conf-sample: clusterfilter.conf
+	cp clusterfilter.conf clusterfilter.conf-sample
+
+clusterfilter-schedule.rc-sample: clusterfilter-schedule.rc
+	cp clusterfilter-schedule.rc clusterfilter-schedule.rc-sample
+
+install: ${TARGET}
+	${INSTALL} -m 755 ${TCLTARGET} ${MYLIBEXECDIR}/${FILTERNAME}
+	${INSTALL} -m 644 ${FILTERINIT} ${MYLIBEXECDIR}
+	${INSTALL} -m 644 ${SAMPLES} ${CONFEXAMPLE} ${MYCONFDIR}
+
+clean:
+	rm -f *~ ${TARGET} Makefile

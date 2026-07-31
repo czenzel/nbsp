@@ -1,0 +1,15 @@
+#!/usr/bin/tclsh8.5
+#
+# $Id: 9811960cec48fb737d4a5965d8c628579716ab32 $
+#
+package require grads;
+
+grads::init;
+grads::open "yq";
+grads::get_vars vars;
+grads::end;
+
+foreach v $vars {
+    puts $v;
+}
+

@@ -1,0 +1,55 @@
+#
+# $Id$
+#
+include ../Makefile.inc
+
+INSTALL = install
+
+EXAMPLES = ex-1.tcl \
+	ex-2.tcl \
+	ex-3.tcl \
+	ex-4.tcl \
+	ex-5.tcl \
+	ex-6.tcl \
+	ex-7a.tcl ex-7b.tcl \
+	ex-8a.tcl ex-8b.tcl \
+	ex-9.tcl \
+	ex-10.tcl
+
+EXAMPLES_PACK_FILE = examples.tgz
+EXAMPLES_PACK_DIR = examples
+EXAMPLES_DOC =	examples.README
+
+TCLSH = /usr/bin/tclsh
+TCLSHT = tclsh8.6
+
+all: ${EXAMPLES_PACK_FILE} ${EXAMPLES_DOC}
+
+state.examples: ${EXAMPLES}
+	for script in ${EXAMPLES}; do \
+	scriptname=$${script%.tcl}; \
+	sed -e /%TCLSH%/s##${TCLSH}# \
+		-e /%TCLSHT%/s##${TCLSHT}# $${script} > $${scriptname}; \
+	done
+	touch state.examples
+
+${EXAMPLES_PACK_FILE}: state.examples
+	rm -fr ${EXAMPLES_PACK_DIR}
+	mkdir ${EXAMPLES_PACK_DIR}
+	for script in ${EXAMPLES}; do \
+	scriptname=$${script%.tcl}; \
+	${INSTALL} -m 0755 $${scriptname} ${EXAMPLES_PACK_DIR}/$${script}; \
+	done
+	tar -czf ${EXAMPLES_PACK_FILE} ${EXAMPLES_PACK_DIR}
+
+install: all
+	${INSTALL} -m 0644 ${EXAMPLES_PACK_FILE} ${MYEXAMPLESDIR}
+	${INSTALL} -m 0644 ${EXAMPLES_DOC} ${MYEXAMPLESDIR}
+
+clean:
+	rm -f *~ Makefile state.examples
+	rm -rf ${EXAMPLES_PACK_FILE} ${EXAMPLES_PACK_DIR}
+	for script in ${EXAMPLES}; do \
+	scriptname=$${script%.tcl}; \
+	rm -f $${scriptname}; \
+	done

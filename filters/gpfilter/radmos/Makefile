@@ -1,0 +1,87 @@
+#
+# Copyright (c) 2005-2008 Jose F. Nieves <nieves@ltp.upr.clu.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../../Makefile.inc
+
+TCLSOURCES1 =	nbspgdradr.tcl
+TCLTARGET1 =	nbspgdradr
+#
+TCLSOURCES2 =	nbspradmos.tcl
+TCLTARGET2 =	nbspradmos
+#
+TCLSOURCES3 =	nbspradmosl.tcl
+TCLTARGET3 =	nbspradmosl
+TCLTARGET =	${TCLTARGET1} ${TCLTARGET2} ${TCLTARGET3}
+
+CONFSOURCES =	nbspradmos.conf
+CONFTARGET =	nbspradmos.conf-sample
+
+INITSOURCES =	nbspradmos.init.tcl
+INITTARGET =	nbspradmos.init
+
+TMPLSOURCES1 =	gdradr.rc
+TMPLSOURCES2 =	radmos.bref.rc
+TMPLDIR1 =	gdradr
+TMPLDIR2 =	gdplot2/rad
+TMPLPDIRS =	gdradr gdplot2
+#
+TMPLTARGET =	radmos-templates.tgz
+
+SHARESOURCES1 =	radmos.bref.legend.gif
+SHAREDIR1 =	gif
+SHAREDIRS =	gif
+SHARETARGET =	radmos-share.tgz
+
+TARGET =        ${TCLTARGET} ${CONFTARGET} ${INITTARGET} ${TMPLTARGET} \
+		${SHARETARGET}
+
+TCLSH =         /usr/bin/tclsh8.6
+INSTALL =	install
+
+all: ${TARGET}	
+
+install: all
+
+${TCLTARGET1}: ${TCLSOURCES1}
+	sed -e /%TCLSH%/s##${TCLSH}# ${TCLSOURCES1} > ${TCLTARGET1}
+
+${TCLTARGET2}: ${TCLSOURCES2}
+	sed -e /%TCLSH%/s##${TCLSH}# ${TCLSOURCES2} > ${TCLTARGET2}
+
+${TCLTARGET3}: ${TCLSOURCES3}
+	sed -e /%TCLSH%/s##${TCLSH}# ${TCLSOURCES3} > ${TCLTARGET3}
+
+${CONFTARGET}: ${CONFSOURCES}
+	cp ${CONFSOURCES} ${CONFTARGET}
+
+${INITTARGET}: ${INITSOURCES}
+	cp ${INITSOURCES} ${INITTARGET}
+
+${TMPLTARGET}: ${TMPLSOURCES1} ${TMPLSOURCES2}
+	rm -rf ${TMPLDIR1} ${TMPLDIR2}
+	mkdir -p ${TMPLDIR1}
+	mkdir -p ${TMPLDIR2}
+	cp ${TMPLSOURCES1} ${TMPLDIR1}
+	cp ${TMPLSOURCES2} ${TMPLDIR2}
+	tar -czf ${TMPLTARGET} ${TMPLDIR1} ${TMPLDIR2}
+
+${SHARETARGET}: ${SHARESOURCES1}
+	rm -rf ${SHAREDIR1}
+	mkdir -p ${SHAREDIR1}
+	cp ${SHARESOURCES1} ${SHAREDIR1}
+	tar -czf ${SHARETARGET} ${SHAREDIR1}
+
+install: ${TARGET}
+	${INSTALL} -m 755 ${TCLTARGET} ${BINDIR}
+	${INSTALL} -m 644 ${INITTARGET} ${MYLIBEXECDIR}
+	${INSTALL} -m 644 ${CONFTARGET} ${TMPLTARGET} ${MYCONFDIR}
+	${INSTALL} -m 644 ${SHARETARGET} ${MYSHAREDIR}
+
+clean:
+	rm -f *~ Makefile ${TARGET}
+	rm -rf ${TMPLPDIRS} ${SHAREDIRS}
+

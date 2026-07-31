@@ -17,6 +17,7 @@ EXAMPLES =	nbspd-mspoolbdb.conf-ex \
 DOCSAMPLES =	macosx-launchd.plist-sample
 READMES =	README CONFIGURING
 INITS =		features.init nbspd.init
+FILTERSCONF =	../filters/filterlib/tcl/filters.conf-sample
 TOOLNAMES =	nbspreconfigure \
 		nbspconfigure-dvbs2 \
 		nbspconfigure-updatedb
@@ -79,10 +80,19 @@ nbspconfigure-updatedb: ${NBSPCONFIGURE_UPDATEDB}
 	> nbspconfigure-updatedb
 
 install:
+	if [ -e "${MYCONFDIR}" ] && [ ! -d "${MYCONFDIR}" ]; then \
+		rm -f "${MYCONFDIR}"; \
+	fi
+	${INSTALL} -d ${MYCONFDIR}
+	${INSTALL} -m 644 features.conf ${MYCONFDIR}
+	sed -e 's/^### set httpd_enable[[:space:]]\+/set httpd_enable\t/' \
+		-e 's/^### set httpd[[:space:]]\+/set httpd\t/' \
+		nbspd.conf > ${MYCONFDIR}/nbspd.conf
 	${INSTALL} -m 644 ${SAMPLES} ${MYCONFDIR}
 	${INSTALL} -m 644 ${DEFAULTS} ${MYCONFDIR}
 	${INSTALL} -m 644 ${EXAMPLES} ${MYCONFDIR}
 	${INSTALL} -m 644 ${READMES} ${MYCONFDIR}
+	${INSTALL} -m 644 ${FILTERSCONF} ${MYCONFDIR}/filters.conf
 	${INSTALL} -m 644 ${INITS} ${MYLIBEXECDIR}
 	${INSTALL} -m 644 ${DOCSAMPLES} ${MYDOCDIR}
 	${INSTALL} -m 755 ${TOOLNAMES} ${BINDIR}

@@ -1,0 +1,210 @@
+#!/usr/bin/tclsh8.6
+#
+# $Id$
+#
+
+## The common defaults
+set filters_init_file "/usr/local/libexec/nbsp/filters.init";
+if {[file exists $filters_init_file] == 0} {
+    puts "capfilter disabled: $filters_init_file not found.";
+    return 1;
+}
+source $filters_init_file;
+unset filters_init_file;
+
+if {$filters_init_status == 1} {
+    return 1;
+}
+unset filters_init_status;
+
+# Nbsp packages
+package require nbsp::util;
+package require nbsp::periodic;
+
+# The default configuration is shared between the filter and cmd-line tools
+# and therefore it is out in a separate file that is read by both.
+#
+set init_file [file join $common(libdir) "capfilter.init"];
+if {[file exists $init_file] == 0} {
+    log_msg "capfilter disabled: $init_file not found.";
+    return 1;
+}
+source $init_file;
+unset init_file;
+
+if {[file exists $capfilter(def)] == 0} {
+    log_msg "Filter disabled: $capfilter(def) not found.";
+    return 1;
+}
+source $capfilter(def);
+
+#
+# variables
+#
+set capfilter(rcfiles) 		[list];
+set capfilter(condition)	[list];
+set capfilter(action)		[list];
+set capfilter(atomtxmlfpath,global) "";
+set capfilter(atomtxmlfpath,state) "";
+set capfilter(atomtxmlfpath,zone) "";
+
+if {[file exists $capfilter(rc)] == 0} {
+    log_msg "Filter disabled: $capfilter(rc) not found.";
+    return 1;
+}
+
+# Build the list of rc files
+set capfilter(rcfiles) [filterlib_get_rcfiles [file tail $capfilter(rc)] \
+        $capfilter(localconfdirs) $capfilter(rcdir) \
+        $capfilter(prerc) $capfilter(postrc)];
+
+# Load the rules sets
+source $capfilter(rc);
+
+# set the default templates
+foreach type [list global state zone] {
+    # Look for the template in capfilter(txmldirs) and use the last one
+    set _txml_fpath [filterlib_find_conf $capfilter(atomtxml,$type) \
+			 $capfilter(txmldirs) $capfilter(txmlsubdir)];
+    set capfilter(atomtxmlfpath,$type) $_txml_fpath;
+}
+
+foreach type [list global state zone] {
+    if {$capfilter(atomtxmlfpath,$type) eq ""} {
+	log_msg "$capfilter(atomtxml,$type) not found.";
+	return;
+    }
+}
+
+proc main {} {
+
+    global capfilter;
+    global errorInfo;
+
+    # The cap directory must exist
+    if {[file isdirectory $capfilter(datadir)] == 0} {
+	log_msg "$capfilter(datadir) does not exist.";
+	return 1;
+    }
+
+    # gets returns -1 on eof. In addition the server explicitly
+    # signals the filters to quit by sending a blankline
+    # (gets returns 0 in this case, and finfo is "").
+
+    while {[gets stdin finfo] >= 0} {
+	if {$finfo == ""} {
+	    log_msg "Received request to quit.";
+	    break;
+	}
+
+	set status [catch {process $finfo} errmsg];
+	if {$status == 1} {
+	    log_msg "Error processing $finfo";
+	    log_msg $errmsg;
+	    log_msg $errorInfo;
+	}
+    }
+}
+
+proc process {finfo} {
+
+    global capfilter;
+
+    filterlib_get_rcvars rc $finfo;
+
+    # Restrict the files processed right here.
+    if {$rc(awips1) ne "cap"} {
+	return;
+    }
+
+    set prod_body [::fileutil::cat -translation crlf $rc(fpath)];
+    #
+    # We remove everything up to the start of the xml data
+    # (including the WMO header) so there is no need to check
+    # if the CCB was saved and then remove it.
+    #
+    set start [string first {<?xml} $prod_body];
+    set prod_body [string range $prod_body $start end];
+
+    # Set rc(cap,...) vars
+    caplib_get_rcvars rc $prod_body;
+
+    # The partial and full path of the file
+    set rc(cap,fileppath) [subst $capfilter(fileppathfmt)];
+    set rc(cap,filefpath) [file join $capfilter(datadir) $rc(cap,fileppath)];
+
+    # Save the file
+    capfilter_write_file rc;
+
+    # Evaluate the condition/action pairs, from all sets.
+    set rc_status 1;
+    set i 0;		# counts the sets
+    foreach condlist $capfilter(condition) {
+        set actionlist [lindex $capfilter(action) $i];
+	set j 0;	# counts the rules with each set
+	foreach c $condlist {
+	    set a [lindex $actionlist $j];
+            if {[expr $c]} {
+                eval $a;
+            }
+	    incr j;
+        }
+        incr i;
+    }
+
+    foreach p [list "feed" "catalog"] {
+	if {$capfilter(${p}_enable) == 0} {
+	    continue;
+	}
+
+	set status [catch {
+	    ::nbsp::util::pwrite_block $prod_body $capfilter(${p}bin);
+	} errmsg];
+
+	if {$status != 0} {
+	    log_msg $errmsg;
+	}
+    }
+
+    ::nbsp::periodic::run;
+}
+
+proc capfilter_write_file {rc_name} {
+
+    upvar $rc_name rc;
+    global capfilter;
+
+    filterlib_file_write $rc(cap,fileppath) $rc(cap,prod_body);
+    
+    # Add the fpath to the inventory
+    set invppath [subst $capfilter(invppathfmt)];
+    set invfpath [file join $capfilter(invdir) $invppath];
+    filterlib_file_append $invfpath $rc(cap,filefpath);
+}
+
+proc capfilter_cleanup_expired_files {} {
+
+     global capfilter;
+
+     exec nbspexec $capfilter(cleanupbin) -b;
+
+     if {$capfilter(catalog_enable) == 1} {
+	 exec nbspexec $capfilter(buildbin) -b;
+     }
+}
+
+#
+# main
+#
+
+# cd to the base data dir once and for all
+if {[file isdirectory $capfilter(datadir)]} {
+    cd $capfilter(datadir);
+} else {
+    log_msg "Filter disabled: $capfilter(datadir) not found.";
+    return 1;
+}
+
+::nbsp::periodic::register capfilter_cleanup_expired_files "daily";
+
+main

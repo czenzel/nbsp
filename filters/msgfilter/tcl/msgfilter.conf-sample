@@ -1,0 +1,55 @@
+#
+# $Id$
+#
+
+# Default settings
+#
+## set msgfilter(rc)     [file join $common(confdir) "msgfilter.rc"];
+## set msgfilter(rcdir)  [file join $common(rcdir) "msg"];
+## set msgfilter(localconfdirs) $common(localconfdirs);
+## set msgfilter(prerc)   "";
+## set msgfilter(postrc)   "";
+#
+# These are the configurable settings. In particular the "smtp originator"
+# and "http server" should be revised and maybe adjusted to the local setup.
+#
+# The syslog priority may be specified as a ``facility.level'' pair.
+# For example, ``local3.info'' logs the message as informational
+# level in the local3 facility.  The default is ``user.err''.
+#
+## set msgfilter(smtp,originator) "noaaport@[info hostname]";
+## set msgfilter(smtp,servers)	"localhost";
+## set msgfilter(smtp,options) [list]; # for other options (if needed) such as
+#                                        -username <u> -password <p> ...
+## set msgfilter(http,server) "http://[info hostname]:8015";
+#
+## set msgfilter(datadir) [file join $common(datadir) "msg"];
+## set msgfilter(wwwdir)	"msg"; # relative to the http root
+#
+## set msgfilter(bodysummarysize) 1024;
+#
+#
+## set msgfilter(syslogid)	"nbsp-msgfilter";
+## set msgfilter(syslogpri)	"user.err";
+
+#
+# Read the local overrides from the files
+#
+# defaults/msgfilter.conf (no default installed)
+# site/msgfilter.conf
+#
+if {[info exists source_msgfilter_conf_defined]} {
+    return;
+}
+set source_msgfilter_conf_defined 1;
+
+set _confname "msgfilter.conf";
+foreach _d $msgfilter(localconfdirs) {
+    set _localconfname ${_d}/${_confname}
+    if {[file exists ${_localconfname}] == 1} {
+        source ${_localconfname};
+    }
+}
+unset -nocomplain _d;
+unset -nocomplain _localconfname;
+unset _confname;

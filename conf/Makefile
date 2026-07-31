@@ -1,0 +1,101 @@
+#
+# $Id$
+#
+include ../Makefile.inc
+
+TARGET =	${SAMPLES} ${DEFAULTS} ${EXAMPLES} ${DOCSAMPLES} ${TOOLNAMES}
+
+SAMPLES =	nbspd.conf-sample features.conf-sample \
+		newsyslog.conf-sample logrotate.conf-sample
+
+DEFAULTS =	nbspd.conf-defaults
+EXAMPLES =	nbspd-mspoolbdb.conf-ex \
+		nbspd-tier1.conf-ex \
+		sysctl.conf-ex \
+		udprecvsize.conf-ex
+
+DOCSAMPLES =	macosx-launchd.plist-sample
+READMES =	README CONFIGURING
+INITS =		features.init nbspd.init
+FILTERSCONF =	../filters/filterlib/tcl/filters.conf-sample
+TOOLNAMES =	nbspreconfigure \
+		nbspconfigure-dvbs2 \
+		nbspconfigure-updatedb
+
+NBSPDDEFAULTS =	nbspd.conf-linux
+SYSCTLDEFAULTS = sysctl.conf-linux
+SYSCTLCONFLOCAL= sysctl.d/local-noaaport.conf
+UDPRECVSIZEDEFAULTS = udprecvsize.conf-linux
+NBSPCONFIGURE_UPDATEDB = nbspconfigure-updatedb.tcl-linux
+
+TCLSH =		/usr/bin/tclsh8.6
+INSTALL =	install
+
+all: ${TARGET}
+
+nbspd.conf-sample: nbspd.conf
+	cp nbspd.conf nbspd.conf-sample
+
+nbspd.conf-defaults: ${NBSPDDEFAULTS}
+	cp ${NBSPDDEFAULTS} nbspd.conf-defaults
+
+sysctl.conf-ex: ${SYSCTLDEFAULTS}
+	cp ${SYSCTLDEFAULTS} sysctl.conf-ex
+
+udprecvsize.conf-ex: ${UDPRECVSIZEDEFAULTS}
+	cp ${UDPRECVSIZEDEFAULTS} udprecvsize.conf-ex
+
+newsyslog.conf-sample: newsyslog.tmpl mksyslconf.sh
+	./mksyslconf.sh
+	mv newsyslog.conf newsyslog.conf-sample
+
+logrotate.conf-sample: logrotate.conf
+	cp logrotate.conf logrotate.conf-sample
+
+features.conf-sample: features.conf
+	cp features.conf features.conf-sample
+
+nbspd-mspoolbdb.conf-ex: nbspd-mspoolbdb.conf
+	cp nbspd-mspoolbdb.conf nbspd-mspoolbdb.conf-ex
+
+macosx-launchd.plist-sample: macosx-launchd.plist
+	cp macosx-launchd.plist macosx-launchd.plist-sample
+
+features-tier1.conf-ex: features-tier1.conf
+	cp features-tier1.conf features-tier1.conf-ex
+
+nbspd-tier1.conf-ex: nbspd-tier1.conf
+	cp nbspd-tier1.conf nbspd-tier1.conf-ex
+
+nbspreconfigure: nbspreconfigure.tcl
+	sed -e /%TCLSH%/s##${TCLSH}# nbspreconfigure.tcl > nbspreconfigure
+
+nbspconfigure-dvbs2: nbspconfigure-dvbs2.tcl
+	sed -e /%TCLSH%/s##${TCLSH}# \
+	-e /%SYSCTLCONFLOCAL%/s##${SYSCTLCONFLOCAL}# \
+	nbspconfigure-dvbs2.tcl > nbspconfigure-dvbs2
+
+nbspconfigure-updatedb: ${NBSPCONFIGURE_UPDATEDB}
+	sed -e /%TCLSH%/s##${TCLSH}# ${NBSPCONFIGURE_UPDATEDB} \
+	> nbspconfigure-updatedb
+
+install:
+	if [ -e "${MYCONFDIR}" ] && [ ! -d "${MYCONFDIR}" ]; then \
+		rm -f "${MYCONFDIR}"; \
+	fi
+	${INSTALL} -d ${MYCONFDIR}
+	${INSTALL} -m 644 features.conf ${MYCONFDIR}
+	sed -e 's/^### set httpd_enable[[:space:]]\+/set httpd_enable\t/' \
+		-e 's/^### set httpd[[:space:]]\+/set httpd\t/' \
+		nbspd.conf > ${MYCONFDIR}/nbspd.conf
+	${INSTALL} -m 644 ${SAMPLES} ${MYCONFDIR}
+	${INSTALL} -m 644 ${DEFAULTS} ${MYCONFDIR}
+	${INSTALL} -m 644 ${EXAMPLES} ${MYCONFDIR}
+	${INSTALL} -m 644 ${READMES} ${MYCONFDIR}
+	${INSTALL} -m 644 ${FILTERSCONF} ${MYCONFDIR}/filters.conf
+	${INSTALL} -m 644 ${INITS} ${MYLIBEXECDIR}
+	${INSTALL} -m 644 ${DOCSAMPLES} ${MYDOCDIR}
+	${INSTALL} -m 755 ${TOOLNAMES} ${BINDIR}
+
+clean:
+	rm -f *~ ${TARGET} Makefile

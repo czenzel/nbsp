@@ -1,0 +1,211 @@
+#
+# $Id$
+#
+
+
+
+# These rules save all the files of a given model run in one file.
+# This is done as a service for applications like Wingridds, that
+# can import and convert entire files like these instead of individual files.
+# After the filter processes these rules, processing continues with the
+# individual files rules in grib.m4. 
+
+# This rule processes the <model>_<grid> combinations that will be saved in the
+# "grids" subdir. The variable gribfilter(gridsmodels) (in gribfilter.conf)
+# sets the desired combinations.
+
+lappend cond {
+  [regexp $gribfilter(gridsmodels_uwildpatt) "$rc(gribmodel)_$rc(gribgrid)"]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+    "$gribfilter(gridsdatadir)/$rc(gribmodel)/$rc(gribgrid)" \
+    "[gribfilter_make_default_name rc 0]";
+  
+}
+
+
+
+# After a few special cases below, the first rule matches all the grib files.
+# The directory names are chosen according to the definitions in
+# filters-gridid.def, and also makes unoperative the remaining grib rules.
+# To use individual rules, the first one must be
+# commented out, or the invidual ones placed first in this file and leave
+# this one as the last one as a catch-all.
+
+# This is a special case: a grib2 with center = 7, subc = 0. If the rule
+# is not put here, it is saved under "knes". (Google on "knes lama98".)
+lappend cond {
+  [regexp {knes} $rc(station)] && [regexp {^lama} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/rtma/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1 rtma]";
+  
+  break;
+}
+
+# These are special cases: when the "model name" is a generic name (i.e. the
+# name of the center or subcenter) the files will be saved in a common
+# directory but with the filenames distinguished only by the model number
+# or by the "station".
+lappend cond {
+  [regexp {^(rfc|ffg)$} $rc(gribmodel)] && [regexp {^(.).(..)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/$rc(gribmodel)/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1 $rc(gribmodel)-$rc(station)]";
+  
+  break;
+}
+
+#
+lappend cond {
+  [regexp {^(ens|ncep|emc|hpc|mpc|cpc|awc|spc|nhc|nesdis|nwsmdl|ukm)$} $rc(gribmodel)] && [regexp {^(.).(..)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/$rc(gribmodel)/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1 $rc(gribmodel)-$rc(gribmodelnum)]";
+  
+  break;
+}
+
+# Match all. The rest of rules after this one are not read.
+lappend cond {
+  [regexp {^(.).(..)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+    "$gribfilter(grbdatadir)/$rc(gribmodel)/$rc(gribymdh)" \
+    "[gribfilter_make_default_name rc 1]";	
+  
+  break;
+}
+
+# All from kwb.
+lappend cond {
+  [regexp {^kwb} $rc(station)] && [regexp {^([ehlmoyz]).(..)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/$rc(gribmodel)/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1]";
+  
+  break;
+}
+
+lappend cond {
+  [regexp {kwbn} $rc(station)] && [regexp {^[lm].u.} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/ndfd/$rc(gribymdh)" \
+   "$rc(gribymdh)_ndfd.grb";
+  
+  break;
+}
+
+lappend cond {
+  [regexp {^k} $rc(station)] && [regexp {^haxa00} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/ndfd/$rc(gribymdh)" \
+   "$rc(gribymdh)_radar.grb";
+  
+  break;
+}
+
+# The next rules are examples of what can be used, for example to
+# customize the directory and/or file name conventions for special
+# purposes.
+
+# NAM(ETA)/GFS(AVN)/NGM/RUC (211) model on Lambert conformal CONUS grid
+lappend cond {
+  [regexp {^kwb} $rc(station)] && [regexp {^([yz]).(q.)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/$rc(gribmodel)/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1]";
+  
+  break;
+}
+
+# RAP model on Lambert conformal CONUS grid
+lappend cond {
+  [regexp {kwbg} $rc(station)] && [regexp {^(y).(w.)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/ruc2/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1 ruc2]";
+  
+  break;
+}
+
+# ECMWF model on global 2.5 x 2.5 degree grid
+lappend cond {
+  [regexp {ecmf} $rc(station)] && [regexp {^(h).([a-l].)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/ecmwf/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1 ecmwf]";
+  
+  break;
+}
+
+# UKMET
+lappend cond {
+  [regexp {egrr} $rc(station)] && [regexp {^(h).(..)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/ukmet/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1 ukmet]";
+  
+  break;
+}
+
+# GFS model on thinned grids, interpolated to global 5.0 x 2.5 regular grid
+lappend cond {
+  [regexp {kwbc} $rc(station)] && [regexp {^(h).([i-p].)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/gfs/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1 gfs]";
+  
+  break;
+}
+
+# SST model on global 2.0 x 2.0 degree grid
+lappend cond {
+  [regexp {kwbi} $rc(station)] && [regexp {^(h).([t-w].)} $rc(wmoid) s s1 s2]
+}
+lappend action {
+  set rc_status 0;
+  filter_file $rc(seq) $rc(fpath) \
+   "$gribfilter(grbdatadir)/sst/$rc(gribymdh)" \
+   "[gribfilter_make_default_name rc 1 sst]";
+  
+  break;
+}
+

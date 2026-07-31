@@ -1,0 +1,50 @@
+#
+# $Id$
+#
+# logfilename [owner:group] mode count size when flags [/pid_file] [sig_num]
+#
+# nbsp
+#
+/var/noaaport/nbsp/stats/nbspd.status         644  7      *   $D0   ZNB
+/var/noaaport/nbsp/stats/nbspd.missing        644  7      *   $D0   ZNB
+/var/noaaport/nbsp/stats/nbspd.rtx            644  7      *   $D0   ZNB
+/var/noaaport/nbsp/stats/nbspd.qstate         644  7      *   $D0   ZNB
+/var/noaaport/nbsp/stats/nbspd.server         644  7      *   $D0   ZNB
+/var/noaaport/nbsp/stats/nbspd.sthreads       644  7      *   $D0   ZNB
+/var/noaaport/nbsp/stats/nbspd.filter         644  7      *   $D0   ZNB
+/var/noaaport/nbsp/stats/nbspd.slavestats     644  7      *   $D0   ZNB
+#
+# gempak decoders
+#
+/var/log/noaaport/dccsig.log		644  4      100 *     ZNB
+/var/log/noaaport/dcffg.log		644  4      100 *     ZNB
+/var/log/noaaport/dcgmos.log		644  4      100 *     ZNB
+/var/log/noaaport/dcgrib.log		644  4      100 *     ZNB
+/var/log/noaaport/dchrcn.log		644  4      100 *     ZNB
+/var/log/noaaport/dcidft.log		644  4      100 *     ZNB
+/var/log/noaaport/dcisig.log		644  4      100 *     ZNB
+/var/log/noaaport/dclsfc.log		644  4      100 *     ZNB
+/var/log/noaaport/dcmetr.log		644  4      100 *     ZNB
+/var/log/noaaport/dcmsfc.log		644  4      100 *     ZNB
+/var/log/noaaport/dcmsfc_6hr.log		644  4      100 *     ZNB
+/var/log/noaaport/dcnmos.log		644  4      100 *     ZNB
+/var/log/noaaport/dcrdf.log		644  4      100 *     ZNB
+/var/log/noaaport/dcscd.log		644  4      100 *     ZNB
+/var/log/noaaport/dcstorm.log		644  4      100 *     ZNB
+/var/log/noaaport/dcsvrl.log		644  4      100 *     ZNB
+/var/log/noaaport/dctaf.log		644  4      100 *     ZNB
+/var/log/noaaport/dctrop.log		644  4      100 *     ZNB
+/var/log/noaaport/dcuair.log		644  4      100 *     ZNB
+/var/log/noaaport/dcuair_drop.log		644  4      100 *     ZNB
+/var/log/noaaport/dcwarn.log		644  4      100 *     ZNB
+/var/log/noaaport/dcwatch.log		644  4      100 *     ZNB
+/var/log/noaaport/dcwcn.log		644  4      100 *     ZNB
+/var/log/noaaport/dcwou.log		644  4      100 *     ZNB
+/var/log/noaaport/dcwstm.log		644  4      100 *     ZNB
+/var/log/noaaport/dcwtch.log		644  4      100 *     ZNB
+/var/log/noaaport/dcxmos.log		644  4      100 *     ZNB
+#
+# If the filters do not use syslog, then the corresponding entries
+# should be added here; e.g.,
+#
+# /var/log/noaaport/xxxfilter.log	644  7      *   $D0   ZNB

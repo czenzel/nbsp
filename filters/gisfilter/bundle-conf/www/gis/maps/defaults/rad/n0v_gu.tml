@@ -1,0 +1,33 @@
+[Doc_Dynamic]
+
+[::html::set _imgpath "gis/data/img/rad/latest/n0v_gu.png"]
+[::html::set _headtitle "[string toupper "n0v gu"]"]
+[::html::set _title "N0V Base radial velocity, 124 nmi, 0.5 degree elevation"]
+[::html::set _legendpath "gis/legends/gis_rad_legend_rvel.html"]
+
+<html>
+<head><title> $_headtitle </title></head>
+
+<body>
+
+<h5>
+  $_title -
+  [set __imgpath [file join $Config(docRoot) $_imgpath]
+    if {[file exists $__imgpath]} {
+      return [clock format [file mtime $__imgpath] -gmt true]
+    } else {
+      return ""
+    }
+  ]
+</h5>
+
+<table>
+<tr>
+  <!-- <td><img src="/$_legendpath"></td> -->
+  <td>[::fileutil::cat [file join $Config(docRoot) $_legendpath]]</td>
+  <td><img src="/$_imgpath"</td>
+</tr>
+</table>
+
+</body>
+</html>

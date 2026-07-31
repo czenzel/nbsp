@@ -243,6 +243,14 @@ proc Httpd_VirtualHosts {hostNames file} {
     foreach var {::v ::auto_path} {
 	$slave eval [list set $var [set $var]]
     }
+    if {[info exists Config(lib)] &&
+		[lsearch -exact $auto_path $Config(lib)] == -1} {
+	$slave eval [list lappend auto_path $Config(lib)]
+    }
+    if {[info exists Config(tcllib)] &&
+		[lsearch -exact $auto_path $Config(tcllib)] == -1} {
+	$slave eval [list lappend auto_path $Config(tcllib)]
+    }
     # Transfer the array global variables
     foreach arr {::Config ::Httpd} {
 	$slave eval [list array set $arr [array get $arr]]

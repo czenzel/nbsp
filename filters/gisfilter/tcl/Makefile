@@ -1,0 +1,71 @@
+#
+# Copyright (c) 2005-2007 Jose F. Nieves <nieves@ltp.upr.clu.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../../Makefile.inc
+
+FILTERTARGET =	gisfilter.tcl
+FILTERSOURCES =	gisfilter.tcl.in
+FILTERNAME =	gisfilter
+FILTERINIT =	gisfilter.init1 gisfilter.init2
+TOOLNAMES =
+
+SAMPLES =	gisfilter.conf-sample \
+		gisfilter-bundle.conf-sample \
+		gisfilter-schedule.rc-sample
+
+DEFAULTS =	gisfilter-bundle.conf-defaults
+
+FILTERLIBFILES = gislib-sat-goesr.tcl \
+		gislib-rad.tcl \
+		gislib-rad2.tcl \
+		gislib-latest.tcl \
+		gislib-inventory.tcl
+
+FILTERLIBTMP = gislib.tmp
+
+BUNDLE_ETC_TEMPLATES = gis-bundle-etc-templates.tgz
+BUNDLE_WWW_TEMPLATES = gis-bundle-www-templates.tgz
+BUNDLE_TEMPLATES = ${BUNDLE_ETC_TEMPLATES} ${BUNDLE_WWW_TEMPLATES}
+
+TARGET =	${FILTERTARGET} ${SAMPLES} ${BUNDLE_TEMPLATES}
+
+TCLSH =		/usr/bin/tclsh8.6
+INSTALL =	install
+
+all: ${TARGET}
+
+${FILTERTARGET}: ${FILTERSOURCES} ${FILTERLIBFILES}
+	cat ${FILTERLIBFILES} > ${FILTERLIBTMP}
+	sed -e /%TCLSH%/s##${TCLSH}# \
+	-e '/@gislib@/r ${FILTERLIBTMP}' -e '/@gislib@/d' \
+	${FILTERSOURCES} > ${FILTERTARGET}
+	rm -f ${FILTERLIBTMP}
+
+gisfilter.conf-sample: gisfilter.conf
+	cp gisfilter.conf gisfilter.conf-sample
+
+gisfilter-bundle.conf-sample: gisfilter-bundle.conf
+	cp gisfilter-bundle.conf gisfilter-bundle.conf-sample
+
+gisfilter-schedule.rc-sample: gisfilter-schedule.rc
+	cp gisfilter-schedule.rc gisfilter-schedule.rc-sample
+
+${BUNDLE_TEMPLATES}:
+	cd ../bundle-conf/build; make
+	cp ../bundle-conf/build/${BUNDLE_ETC_TEMPLATES} .
+	cp ../bundle-conf/build/${BUNDLE_WWW_TEMPLATES} .
+
+install: ${TARGET}
+	${INSTALL} -m 755 ${FILTERTARGET} ${MYLIBEXECDIR}/${FILTERNAME}
+	${INSTALL} -m 644 ${FILTERINIT} ${MYLIBEXECDIR}
+	${INSTALL} -m 644 ${SAMPLES} ${DEFAULTS} ${MYCONFDIR}
+	${INSTALL} -m 644 ${BUNDLE_ETC_TEMPLATES} ${MYCONFDIR}
+	${INSTALL} -m 644 ${BUNDLE_WWW_TEMPLATES} ${MYDOCDIR}
+
+clean:
+	rm -f *~ ${TARGET} ${SAMPLES} Makefile
+	cd ../bundle-conf/build; make clean

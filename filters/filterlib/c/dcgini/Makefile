@@ -1,0 +1,90 @@
+#
+# Copyright (c) 2005-2007 Jose F. Nieves <nieves@ltp.uprrp.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+TARGET = nbspsat nbspsatinfo nbspsatgis
+TARGET_OBJECTS = nbspsat.o nbspsatinfo.o nbspsatgis.o
+
+SAT_OBJECTS = nbspsat.o ${COMMON_OBJECTS} ${DC_OBJECTS}
+SATINFO_OBJECTS = nbspsatinfo.o ${COMMON_OBJECTS} ${DC_OBJECTS}
+SATGIS_OBJECTS = nbspsatgis.o ${COMMON_OBJECTS} ${DC_OBJECTS}
+
+SAT_LIBS = -lz -lpng -lm
+SATINFO_LIBS = -lz -lm
+SATGIS_LIBS = -lz -lm
+
+DC_SOURCES = dcgini_misc.c dcgini_name.c dcgini_pdb.c \
+	dcgini_transform.c dcgini_util.c \
+	dcgini_asc.c dcgini_shp.c dcgini_dbf.c dcgini_csv.c dcgini_info.c
+DC_HEADERS = dcgini.h dcgini_const.h dcgini_grid.h dcgini_projections.h \
+	dcgini_misc.h dcgini_name.h dcgini_pdb.h dcgini_shp.h \
+	dcgini_transform.h dcgini_transform_priv.h dcgini_util.h
+DC_OBJECTS = dcgini_misc.o dcgini_name.o dcgini_pdb.o \
+	dcgini_transform.o dcgini_util.o \
+	dcgini_asc.o dcgini_shp.o dcgini_dbf.o dcgini_csv.o dcgini_info.o
+
+COMMON_DIR = ..
+COMMON_SOURCES = err.c io.c misc.c unz.c util.c
+COMMON_OBJECTS = err.o io.o misc.o unz.o util.o
+COMMON_HEADERS = ${COMMON_DIR}/common.h \
+	${COMMON_DIR}/const.h \
+	${COMMON_DIR}/err.h \
+	${COMMON_DIR}/io.h \
+	${COMMON_DIR}/misc.h \
+	${COMMON_DIR}/unz.h \
+	${COMMON_DIR}/util.h
+
+HEADERS = ${DC_HEADERS} ${COMMON_HEADERS}
+
+ALL_OBJECTS = ${TARGET_OBJECTS} ${DC_OBJECTS} ${COMMON_OBJECTS}
+
+INCDIRS =       -iquote .  -I/usr/include/libpng16
+LIBDIRS =       
+INSTALL =       install
+CC =		cc
+CCWFLAGS =	-Wall -Wextra -Wformat-security -Werror
+
+INCDIRS +=	-iquote ..
+
+CFLAGS +=	${DEBUGFLAGS} -c ${CCWFLAGS} ${INCDIRS}
+DEBUGFLAGS =	-g
+#DEBUGFLAGS =	-DNDEBUG
+LDFLAGS +=	${LIBDIRS} ${LIBS}
+
+all: ${TARGET}
+
+%.o: %.c ${HEADERS}
+	${CC} ${CFLAGS} $<
+
+${COMMON_DIR}/common.h:
+	cd ${COMMON_DIR}; ${MAKE} common.h
+
+err.c: ${COMMON_DIR}/err.c
+	cp ${COMMON_DIR}/err.c .
+
+io.c: ${COMMON_DIR}/io.c
+	cp ${COMMON_DIR}/io.c .
+
+misc.c: ${COMMON_DIR}/misc.c
+	cp ${COMMON_DIR}/misc.c .
+
+util.c: ${COMMON_DIR}/util.c
+	cp ${COMMON_DIR}/util.c .
+
+unz.c: ${COMMON_DIR}/unz.c
+	cp ${COMMON_DIR}/unz.c .
+
+nbspsat: ${SAT_OBJECTS}
+	${CC} -o nbspsat ${SAT_OBJECTS} ${LDFLAGS} ${SAT_LIBS}
+
+nbspsatinfo: ${SATINFO_OBJECTS}
+	${CC} -o nbspsatinfo ${SATINFO_OBJECTS} ${LDFLAGS} ${SATINFO_LIBS}
+
+nbspsatgis: ${SATGIS_OBJECTS}
+	${CC} -o nbspsatgis ${SATGIS_OBJECTS} ${LDFLAGS} ${SATGIS_LIBS}
+
+clean:
+	rm -f *~ Makefile ${TARGET} ${ALL_OBJECTS} ${COMMON_SOURCES}

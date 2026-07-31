@@ -1,0 +1,31 @@
+#
+# Copyright (c) 2005-2007 Jose F. Nieves <nieves@ltp.upr.clu.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../Makefile.inc
+
+TCLSOURCES =	nbspcraftinsert.tcl
+TCLTARGET =	nbspcraftinsert
+
+TARGET =	${TCLTARGET} ${SAMPLES}
+
+TCLSH =		/usr/bin/tclsh8.6
+INSTALL =	install
+
+CRAFTINSERT_LIBDIR = ${MYLIBEXECDIR}
+
+all: ${TARGET}
+
+nbspcraftinsert: nbspcraftinsert.tcl
+	sed -e /%TCLSH%/s##${TCLSH}# \
+	-e /%CRAFTINSERT_LIBDIR%/s##${CRAFTINSERT_LIBDIR}# \
+	nbspcraftinsert.tcl > nbspcraftinsert
+
+install: ${TARGET}
+	${INSTALL} -m 755 ${TCLTARGET} ${BINDIR}
+
+clean:
+	rm -f *~ ${TARGET} Makefile

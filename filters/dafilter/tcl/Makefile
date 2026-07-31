@@ -1,0 +1,115 @@
+#
+# Copyright (c) 2005 Jose F. Nieves <nieves@ltp.upr.clu.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../../Makefile.inc
+
+FILTERTARGET =	dafilter.tcl
+FILTERSOURCES =	dafilter.tcl.in
+FILTERNAME =	dafilter
+TOOLNAMES =	nbspaloftcsv
+
+FILTERTARGET-MGR = dafilter-manager.tcl
+FILTERSOURCES-MGR = dafilter-manager.tcl.in
+FILTERNAME-MGR = dafilter-manager
+
+FILTERTARGET-INIT = dafilter.init
+FILTERSOURCES-INIT = dafilter.init.in
+FILTERINCLUDE-INIT = dainit-nntp.tcl
+
+FILTERTARGET-CONF = dafilter.conf
+FILTERSOURCES-CONF = dafilter.conf.in
+FILTERINCLUDE-CONF = dainit-nntp.conf
+
+FILTERLIBFILES = dalib-archive.tcl \
+	dalib-dirlist.tcl \
+	dalib-enable.tcl \
+	dalib-file.tcl \
+	dalib-grib.tcl \
+	dalib-inventory.tcl \
+	dalib-periodic.tcl \
+	dalib-rad.tcl \
+	dalib-sat.tcl
+FILTERLIBTMP = dalib.tmp
+
+LIBEXECINITS =	${FILTERTARGET-INIT} archive.init
+M4SOURCES =	defs.m4 dup.m4 file.m4 grib.m4 pipe.m4 rad.m4 sat.m4 extra.m4 \
+		dup-warnings.m4 dup-hurricane.m4 dup-upperair.m4 \
+		file-lite.m4 pipe-lite.m4 dup-hurricane-lite.m4 \
+		rc.tcl
+M4MAIN =	dafilter.m4
+M4TARGET =	dafilter.rc-defaults
+M4MAIN-LITE =	dafilter-lite.m4
+M4TARGET-LITE =	dafilter-lite.rc-defaults
+SAMPLES =	dafilter.conf-sample dafilter.rc-sample archive.conf-sample
+DOCSAMPLES =	level3.cfg-sample level2.cfg-sample leveld.cfg-sample
+TARGET =	${FILTERTARGET} \
+		${FILTERTARGET-INIT} ${FILTERTARGET-MGR} ${FILTERTARGET-CONF} \
+		${TOOLNAMES} ${M4TARGET} ${M4TARGET-LITE} \
+		${SAMPLES} ${DOCSAMPLES}
+
+TCLSH =		/usr/bin/tclsh8.6
+INSTALL =	install
+
+all: ${TARGET}
+
+${FILTERTARGET}: ${FILTERSOURCES} ${FILTERLIBFILES}
+	cat ${FILTERLIBFILES} > ${FILTERLIBTMP}
+	sed -e /%TCLSH%/s##${TCLSH}# \
+	-e '/@dalib@/r ${FILTERLIBTMP}' -e '/@dalib@/d' \
+	${FILTERSOURCES} > ${FILTERTARGET}
+	rm -f ${FILTERLIBTMP}
+
+${FILTERTARGET-MGR}: ${FILTERSOURCES-MGR}
+	sed -e /%TCLSH%/s##${TCLSH}# ${FILTERSOURCES-MGR} > ${FILTERTARGET-MGR}
+
+${FILTERTARGET-INIT}: ${FILTERSOURCES-INIT} ${FILTERINCLUDE-INIT}
+	sed -e '/@dainit-nntp@/r ${FILTERINCLUDE-INIT}' \
+	-e '/@dainit-nntp@/d' \
+	${FILTERSOURCES-INIT} > ${FILTERTARGET-INIT}
+
+${FILTERTARGET-CONF}: ${FILTERSOURCES-CONF} ${FILTERINCLUDE-CONF}
+	sed -e '/@dainit-nntp-conf@/r ${FILTERINCLUDE-CONF}' \
+	-e '/@dainit-nntp-conf@/d' \
+	${FILTERSOURCES-CONF} > ${FILTERTARGET-CONF}
+
+${M4TARGET}: ${M4MAIN} ${M4SOURCES}
+	m4 ${M4MAIN} > ${M4TARGET}
+
+${M4TARGET-LITE}: ${M4MAIN-LITE} ${M4SOURCES}
+	m4 ${M4MAIN-LITE} > ${M4TARGET-LITE}
+
+dafilter.conf-sample: dafilter.conf
+	cp dafilter.conf dafilter.conf-sample
+
+dafilter.rc-sample: dafilter.rc 
+	cp dafilter.rc dafilter.rc-sample
+
+level3.cfg-sample: level3.cfg
+	cp level3.cfg level3.cfg-sample
+
+level2.cfg-sample: level2.cfg
+	cp level2.cfg level2.cfg-sample
+
+leveld.cfg-sample: leveld.cfg
+	cp leveld.cfg leveld.cfg-sample
+
+archive.conf-sample: archive.conf
+	cp archive.conf archive.conf-sample
+
+nbspaloftcsv: nbspaloftcsv.tcl
+	 sed -e /%TCLSH%/s##${TCLSH}# nbspaloftcsv.tcl > nbspaloftcsv
+
+install: ${TARGET}
+	${INSTALL} -m 755 ${FILTERTARGET} ${MYLIBEXECDIR}/${FILTERNAME}
+	${INSTALL} -m 644 ${LIBEXECINITS} ${MYLIBEXECDIR}
+	${INSTALL} -m 755 ${FILTERTARGET-MGR} ${MYLIBEXECDIR}/${FILTERNAME-MGR}
+	${INSTALL} -m 755 ${TOOLNAMES} ${BINDIR}
+	${INSTALL} -m 644 ${SAMPLES} ${M4TARGET} ${M4TARGET-LITE} ${MYCONFDIR}
+	${INSTALL} -m 644 ${DOCSAMPLES} ${MYDOCDIR}
+
+clean:
+	rm -f *~ ${TARGET} Makefile

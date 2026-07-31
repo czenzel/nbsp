@@ -139,6 +139,7 @@ set env(PATH)	 "%PATH%";
 append env(PATH) ":/usr/local/bin:/usr/local/sbin";
 append env(PATH) ":$common(libdir):$common(locallibdir)";
 #
+lappend auto_path [file join $common(libdir) lib tcllib];
 lappend auto_path $common(libdir) $common(locallibdir);
 #
 set common(nbspbindir)	"/usr/local/bin";

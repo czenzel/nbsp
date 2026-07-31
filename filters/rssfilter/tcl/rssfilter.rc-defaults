@@ -1,0 +1,89 @@
+#
+# $Id$
+#
+
+
+
+
+
+
+
+
+lappend cond {
+    $rc(txtflag) && ![regexp {^$} $rc(awips)] && [regexp {.+} $rc(wmoid)]
+}
+lappend action {
+    set rc_status 0;
+    set rc_rss_subchannel "txt.$rc(station)";
+    set rc_rss_channel_desc "All";
+    set rc_rss_template "st";
+    send_rss [list $rc_rss_subchannel $rc_rss_channel_desc $rc_rss_template \
+	$rc(station) $rc(wmoid) $rc(wmotime) $rc(awips) $rc(fname) $rc(fpath)];
+
+    
+}
+lappend cond {
+    $rc(txtflag) && ![regexp {^$} $rc(awips)] && [regexp {URGENT} $rc(body)]
+}
+lappend action {
+    set rc_status 0;
+    set rc_rss_subchannel "emwin.urgent.$rc(station)";
+    set rc_rss_channel_desc "Urgent";
+    set rc_rss_template "st";
+    send_rss [list $rc_rss_subchannel $rc_rss_channel_desc $rc_rss_template \
+	$rc(station) $rc(wmoid) $rc(wmotime) $rc(awips) $rc(fname) $rc(fpath)];
+
+    
+}
+lappend cond {
+    $rc(txtflag) && ![regexp {^$} $rc(awips)] && [regexp {^[crstu]} $rc(wmoid)]
+}
+lappend action {
+    set rc_status 0;
+    set rc_rss_subchannel "emwin.data.$rc(station)";
+    set rc_rss_channel_desc "Data";
+    set rc_rss_template "st";
+    send_rss [list $rc_rss_subchannel $rc_rss_channel_desc $rc_rss_template \
+	$rc(station) $rc(wmoid) $rc(wmotime) $rc(awips) $rc(fname) $rc(fpath)];
+
+    break;
+}
+lappend cond {
+    $rc(txtflag) && ![regexp {^$} $rc(awips)] && [regexp {^a} $rc(wmoid)]
+}
+lappend action {
+    set rc_status 0;
+    set rc_rss_subchannel "emwin.summary.$rc(station)";
+    set rc_rss_channel_desc "Summary";
+    set rc_rss_template "st";
+    send_rss [list $rc_rss_subchannel $rc_rss_channel_desc $rc_rss_template \
+	$rc(station) $rc(wmoid) $rc(wmotime) $rc(awips) $rc(fname) $rc(fpath)];
+
+    break;
+}
+lappend cond {
+    $rc(txtflag) && ![regexp {^$} $rc(awips)] && [regexp {^f} $rc(wmoid)]
+}
+lappend action {
+    set rc_status 0;
+    set rc_rss_subchannel "emwin.forecast.$rc(station)";
+    set rc_rss_channel_desc "Forecast";
+    set rc_rss_template "st";
+    send_rss [list $rc_rss_subchannel $rc_rss_channel_desc $rc_rss_template \
+	$rc(station) $rc(wmoid) $rc(wmotime) $rc(awips) $rc(fname) $rc(fpath)];
+
+    break;
+}
+lappend cond {
+    $rc(txtflag) && ![regexp {^$} $rc(awips)] && [regexp {^w} $rc(wmoid)]
+}
+lappend action {
+    set rc_status 0;
+    set rc_rss_subchannel "emwin.warnings.$rc(station)";
+    set rc_rss_channel_desc "Warnings";
+    set rc_rss_template "st";
+    send_rss [list $rc_rss_subchannel $rc_rss_channel_desc $rc_rss_template \
+	$rc(station) $rc(wmoid) $rc(wmotime) $rc(awips) $rc(fname) $rc(fpath)];
+
+    break;
+}

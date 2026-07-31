@@ -1,0 +1,42 @@
+[Doc_Dynamic]
+
+<html>
+<head>
+  <title>Nbsp@[exec hostname -s]</title>
+  <link rel="stylesheet" href="/css/m.nbsp.css" type="text/css"/>
+  <meta name="viewport" content="width=device-width">
+</head>
+
+<body>
+
+<b class="menu">Nbsp Monitor</b><br/>
+<button
+type="button"
+onclick='window.location="/m/"'>
+Home
+</button>
+<br/>
+<br/>
+<br/>
+
+
+[
+  set val [::ncgi::value "products"];
+  if {$val eq "lastminute"} {
+    nbsp/status/received_last_minute
+  } elseif {$val eq "lasthour"} {
+    nbsp/status/received_last_hour "/m/m.prods_received_minute.tml"
+  } elseif {$val eq "pasthour"} {
+    nbsp/status/received_past_hour "/m/m.prods_received_minute.tml"
+  } elseif {$val eq "last24hours"} {
+    nbsp/status/received_last_24hours "/m/m.prods_received_minute.tml"
+  } elseif {$val eq "last3hours"} {
+    nbsp/status/received_last_3hours "/m/m.prods_received_minute.tml"
+  } elseif {$val eq "missing"} {
+    nbsp/status/missing
+  }
+]
+
+
+</body>
+</html>

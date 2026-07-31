@@ -29,6 +29,12 @@
 # visible to the worker threads.
 
 # Standard Library dependencies
+if {[info exists Config(lib)] && [lsearch -exact $auto_path $Config(lib)] == -1} {
+    lappend auto_path $Config(lib)
+}
+if {[info exists Config(tcllib)] && [lsearch -exact $auto_path $Config(tcllib)] == -1} {
+    lappend auto_path $Config(tcllib)
+}
 package require ncgi
 catch {
     # Prodebug pukes on this because it defines html::foreach
@@ -36,7 +42,7 @@ catch {
 }
 
 # Core modules
-package require httpd          	;# Protocol stack
+package require -exact httpd 1.7	;# Protocol stack
 package require httpd::version	;# Version number
 package require httpd::url	;# URL dispatching
 package require httpd::mtype	;# Mime types
@@ -208,5 +214,3 @@ if {[info exist Config(library)] && [string length $Config(library)]} {
 	}
     }
 }
-
-

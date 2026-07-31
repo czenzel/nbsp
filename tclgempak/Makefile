@@ -1,0 +1,29 @@
+#
+# $Id$
+#
+include ../Makefile.inc
+
+TCLGEMPAK_DIR = tclgempak
+TCLGEMPAK_LDIR = ${TCLGEMPAK_DIR}/src/lib
+
+TCLGEMPAK_LIBS = \
+	${TCLGEMPAK_LDIR}/gempak.tcl \
+	${TCLGEMPAK_LDIR}/gdinfo.tcl \
+	${TCLGEMPAK_LDIR}/sflist.tcl
+TCLGEMPAK_PKGINDEX = ${TCLGEMPAK_LDIR}/pkgIndex.tcl
+
+TCLGEMPAK_FILES = ${TCLGEMPAK_LIBS} ${TCLGEMPAK_PKGINDEX}
+TCLGEMPAK_INSTALLDIR = ${MYLIBEXECDIR}/tclgempak
+
+INSTALL = install
+TCLSH = @TCLSH@
+
+all:
+	cd ${TCLGEMPAK_DIR}; ${MAKE} all
+
+install: all
+	${INSTALL} -m 644 ${TCLGEMPAK_FILES} ${TCLGEMPAK_INSTALLDIR}
+
+clean:
+	cd ${TCLGEMPAK_DIR}; ${MAKE} clean
+	rm -f *~ Makefile

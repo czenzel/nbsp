@@ -1,0 +1,144 @@
+#
+# $Id$
+#
+include ../Makefile.inc
+include Makefile.inc
+
+DIRS = extensions htdocs
+
+TCLSH =         /usr/bin/tclsh8.6
+INSTALL =       install
+TCLLIB_PREFIX = ${MYLIBEXECDIR}
+TCLLIB_INSTALL_DIR = ${TCLLIB_PREFIX}/lib/tcllib
+TCLLIB_INSTALLER = ../scripts/install-tcllib.sh
+
+TCLTARGET = bin/httpd
+TCLSOURCE = bin/httpd.tcl.in
+BINFILES = bin/httpd.init bin/httpdthread.tcl
+
+CONFFILE = etc/httpd.conf
+SAMPLECONFFILE = etc/httpd.conf-sample
+EXAMPLECONFFILE = etc/httpd-vhost.conf-ex
+
+WWWTGZFILE = www.tgz
+WWWROOT = /var/noaaport/www
+WWWHTDOCSDIR = htdocs
+WWWHTDOCSSUBDIRS = htdocs/pub
+WWWEMPTYSUBDIRS = auth
+WWWDIRS = ${WWWHTDOCSDIR} ${WWWEMPTYSUBDIRS}
+WWWWORKDIR = work
+
+#
+# The library files are defined below
+#
+
+all: ${TCLTARGET} ${SAMPLECONFFILE} ${WWWTGZFILE}
+
+${TCLTARGET}: ${TCLSOURCE} 
+	sed -e /%TCLSH%/s##${TCLSH}# ${TCLSOURCE} > ${TCLTARGET}
+
+${SAMPLECONFFILE}: ${CONFFILE}
+	cp ${CONFFILE} ${SAMPLECONFFILE}
+
+${WWWTGZFILE}:
+	for dir in ${DIRS}; do \
+	(cd $$dir; ${MAKE}) \
+	done
+	rm -rf ${WWWWORKDIR}
+	cd ${WWWHTDOCSDIR}; ${MAKE}
+	install -d ${WWWWORKDIR}/${WWWHTDOCSDIR}
+	install -d ${WWWWORKDIR}/${WWWEMPTYSUBDIRS}
+	cp -r ${WWWHTDOCSSUBDIRS} ${WWWWORKDIR}/${WWWHTDOCSDIR}
+	cd ${WWWWORKDIR}; tar -c -z -f ../${WWWTGZFILE} ${WWWDIRS}
+
+install:
+	${INSTALL} -d ${TCLLIB_INSTALL_DIR}
+	sh ${TCLLIB_INSTALLER} ${TCLLIB_PREFIX}
+	${INSTALL} -m 0755 ${TCLTARGET} ${MYLIBEXECDIR}
+	${INSTALL} -m 0644 ${BINFILES} ${MYLIBDIR}
+	${INSTALL} -m 0644 ${CONFFILE} ${MYCONFDIR}
+	${INSTALL} -m 0644 ${SAMPLECONFFILE} ${MYCONFDIR}
+	${INSTALL} -m 0644 ${EXAMPLECONFFILE} ${MYCONFDIR}
+	${INSTALL} -m 0644 ${WWWTGZFILE} ${MYDOCDIR}
+	${INSTALL} -d ${WWWROOT}
+	tar -C ${WWWROOT} -x -z -f ${WWWTGZFILE}
+	${INSTALL} -m 0644 ${DISTLIBFILES} ${MYDISTLIBDIR}
+	${INSTALL} -m 0644 ${NBSPLIBFILES} ${MYNBSPLIBDIR}
+	for dir in ${DIRS}; do \
+	(cd $$dir; ${MAKE} install) \
+	done
+
+clean:
+	for dir in ${DIRS}; do \
+	(cd $$dir; ${MAKE} clean) \
+	done
+	rm -f *~ Makefile ${TCLTARGET} ${SAMPLECONFFILE} ${WWWTGZFILE}
+	rm -fr ${WWWWORKDIR}
+
+DISTLIBFILES = \
+lib/dist/admin.tcl \
+lib/dist/auth.tcl \
+lib/dist/cgi.tcl \
+lib/dist/compat.tcl \
+lib/dist/config.tcl \
+lib/dist/cookie.tcl \
+lib/dist/counter.tcl \
+lib/dist/debug.tcl \
+lib/dist/digest.tcl \
+lib/dist/direct.tcl \
+lib/dist/dirlist.tcl \
+lib/dist/doc.tcl \
+lib/dist/doc_error.tcl \
+lib/dist/doctools.tcl \
+lib/dist/fallback.tcl \
+lib/dist/httpd.tcl \
+lib/dist/imagemap.tcl \
+lib/dist/include.tcl \
+lib/dist/log.tcl \
+lib/dist/logstd.tcl \
+lib/dist/mail.tcl \
+lib/dist/maptcl.tcl \
+lib/dist/maptk.tcl \
+lib/dist/mime.types \
+lib/dist/mtype.tcl \
+lib/dist/open.tcl \
+lib/dist/passcheck.tcl \
+lib/dist/passgen.tcl \
+lib/dist/pkgIndex.tcl \
+lib/dist/prodebug.tcl \
+lib/dist/redirect.tcl \
+lib/dist/safecgio.tcl \
+lib/dist/session.tcl \
+lib/dist/srvui.tcl \
+lib/dist/status.tcl \
+lib/dist/stdin.tcl \
+lib/dist/subst.tcl \
+lib/dist/tclcrypt.tcl \
+lib/dist/template.tcl \
+lib/dist/MakeIndex \
+lib/dist/upload.tcl \
+lib/dist/url.tcl \
+lib/dist/utils.tcl \
+lib/dist/version.tcl \
+lib/dist/thread.tcl \
+lib/dist/license.terms
+
+NBSPLIBFILES = \
+lib/nbsp/override.tcl \
+lib/nbsp/extensions.tcl \
+lib/nbsp/nbspstatus.tcl \
+lib/nbsp/nbsp_qstate.awk \
+lib/nbsp/nbsp_stats.awk \
+lib/nbsp/nbsp_status.awk \
+lib/nbsp/nbsp_received.awk \
+lib/nbsp/functionsstatus.tcl \
+lib/nbsp/nbsp.tcl.awk \
+lib/nbsp/nbsp_missing.awk \
+lib/nbsp/nbspmetar.tcl \
+lib/nbsp/functionsmetar.tcl \
+lib/nbsp/nbsprss.tcl \
+lib/nbsp/functionsrss.tcl \
+lib/nbsp/nbspget.tcl \
+lib/nbsp/nbsprad.tcl \
+lib/nbsp/nbspsat.tcl \
+lib/nbsp/nbspgoesr.tcl

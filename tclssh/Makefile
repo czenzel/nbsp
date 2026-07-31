@@ -1,0 +1,24 @@
+#
+# $Id$
+#
+include ../Makefile.inc
+
+TCLSSH_DIR = tclssh
+TCLSSH_LDIR = ${TCLSSH_DIR}/src/lib
+TCLSSH_LIB = ${TCLSSH_LDIR}/ssh.tcl
+TCLSSH_PKGINDEX = ${TCLSSH_LDIR}/pkgIndex.tcl
+TCLSSH_FILES = ${TCLSSH_LIB} ${TCLSSH_PKGINDEX}
+TCLSSH_INSTALLDIR = ${MYLIBEXECDIR}/tclssh
+
+INSTALL =       install
+TCLSH =		@TCLSH@
+
+all:
+	cd ${TCLSSH_DIR}; ${MAKE}
+
+install: all
+	${INSTALL} -m 644 ${TCLSSH_FILES} ${TCLSSH_INSTALLDIR}
+
+clean:
+	cd ${TCLSSH_DIR}; ${MAKE} clean
+	rm -f *~ Makefile

@@ -1,0 +1,44 @@
+#
+# Copyright (c) 2005 Jose F. Nieves <nieves@ltp.upr.clu.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../../Makefile.inc
+
+TCLTARGET1 =	nbspsatmap
+TCLSOURCES1 =	nbspsatmap.tcl
+TCLTARGET2 =	nbspsatmapc
+TCLSOURCES2 =	nbspsatmapc.tcl
+TMPLSOURCES =	satmap.rc
+TMPLTARGET =	satmap-templates.tgz
+TMPLPDIR =	gpmap
+TMPLDIR =	${TMPLPDIR}/sat
+
+TARGET =	${TCLTARGET1} ${TCLTARGET2} ${TMPLTARGET}
+
+TCLSH =		/usr/bin/tclsh8.6
+INSTALL =	install
+
+all: ${TARGET}
+
+${TCLTARGET1}: ${TCLSOURCES1}
+	sed -e /%TCLSH%/s##${TCLSH}# ${TCLSOURCES1} > ${TCLTARGET1}
+
+${TCLTARGET2}: ${TCLSOURCES2}
+	sed -e /%TCLSH%/s##${TCLSH}# ${TCLSOURCES2} > ${TCLTARGET2}
+
+${TMPLTARGET}: ${TMPLSOURCES}
+	rm -rf ${TMPLDIR}
+	mkdir -p ${TMPLDIR}
+	cp ${TMPLSOURCES} ${TMPLDIR}
+	tar -czf ${TMPLTARGET} ${TMPLDIR}
+
+install: ${TARGET}
+	${INSTALL} -m 755 ${TCLTARGET1} ${TCLTARGET2} ${BINDIR}
+	${INSTALL} -m 644 ${TMPLTARGET} ${MYCONFDIR}
+
+clean:
+	rm -f *~ ${TARGET} Makefile
+	rm -rf ${TMPLPDIR}

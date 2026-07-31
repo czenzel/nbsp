@@ -15,6 +15,7 @@ set Config(config) [file join $Config(confdir) httpd.conf]
 set Config(init) [file join $Config(prefix) libexec/nbsp/tclhttpd/httpd.init]
 set Config(main) [file join $Config(prefix) \
 	libexec/nbsp/tclhttpd/httpdthread.tcl]
+set Config(tcllib) [file join $Config(prefix) libexec/nbsp lib tcllib]
 set Config(lib) [file join $Config(prefix) libexec/nbsp/tclhttpd/dist]
 set Config(library) [file join $Config(prefix) libexec/nbsp/tclhttpd/nbsp]
 
@@ -243,7 +244,7 @@ if {[info exists Config(vhost)] && ($Config(vhost) != 0)} {
 if {![info exists Config(lib)]} {
     error "Cannot find TclHttpd library in auto_path:\n[join $auto_path \n]"
 }
-set auto_path [concat [list $Config(lib)] $auto_path]
+set auto_path [concat [list $Config(tcllib) $Config(lib)] $auto_path]
 
 # Search around for the Standard Tcl Library
 #
@@ -255,7 +256,7 @@ if {[info exists Config(library)] && ($Config(library) ne "")} {
     lappend auto_path $Config(library)
 }
 
-package require httpd 1.6
+package require -exact httpd 1.7
 package require httpd::version		;# For Version proc
 package require httpd::utils		;# For Stderr
 package require httpd::counter		;# For Count

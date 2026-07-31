@@ -1,6 +1,11 @@
 #
 # $Id$
 #
+set _tcllibdir /usr/local/libexec/nbsp/lib/tcllib
+if {[file exists $_tcllibdir] && [lsearch -exact $auto_path $_tcllibdir] == -1} {
+    lappend auto_path $_tcllibdir
+}
+unset -nocomplain _tcllibdir
 package require fileutil;       # tcllib
 package require cmdline;	# tcllib
 

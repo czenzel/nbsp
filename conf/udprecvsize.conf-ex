@@ -1,0 +1,11 @@
+#
+# $Id$
+#
+
+# In linux the default udp buffer is around 109 KB and the maximum 255 KB.
+# Although manually setting it here will disable autotuning,
+# for correct reception of dvb-s2 a higher value is recommended
+# (Note that this requires the sysctl settings indicated in
+# dist/sysctl.conf-ex)
+#
+set udprcvsize	[expr 1024 * 1024 * 2]

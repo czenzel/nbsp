@@ -1,0 +1,144 @@
+#
+# $Id$
+#
+
+
+if {$rstfilter(rad_enable) == 1} {
+  lappend cond {
+    [regexp {^sdus[235678]} $rc(wmoid)] && [filterlib_uwildmat $rstfilter(rad_regex) $rc(awips)]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_rad $rc(awips) $rc(fpath) rad/img/[subst $rstfilter(rad_dirfmt)] [subst $rstfilter(rad_namefmt)]];
+  }
+}
+
+lappend cond {
+  ($rc_status == 0)
+}
+lappend action {
+  break;
+}
+
+if {($rstfilter(sat_enable) == 1) && ($rstfilter(sat_goesr_enable) == 1)} {
+  lappend cond {
+    [filterlib_uwildmat {^ti[rsu],!^tir[st]00} $rc(wmoid)] && \
+      [filterlib_uwildmat $rstfilter(sat_goesr_regex) $rc(wmoid)$rc(nawips)]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_sat_goesr $rc(fpath) sat/img/[subst $rstfilter(sat_goesr_dirfmt)] sat/nc/[subst $rstfilter(sat_goesr_dirfmt)] [subst $rstfilter(sat_goesr_namefmt)]];
+  }
+}
+
+lappend cond {
+  ($rc_status == 0)
+}
+lappend action {
+  break;
+}
+
+
+
+# urgent
+if {$rstfilter(txt_urgent_enable) == 1} {
+if {$rstfilter(txt_enable) == 1} {
+  lappend cond {
+    $rc(txtflag) && [regexp {URGENT} $rc(body)] && \
+      [filterlib_uwildmat $rstfilter(txt_regex) txt/URGENT/[subst $rstfilter(txt_dirfmt)]]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_text $rc(fpath) txt/URGENT/[subst $rstfilter(txt_dirfmt)] [subst $rstfilter(txt_namefmt)]];
+  }
+}
+}
+
+# eas
+if {$rstfilter(txt_eas_enable) == 1} {
+if {$rstfilter(txt_enable) == 1} {
+  lappend cond {
+    $rc(txtflag) && [regexp {EAS ACTIVATION} $rc(body)] && \
+      [filterlib_uwildmat $rstfilter(txt_regex) txt/EAS/[subst $rstfilter(txt_dirfmt)]]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_text $rc(fpath) txt/EAS/[subst $rstfilter(txt_dirfmt)] [subst $rstfilter(txt_namefmt)]];
+  }
+}
+}
+
+# warnings
+if {$rstfilter(txt_warn_enable) == 1} {
+if {$rstfilter(txt_enable) == 1} {
+  lappend cond {
+    $rc(txtflag) && [regexp {npw|svr|svs|tor|wsw|ffw|flw} $rc(awips1)] && \
+      [filterlib_uwildmat $rstfilter(txt_regex) txt/WARNINGS/[subst $rstfilter(txt_dirfmt)]]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_text $rc(fpath) txt/WARNINGS/[subst $rstfilter(txt_dirfmt)] [subst $rstfilter(txt_namefmt)]];
+  }
+}
+}
+
+# tsunamis
+if {$rstfilter(txt_tsu_enable) == 1} {
+if {$rstfilter(txt_enable) == 1} {
+  lappend cond {
+    $rc(txtflag) && [regexp {tsuat1|tibat1|tsuate|tibate|eqiat1} $rc(awips)] && \
+      [filterlib_uwildmat $rstfilter(txt_regex) txt/TSUNAMI/[subst $rstfilter(txt_dirfmt)]]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_text $rc(fpath) txt/TSUNAMI/[subst $rstfilter(txt_dirfmt)] [subst $rstfilter(txt_namefmt)]];
+  }
+}
+}
+
+# administrative
+if {$rstfilter(txt_adm_enable) == 1} {
+if {$rstfilter(txt_enable) == 1} {
+  lappend cond {
+    $rc(txtflag) && [regexp {^(admn[0-68]|admn9[^9]|admn7[^5]|noxx|nous[^456789]|nous9[^7])} $rc(wmoid)] && \
+      [filterlib_uwildmat $rstfilter(txt_regex) txt/ADM/[subst $rstfilter(txt_dirfmt)]]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_text $rc(fpath) txt/ADM/[subst $rstfilter(txt_dirfmt)] [subst $rstfilter(txt_namefmt)]];
+  }
+}
+
+if {$rstfilter(txt_enable) == 1} {
+  lappend cond {
+    $rc(txtflag) && [regexp {(kwno|kwbc|kncf)_nous[4678]]} $rc(fname)] && \
+      [filterlib_uwildmat $rstfilter(txt_regex) txt/ADM/[subst $rstfilter(txt_dirfmt)]]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_text $rc(fpath) txt/ADM/[subst $rstfilter(txt_dirfmt)] [subst $rstfilter(txt_namefmt)]];
+  }
+}
+}
+
+# everything
+if {$rstfilter(txt_any_enable) == 1} {
+if {$rstfilter(txt_enable) == 1} {
+  lappend cond {
+    $rc(txtflag) && [filterlib_uwildmat $rstfilter(txt_regex) txt/[subst $rstfilter(txt_dirfmt)]]
+  }
+  lappend action {
+    set rc_status 0;
+    set rc_output [filter_text $rc(fpath) txt/[subst $rstfilter(txt_dirfmt)] [subst $rstfilter(txt_namefmt)]];
+  }
+}
+}
+
+lappend cond {
+  ($rc_status == 0)
+}
+lappend action {
+  break;
+}
+
+

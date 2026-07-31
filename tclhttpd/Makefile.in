@@ -8,6 +8,9 @@ DIRS = extensions htdocs
 
 TCLSH =         @TCLSH@
 INSTALL =       @INSTALL@
+TCLLIB_PREFIX = ${MYLIBEXECDIR}
+TCLLIB_INSTALL_DIR = ${TCLLIB_PREFIX}/lib/tcllib
+TCLLIB_INSTALLER = ../scripts/install-tcllib.sh
 
 TCLTARGET = bin/httpd
 TCLSOURCE = bin/httpd.tcl.in
@@ -18,6 +21,7 @@ SAMPLECONFFILE = etc/httpd.conf-sample
 EXAMPLECONFFILE = etc/httpd-vhost.conf-ex
 
 WWWTGZFILE = www.tgz
+WWWROOT = /var/noaaport/www
 WWWHTDOCSDIR = htdocs
 WWWHTDOCSSUBDIRS = htdocs/pub
 WWWEMPTYSUBDIRS = auth
@@ -48,11 +52,16 @@ ${WWWTGZFILE}:
 	cd ${WWWWORKDIR}; tar -c -z -f ../${WWWTGZFILE} ${WWWDIRS}
 
 install:
+	${INSTALL} -d ${TCLLIB_INSTALL_DIR}
+	sh ${TCLLIB_INSTALLER} ${TCLLIB_PREFIX}
 	${INSTALL} -m 0755 ${TCLTARGET} ${MYLIBEXECDIR}
 	${INSTALL} -m 0644 ${BINFILES} ${MYLIBDIR}
+	${INSTALL} -m 0644 ${CONFFILE} ${MYCONFDIR}
 	${INSTALL} -m 0644 ${SAMPLECONFFILE} ${MYCONFDIR}
 	${INSTALL} -m 0644 ${EXAMPLECONFFILE} ${MYCONFDIR}
 	${INSTALL} -m 0644 ${WWWTGZFILE} ${MYDOCDIR}
+	${INSTALL} -d ${WWWROOT}
+	tar -C ${WWWROOT} -x -z -f ${WWWTGZFILE}
 	${INSTALL} -m 0644 ${DISTLIBFILES} ${MYDISTLIBDIR}
 	${INSTALL} -m 0644 ${NBSPLIBFILES} ${MYNBSPLIBDIR}
 	for dir in ${DIRS}; do \
@@ -133,4 +142,3 @@ lib/nbsp/nbspget.tcl \
 lib/nbsp/nbsprad.tcl \
 lib/nbsp/nbspsat.tcl \
 lib/nbsp/nbspgoesr.tcl
-

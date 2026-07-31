@@ -26,6 +26,7 @@ weatherscope.conf-sample: weatherscope.conf
 	cp weatherscope.conf weatherscope.conf-sample
 
 install:
+	${INSTALL} -d ${WS_LIB_FILES_DIR}
 	${INSTALL} -m 0644 ${WS_MAIN_FILE} ${MYEXTLIBDIR}
 	${INSTALL} -m 0644 ${WS_LIB_FILES} ${WS_LIB_FILES_DIR}
 	${INSTALL} -m 0644 ${SAMPLES} ${MYCONFDIR}

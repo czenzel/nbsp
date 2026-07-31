@@ -1,0 +1,30 @@
+[Doc_Dynamic]
+
+[::html::set _imgpath "gis/data/img/sat/latest/tigp02.png"]
+[::html::set _headtitle "[string toupper "tigp02"]"]
+[::html::set _title "TIGP02 - IR 4 km @ 20N, 11 microns"]
+
+<html>
+<head><title> $_headtitle </title></head>
+
+<body>
+
+<h5>
+  $_title -
+  [set __imgpath [file join $Config(docRoot) $_imgpath]
+    if {[file exists $__imgpath]} {
+      return [clock format [file mtime $__imgpath] -gmt true]
+    } else {
+      return ""
+    }
+  ]
+</h5>
+
+<table>
+<tr>
+  <td><img src="/$_imgpath"</td>
+</tr>
+</table>
+
+</body>
+</html>

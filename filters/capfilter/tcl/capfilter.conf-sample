@@ -1,0 +1,75 @@
+#
+# $Id$
+#
+
+#
+# Set the hostport to the appropriate "server:port" value
+#
+
+#
+# Defaults
+#
+### set capfilter(hostport) "[info hostname]:8015";
+#
+### set capfilter(conf)	[file join $common(confdir) "capfilter.conf"];
+### set capfilter(rc)	[file join $common(confdir) "capfilter.rc"];
+### set capfilter(prerc)    "";
+### set capfilter(postrc)   "";
+### set capfilter(localconfdirs) $common(localconfdirs);
+### set capfilter(rcdir)	[file join $common(rcdir) "cap"];
+### set capfilter(datadir)  [file join $common(datadir) "cap"];
+### set capfilter(catalogbin) "nbspcapcatalog";
+### set capfilter(cleanupbin) "nbspcapcleanup";
+### set capfilter(buildbin)   "nbspcapbuild";
+### set capfilter(feedbin)    "nbspcapfeed";
+### set capfilter(catalog_enable) 1;
+### set capfilter(feed_enable) 0;
+#
+### set capfilter(def) [file join $common(confdir) "capfilter.def"];
+#
+### set capfilter(fileppathfmt) \
+###    {files/$rc(cap,key,awips2)/$rc(cap,key,identifier).xml};
+#
+### set capfilter(invdir) [file join $common(datainvdir) "cap"];
+### set capfilter(invppathfmt) {$rc(cap,key,expires,date_gmt).log};
+#
+# catalog paths and templates
+#
+### set capfilter(catppath,global) {cat/global.xml};
+### set capfilter(catppathfmt,state) {cat/state/$rc(cap,state).xml};
+### set capfilter(catppathfmt,zone) {cat/zone/$rc(cap,state)/$rc(cap,zone).xml};
+### set capfilter(catbodyfext) ".bxml";
+### set capfilter(catdir) "cat";   # Needed by nbspcapbuild
+#
+### set capfilter(txmldirs) $capfilter(localconfdirs);
+### set capfilter(txmlsubdir) "cap";
+### set capfilter(atomtxml,global) "global.txml";
+### set capfilter(atomtxml,state) "state.txml";
+### set capfilter(atomtxml,zone) "zone.txml";
+#
+### set capfilter(capkeylist) [list identifier event effective \
+###    expires status msgType \
+###    category urgency severity certainty areaDesc \
+###    headline instruction description polygon];
+#
+### set capfilter(capnodelist) [list parameter geocode];
+
+#
+#
+# Read the local overrides
+#
+if {[info exists source_capfilter_conf_defined]} {
+    return;
+}
+set source_capfilter_conf_defined 1;
+
+set _confname "capfilter.conf";
+foreach _d $capfilter(localconfdirs) {
+    set _localconfname ${_d}/${_confname}
+    if {[file exists ${_localconfname}] == 1} {
+        source ${_localconfname};
+    }
+}
+unset -nocomplain _d;
+unset -nocomplain _localconfname;
+unset _confname;

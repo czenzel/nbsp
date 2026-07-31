@@ -1,0 +1,34 @@
+#
+# $Id$
+#
+PKGNAME = nbsp
+
+# This is for manipulation by (rpm style) packaging tools
+PKGBUILDDIR =
+PKGCONFDIR =
+PKGSHAREDIR =
+
+#
+# These directories are assumed to exist
+#
+PREFIX = usr/local
+#
+DESTDIR = ${PKGBUILDDIR}/${PREFIX}
+BINDIR = ${DESTDIR}/bin
+SBINDIR = ${DESTDIR}/sbin
+CONFDIR = ${DESTDIR}/etc
+SHAREDIR = ${DESTDIR}/share
+DOCDIR = ${DESTDIR}/share/doc
+MANDIR = ${DESTDIR}/share/man
+LIBEXECDIR = ${DESTDIR}/libexec
+
+MANEXT = 1
+MYMANDIR = ${MANDIR}/man${MANEXT}
+#
+# These directories must be created
+#
+MYDOCDIR = ${DOCDIR}/${PKGNAME}
+MYCONFDIR = ${CONFDIR}/${PKGNAME}${PKGCONFDIR}
+MYSHAREDIR = ${SHAREDIR}/${PKGNAME}${PKGSHAREDIR}
+MYLIBEXECDIR = ${LIBEXECDIR}/${PKGNAME}
+RADMAPDOCDIR = ${MYDOCDIR}/radmap

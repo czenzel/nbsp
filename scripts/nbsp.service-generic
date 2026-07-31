@@ -1,16 +1,19 @@
 [Unit]
 Description=Noaaport server
-After=network.target
+Wants=network-online.target
+After=network-online.target
 
 [Service]
-Type=forking
-TimeoutSec=infinity
-PIDFile=/var/run/nbsp/nbspd.pid
-ExecStart=/etc/init.d/nbspd start
-ExecStop=/etc/init.d/nbspd stop
+Type=simple
+ExecStartPre=/usr/bin/install -d -m 755 /var/noaaport /var/noaaport/nbsp \
+	/var/noaaport/nbsp/spool /var/noaaport/nbsp/db \
+	/var/noaaport/nbsp/stats /var/noaaport/nbsp/dev /var/run/nbsp
+ExecStart=/usr/local/sbin/nbspd -F -c /usr/local/etc/nbsp/nbspd-systemd.conf
+ExecStop=/bin/kill -TERM $MAINPID
+KillSignal=SIGTERM
+TimeoutStopSec=infinity
+Restart=on-failure
+RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
-# The alias prevents systemctl to generate a systemd script in
-# /var/run/systemd/generator.late based on /etc/init.d/nbspd
-Alias=nbspd.service

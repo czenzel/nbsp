@@ -1,0 +1,2533 @@
+#
+# $Id$
+#
+
+
+lappend cond {
+  [regexp {^sdus[235678]} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_rad $rc(seq) $rc(fpath) "nexrad/nids/[subst $dafilter(rad_dirfmt)]" "[subst $dafilter(rad_namefmt)]";
+  
+}
+
+lappend cond {
+  [regexp {^sdus[235678]} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_rad_archive rc $rc(seq) $rc(fpath) "nexrad/nids/[subst $dafilter(archive_rad_dirfmt)]" "[subst $dafilter(archive_rad_namefmt)]";
+  
+}
+
+lappend cond {
+  [regexp {^sdus[2-8]} $rc(wmoid)]
+} 
+lappend action {
+  break;
+}
+
+lappend cond {
+  [regexp {^level2} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0; 
+  filter_rad $rc(seq) $rc(fpath) "nexrad/craft/[subst $dafilter(rad2_dirfmt)]" "[subst $dafilter(rad2_namefmt)]" 1;
+  
+}
+
+lappend cond {
+  [regexp {^level2} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_rad_archive rc $rc(seq) $rc(fpath) "nexrad/craft/[subst $dafilter(archive_rad2_dirfmt)]" "[subst $dafilter(archive_rad2_namefmt)]";
+  
+}
+
+lappend cond {
+  [regexp {^level2} $rc(wmoid)]
+} 
+lappend action {
+  break;
+}
+
+
+
+lappend cond {
+  [regexp {^tip} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat $rc(seq) $rc(fpath) "sat/viirs/[subst $dafilter(sat_dirfmt)]" "[subst $dafilter(sat_namefmt_tip)]";
+  
+}
+#
+lappend cond {
+  [regexp {^tip} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat_archive rc $rc(seq) $rc(fpath) "sat/viirs/[subst $dafilter(archive_sat_dirfmt)]" "[subst $dafilter(archive_sat_namefmt_tip)]";
+  break;
+}
+
+lappend cond {
+  [regexp {^ixt} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat $rc(seq) $rc(fpath) "sat/other/[subst $dafilter(sat_dirfmt)]" "[subst $dafilter(sat_namefmt_ixt)]";
+  
+}
+#
+lappend cond {
+  [regexp {^ixt} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat_archive rc $rc(seq) $rc(fpath) "sat/other/[subst $dafilter(archive_sat_dirfmt)]" "[subst $dafilter(archive_sat_namefmt_ixt)]";
+  break;
+}
+
+lappend cond {
+  [regexp {^tir[st]00} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat $rc(seq) $rc(fpath) "sat/glm/[subst $dafilter(sat_dirfmt)]" "[subst $dafilter(sat_namefmt_glm)]";
+  
+}
+#
+lappend cond {
+  [regexp {^tir[st]00} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat_archive rc $rc(seq) $rc(fpath) "sat/glm/[subst $dafilter(archive_sat_dirfmt)]" "[subst $dafilter(archive_sat_namefmt_glm)]";
+  break;
+}
+
+lappend cond {
+  [regexp {^ti[rsu]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat $rc(seq) $rc(fpath) "sat/goesr/[subst $dafilter(sat_dirfmt)]" "[subst $dafilter(sat_namefmt_goesr)]";
+  
+}
+#
+lappend cond {
+  [regexp {^ti[rsu]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat_archive rc $rc(seq) $rc(fpath) "sat/goesr/[subst $dafilter(archive_sat_dirfmt)]" "[subst $dafilter(archive_sat_namefmt_goesr)]";
+  break;
+}
+
+lappend cond {
+  [regexp {^ti} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat $rc(seq) $rc(fpath) "sat/other/[subst $dafilter(sat_dirfmt)]" "[subst $dafilter(sat_namefmt_cdgt)]";
+  
+}
+#
+lappend cond {
+  [regexp {^ti} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat_archive rc $rc(seq) $rc(fpath) "sat/other/[subst $dafilter(archive_sat_dirfmt)]" "[subst $dafilter(archive_sat_namefmt_cdgt)]";
+  
+}
+
+lappend cond {
+  [regexp {aw01} $rc(station)] && ($rc(nawips) eq "")
+}
+lappend action {
+  set rc_status 0;
+  filter_sat $rc(seq) $rc(fpath) "sat/goesr/[subst $dafilter(sat_dirfmt_aw01)]" "[subst $dafilter(sat_namefmt_aw01)]" 1;
+  
+}
+
+lappend cond {
+  [regexp {aw01} $rc(station)] && ($rc(nawips) ne "")
+}
+lappend action {
+  set rc_status 0;
+  filter_sat $rc(seq) $rc(fpath) "sat/goesr/[subst $dafilter(sat_dirfmt_aw01_zone)]" "[subst $dafilter(sat_namefmt_aw01_zone)]" 1;
+  
+}
+
+lappend cond {
+  [regexp {aw01} $rc(station)]
+}
+lappend action {
+  set rc_status 0;
+  filter_sat_archive rc $rc(seq) $rc(fpath) "sat/goesr/[subst $dafilter(archive_sat_dirfmt_aw01)]" "[subst $dafilter(archive_sat_namefmt_aw01)]";
+  break;
+}
+
+lappend cond {
+  [regexp {^(ti|ixt)} $rc(wmoid)]
+} 
+lappend action {
+  break;
+}
+
+lappend cond {
+  [regexp {aw01} $rc(station)]
+} 
+lappend action {
+  break;
+}
+
+#
+# $Id$
+#
+
+#
+# These functions are used to construct the default file name. They here
+# and not in a library because thet are meant to be user-modifiable.
+# (They are copied from the gribfilter.)
+#
+proc dafilter_make_default_grbname {rc_array_name f_flag {modelname ""}} {
+    #
+    # "modelname" is put as an argument because some rules use a special
+    # value. If f_flag is 1, the forecast time is included in the name;
+    # otherwise it is not.
+    #
+    upvar 1 $rc_array_name rc;
+
+    if {$modelname eq ""} {
+	set modelname $rc(gribmodel);
+    }
+
+    set fname "";
+    append fname $modelname "_" $rc(gribgrid) "_" $rc(gribymdh);
+
+    if {$f_flag == 1} {
+	append fname "_" $rc(gribforecasttime);
+    }
+    append fname [dafilter_make_default_grbext $rc(gribedition)];
+
+    return $fname;
+}
+
+proc dafilter_make_default_grbext {gribedition} {
+
+    global dafilter;
+
+    set fext $dafilter(gribfext);
+    if {$gribedition != 1} {
+	append fext $gribedition;
+    }
+
+    return $fext;
+}
+
+
+# The only grib files processed here are the most common ones,
+# and in particular those that DA can read. The rules in which the files
+# are saved all in one big file are disabled here because that is
+# done in the gribfilter.
+
+# NAM(ETA)/GFS(AVN)/NGM/RUC (211) model on Lambert conformal CONUS grid
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {^kwb} $rc(station)] && [regexp {^([yz]).(q.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/$rc(gribmodel)/$rc(gribymdh)" "[dafilter_make_default_grbname rc 1]";
+  
+  break;
+}
+#
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {^kwb} $rc(station)] && [regexp {^([yz]).(q.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/$rc(gribmodel)" "[dafilter_make_default_grbname rc 0]";
+  
+  break;
+}
+
+# RUC2 model on Lambert conformal CONUS grid
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {kwbg} $rc(station)] && [regexp {^(y).(w.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/ruc2/$rc(gribymdh)" "[dafilter_make_default_grbname rc 1 ruc2]";
+  
+  break;
+}
+
+#
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {kwbg} $rc(station)] && [regexp {^(y).(w.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "[dafilter_make_default_grbname rc 0]" "";
+  
+  break;
+}
+
+# ECMWF model on global 2.5 x 2.5 degree grid
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {ecmf} $rc(station)] && [regexp {^(h).([a-l].)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/ecmwf/$rc(gribymdh)" "[dafilter_make_default_grbname rc 1]";
+  
+  break;
+}
+#
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {ecmf} $rc(station)] && [regexp {^(h).([a-l].)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "[dafilter_make_default_grbname rc 0]" "";
+  
+  break;
+}
+
+# MRF Grid 205 (Puerto Rico)
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {kwbh} $rc(station)] && [regexp {^(y).(l.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/mrf/$rc(gribymdh)" "[dafilter_make_default_grbname rc 1]";
+  
+  break;
+}
+#
+lappend cond {
+  ($rc(nawips) eq "grib") && \
+  ($rc(gribstatus) == 0) && ($rc(gribedition) == 1) && \
+  [regexp {kwbh} $rc(station)] && [regexp {^(y).(l.)} $rc(wmoid) s s1 s2]
+} 
+lappend action {
+  set rc_status 0;
+  filter_grib $rc(seq) $rc(fpath) "grib/mrf" "[dafilter_make_default_grbname rc 0]";
+  
+  break;
+}
+
+lappend cond {
+  [regexp {^grib} $rc(nawips)]
+} 
+lappend action {
+  break;
+}
+
+
+
+
+
+
+
+# 
+# Duplicates of warnings for grlevelx programs
+#
+lappend cond {
+  [regexp {svr|tor|ffw|svs|smw|mws} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "warnings" "${ymdh}.$rc(AWIPS1)";
+  
+}
+
+#
+# The new GR scheme
+#
+lappend cond {
+  [regexp {svr|tor|ffw|svs|smw|mws} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "warnings" "warnings_${ymd_h}.txt";
+  
+}
+
+#
+# Duplicate of nhc hurricane-related products.
+#
+lappend cond {
+  [regexp {tcm} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "hurricane/track" "$yyyy.$rc(awips)";
+  
+}
+lappend cond {
+  [regexp {tcm|tcp|tcd|pws} $rc(awips1)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "hurricane/forecast" "$rc(awips).txt";
+  
+}
+
+lappend cond {
+  [regexp {chg} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "hurricane/model" "$yyyy.$rc(awips)";
+  
+}
+lappend cond {
+  [regexp {chg} $rc(awips1)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "hurricane/model" "$rc(awips).txt";
+  
+}
+
+#
+# Subsets of upperair that DA can import
+#
+
+# Pireps (rc(nawips) = pirep)
+lappend cond {
+  [regexp {^u[ab]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "pirep" "${ymdh}.airep";
+  
+}
+
+lappend cond {
+  [regexp {^ud} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "acars" "${ymdh}.amdar";
+  
+}
+lappend cond {
+  [regexp {^u[efklms]} $rc(wmoid)] && [regexp {^tt(aa|bb|cc|dd)} $rc(nawips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "upperair" "${ymdh}.fm35";
+  
+}
+
+
+#
+# Standard rules
+#
+
+
+# aloft (where are these in gempak?)
+lappend cond {
+  [regexp {^fb(us|ak|hw|oc)3(1|3|5|7|8|9)} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "aloft" "$rc(wmotime).$rc(wmoid)";
+  if {$dafilter(aloft_csv_enable) == 1} {
+    cd $dafilter(datadir);
+    exec nbspaloftcsv -d "aloft" [file join "aloft" $rc(wmotime).$rc(wmoid)];
+  }
+
+}
+
+# Profiler winds in bufr format. (From ``pqact.thredds'')
+lappend cond {
+  [regexp {^(iupt0[1-4]|iuak01)} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "profiler" "${ymd}_prof.bufr";
+  
+}
+lappend cond {
+  [regexp {^kbou_iupt4([1-3])} $rc(fname) s s1]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "profiler" "${ymd}_prof${s1}.bufr";
+  
+}
+lappend cond {
+  [regexp {^kbou_isat} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "profiler" "${ymd}_prof4.bufr";
+  
+}
+lappend cond {
+  [regexp {^iupc0[12]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "profiler" "${ymd}_prof5.bufr";
+  
+}
+
+# These will save the nam and gfs bufr sounding files in the same
+# way as the THREDDS servers, but that does not seem to be the same format
+# as the NCEP servers that modsnd5 uses.
+
+# ncep nam and gfs model bufr soundings.
+lappend cond {
+  [regexp {^kwno_jus.(4[1-9])} $rc(fname) s s1]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "soundings/nam" "${ymdh}_nam${s1}.bufr";
+  
+}
+
+lappend cond {
+  [regexp {^kwbc_jus.(4[1-9])} $rc(fname) s s1]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "soundings/gfs" "${ymdh}_gfs${s1}.bufr";
+  
+}
+
+# El Nino Southern Oscillation (ENSO) Alerts
+# KWNC FXUS24 - AWIPS = PMDENS
+lappend cond {
+  [regexp {^pmdens} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "enso" "${ymd_hm}.enso";
+  
+}
+
+
+##
+## Decoders data
+##
+
+# dcmetr
+lappend cond {
+  [regexp {^s[ap]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "surface" "$ymdh.sao";
+  
+}
+
+# Synoptic land reports - dclsfc
+lappend cond {
+  [regexp {(^s[im]v[igns])|(^snv[ins])|(^s[imn](w[kz]|[^vw]))} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "syn" "$ymdh.syn";
+  
+}
+
+# ship, buoy and CMAN - dcmsfc
+lappend cond {
+  [regexp {(^s(hv|hxx|s[^x]))|(^sx(vd|v.50|us(2[0-3]|08|40|82|86)))|(^y[ho]xx84)} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "ship" "$ymdh.sb";
+  
+}
+
+# 6 Hour Ship Observations
+lappend cond {
+  [regexp {^s[imn]v[^gins]|^s[imn]w[^kz]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "ship6hr" "$ymdh.ship";
+  
+}
+
+# Wave Observations (from the ncep pqact.conf)
+lappend cond {
+  [regexp {^sxvx[46]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "wavobs" "$ymdh.wvob";
+  
+}
+
+# upper air reports and dropsonde reports - dcuair
+lappend cond {
+  [regexp {^u[abcdefghijklmnpqrstwxy]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "upperair" "$ymdh.upa";
+  
+}
+lappend cond {
+  [regexp {^uz} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "drops" "$ymdh.drop";
+  
+}
+
+# ngm Mos - dcnmos
+lappend cond {
+  [regexp {^fo(us14|ak1[34]|ak2[5-9])} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "mos" "$ymdh.nmos";
+  
+}
+
+# Decoder for GFS MOS - dcgmos
+lappend cond {
+  [regexp {fous2[1-6]|foak3[7-9]|fopa20} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "mos" "$ymdh.gmos";
+  
+}
+
+# Decoder for GFSX MOS
+lappend cond {
+  [regexp {feus2[1-6]|feak3[7-9]|fepa20} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "mos" "$ymdh.xmos";
+  
+}
+
+# Decoder for global sea-ice drift bulletins - dcidft
+lappend cond {
+  [regexp {fzxx41} $rc(wmoid)] && [regexp {idm} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "idft" "$ymdh.idft";
+  
+}
+
+# Alaska sea ice bulletins - dcidft
+lappend cond {
+  [regexp {fzak41} $rc(wmoid)] && [regexp {idm} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "idft" "$ymdh.idak";
+  
+}
+
+# SPC storm reports - dcstorm [NWUS20 (daily), NWUS22 (Hourly)]
+lappend cond {
+  [regexp {kwns_nwus2[02]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/sels" "$ymdh.sels";
+  
+}
+
+# Watch box coordinates - dcwatch
+lappend cond {
+  [regexp {(kmkc_wwus40|kwns_wwus30)} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/watches" "$ym.watches";
+  
+}
+
+# dcwarn
+lappend cond {
+  [regexp {tor|svr|ffw} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/warn" "$ymdh.warn";
+  
+}
+
+# dcwtch
+lappend cond {
+  [regexp {^wwus(40|08)|wous20|wwus30} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/wtch" "$ymdh.wtch";
+  
+}
+
+# dcwcp
+lappend cond {
+  [regexp {wwus60} $rc(wmoid)] && [regexp {kwns} $rc(station)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/wcp" "$ymdh.wcp";
+  
+}
+
+# Watchbox outlines /pSLSxx (WWUS32 and WWUS6[1-5])
+lappend cond {
+  [regexp {^wwus(6[1-6]|32)} $rc(wmoid)] && [regexp {sls} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/svrl" "$ymdh.svrl";
+  
+}
+
+# Hurricane/tropical storm positions and forecasts - dctrop
+lappend cond {
+  [regexp {^wtpz4} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/tropic/epacific" "$ym.$rc(wmoid)";
+  
+}
+lappend cond {
+  [regexp {^wtpn3} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/tropic/wpacific" "$ym.$rc(wmoid)";
+  
+}
+lappend cond {
+  [regexp {^wtnt4} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/tropic/atlantic" "$ym.$rc(wmoid)";
+  
+}
+lappend cond {
+  [regexp {^wtpa4} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/tropic/cpacific" "$ym.$rc(wmoid)";
+  
+}
+
+# dchrcn
+lappend cond {
+  [regexp {^wt(nt|pz|pa)2[1-5]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/hrcn" "$ymdh.hrcn";
+  
+}
+
+# Winter Warnings, Watches and Advisories - dcwstm
+lappend cond {
+  [regexp {^wwus4[1-6]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/wstm" "$ymdh.wstm";
+  
+}
+
+# flash flood watches - dcffa
+lappend cond {
+  [regexp {ffa} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/ffa" "$ymdh.ffa";
+  
+}
+
+# flash flood guidance - dcffg
+lappend cond {
+  [regexp {ffg|ffh} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/ffg" "$ymd.ffg";
+  
+}
+
+# Supplemental Climatological Data (SCD) - dcscd
+lappend cond {
+  [regexp {scd} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "scd" "$ymd.scd";
+  
+}
+
+# Aircraft Observations - dcacft
+lappend cond {
+  [regexp {kawn_(xrxx84|yixx84)|_u[abdr]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "acft" "$ymdh.acf";
+  
+}
+
+# Airmets - dcairm
+lappend cond {
+  [regexp {kkci_waus4[1-5]|_waus01} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "airm" "$ymdh.airm";
+  
+}
+
+# International Sigmets - dcisig
+lappend cond {
+  [regexp {kkci|phfo|pawu|pgum|panc} $rc(station)] && [regexp {^w[scv](pn|nt|pa|ak)} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "isig" "$ymdh.isig";
+  
+}
+
+# Non-convective Sigmets - dcncon
+lappend cond {
+  [regexp {kkci} $rc(station)] && [regexp {wsus01|w[scv]us0[1-6]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "ncon" "$ymdh.sgmt";
+  
+}
+
+# Convective Sigmets - dccsig
+lappend cond {
+  [regexp {kkci} $rc(station)] && [regexp {wsus4[0-2]|wcpa3[1-5]|wsus3[1-3]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "csig" "$ymdh.conv";
+  
+}
+
+# TAFs - dctaf
+lappend cond {
+  [regexp {^ft} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "taf" "$ymdh.taf";
+  
+}
+
+# Regional Digital Forecasts/Point Forecast Matrices - dcrdf
+lappend cond {
+  [regexp {^fous5[1-5]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "rdf" "$ymdh.rdf";
+  
+}
+
+# watch outline updates - dcwou
+lappend cond {
+  [regexp {wou} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/wou" "${ymd_hm}.wou";
+  
+}
+lappend cond {
+  [regexp {wcn} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "storm/wcn" "${ymd_hm}.wcn";
+  
+}
+
+##
+## End of decoders data
+##
+
+
+#
+# NWX datasets 
+#
+
+# Average Monthly Weather outlook (LOCAL)
+lappend cond {
+  [regexp {^feus8[0-9]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/extend" "$ymdh.f30";	
+  
+  break;
+}
+
+# Fire Weather bulletins
+lappend cond {
+  [regexp {fwddy(.)} $rc(awips) s s1]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/fire/fwd" "$ymdh.fwddy$s1";	
+  
+  break;
+}
+
+# SPC Products
+# Severe Weather Outlook (Day 1-3) ACUS0[1-3]
+lappend cond {
+  [regexp {swody([0-9])} $rc(awips) s s1]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "nwx/spc/day$s1" "latest";
+  
+}
+lappend cond {
+  [regexp {swody([0-9])} $rc(awips) s s1]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/day$s1" "$ymdh.day$s1";	
+  
+  break;
+}
+
+# Convective Outlook Areal Outline (Day 1-3) WUUS0[1-3] KWNS
+lappend cond {
+  [regexp {ptsdy([0-9])} $rc(awips) s s1]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/day$s1" "$ymdh.ptsdy$s1";	
+  
+  break;
+}
+
+# Thunderstorm/Tornado Watch Areas + Discussion
+lappend cond {
+  [regexp {^wwus20} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/watch" "$ymdh.watch";	
+  
+  break;
+}
+
+# Thunderstorm/Tornado Watch Areas
+lappend cond {
+  [regexp {^wwus30} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/watch" "$ymdh.wtch2";	
+  
+  break;
+}
+
+# Watch outline update (WOU)
+lappend cond {
+  [regexp {^wou} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/wou" "$ymdh.wou";	
+  
+  break;
+}
+
+# Public Outlook
+lappend cond {
+  [regexp {^wous40} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/public" "$ymdh.public";	
+  
+  break;
+}
+
+# Severe Weather Summary
+lappend cond {
+  [regexp {kwns} $rc(station)] && [regexp {nwus2[02]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/svr_summ" "$ymdh.svr";
+  
+}
+
+# Hourly Status Report
+lappend cond {
+  [regexp {stahry} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/stahry" "$ymdh.hry";	
+  
+  break;
+}
+
+# Daily Status Report
+lappend cond {
+  [regexp {stadts} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/stadts" "$ymdh.dts";	
+  
+  break;
+}
+
+# Tornado Totals and Related Deaths (local addition)
+lappend cond {
+  [regexp {stamts} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/stamts" "$ymdh.mts";	
+  
+  break;
+}
+
+# Mesoscale Discussion
+lappend cond {
+  [regexp {^acus11} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/meso" "$ymdh.meso";	
+  
+  break;
+}
+
+# Hazardous Weather
+lappend cond {
+  [regexp {^wwus44} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/hzrd" "$ymdh.hzrd";	
+  
+  break;
+}
+
+# Status Report
+lappend cond {
+  [regexp {^wous20} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/status" "$ymdh.stat";	
+  
+  break;
+}
+
+# Watch County List
+lappend cond {
+  [regexp {^sev[0-9]} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/sev" "$ymdh.sev";	
+  
+  break;
+}
+
+# Watch Summary
+lappend cond {
+  [regexp {sevspc} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/sevmkc" "$ymdh.sevmkc";	
+  
+  break;
+}
+
+# International Temp/Precip Summary
+lappend cond {
+  [regexp {^abus2[3-6]|abxx0[567]|abca01|fpcn60|wbcn02|abcn01} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/tp_summ" "$ymdh.tp_summ";	
+  
+  break;
+}
+
+# Outlook Points Product
+lappend cond {
+  [regexp {^wwus0([1-3])} $rc(wmoid) s s1]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/spc/otlkpts" "$ymdh.ptsdy$s1";	
+  
+  break;
+}
+
+# Earthquake and Tsunami messages/warnings
+lappend cond {
+  [regexp {^we} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/seismic" "$ymdh.tsuww";	
+  
+  break;
+}
+lappend cond {
+  [regexp {^se} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/seismic" "$ymdh.info";	
+  
+  break;
+}
+
+#
+# NHC Products
+#
+
+# Outlooks
+lappend cond {
+  [regexp {knhc_(abnt20|abpz20)} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/outlook" "$ymdh.outlk";
+  
+}
+lappend cond {
+  [regexp {phfo_acpn50} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/outlook" "$ymdh.outlk";
+  
+}
+lappend cond {
+  [regexp {tjsj_abca33} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/outlook" "$ymdh.outlk";
+  
+}
+lappend cond {
+  [regexp {pgtw_abpw10} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/outlook" "$ymdh.outlk";
+  
+}
+
+# Discussions
+lappend cond {
+  [regexp {knhc_(wtnt|wtpz)4[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/disc" "$ymdh.disc";
+  
+}
+lappend cond {
+  [regexp {phfo_wtpa4[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/disc" "$ymdh.disc";
+  
+}
+lappend cond {
+  [regexp {pgtw_w[dt]pn3[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/disc" "$ymdh.disc";
+  
+}
+
+# Public Forecasts
+lappend cond {
+  [regexp {knhc_(wtnt|wtpz)3[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/public" "$ymdh.pblc";
+  
+}
+lappend cond {
+  [regexp {phfo_wtpa3[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/public" "$ymdh.pblc";
+  
+}
+lappend cond {
+  [regexp {tjsj_wtca40} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/public" "$ymdh.pblc";
+  
+}
+lappend cond {
+  [regexp {tfff_whca31} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/public" "$ymdh.pblc";
+  
+}
+
+# Marine Forecasts
+lappend cond {
+  [regexp {knhc_wt(nt|pz)2[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/marine" "$ymdh.mar";
+  
+}
+lappend cond {
+  [regexp {phfo_wtpa2[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/marine" "$ymdh.mar";
+  
+}
+lappend cond {
+  [regexp {nffn_w(h|t)ps01} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/marine" "$ymdh.mar";
+  
+}
+
+# Model Forecasts
+lappend cond {
+  [regexp {kmia_whxx01} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/model" "$ymdh.mdl";
+  
+}
+lappend cond {
+  [regexp {kwbc_whxx(0[1-4]|9[09])} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/model" "$ymdh.mdl";
+  
+}
+
+# Recon Flights
+lappend cond {
+  [regexp {(knhc_urnt12|kwbc_u[rz]nt14)} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.rcn";
+  
+}
+
+# Tropical Discussions
+lappend cond {
+  [regexp {knhc_ax(nt|pz)20} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/tdsc" "$ymdh.tdsc";
+  
+}
+
+# Strike probabilities
+lappend cond {
+  [regexp {knhc_wt(nt|pz)7[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/probs" "$ymdh.probs";
+  
+}
+
+#
+# Tropical Pacific Products
+#
+
+# Tropical Weather Outlook & Summary
+lappend cond {
+  [regexp {phfo_acpn50} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/trpwxou" "$ymdh.trpwxou";	
+  
+  break;
+}
+
+# Tropical Weather Summary
+lappend cond {
+  [regexp {phfo_acpn60} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/trpwxsu" "$ymdh.trpwxsu";	
+  
+  break;
+}
+
+# Tropical Weather Discussion
+lappend cond {
+  [regexp {phfo_acp[aw]40} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/trpwxdi" "$ymdh.trpwxdi";	
+  
+  break;
+}
+
+# Marine/Aviation Tropical Cyclone Advisory
+lappend cond {
+  [regexp {phfo_wtpa2[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/maravnt" "$ymdh.maravnt";	
+  
+  break;
+}
+
+# Public Tropical Cyclone Advisory
+lappend cond {
+  [regexp {phfo_wtpa3[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/pubtrpc" "$ymdh.pubtrpc";	
+  
+  break;
+}
+
+# Tropical Cyclone Discussion
+lappend cond {
+  [regexp {phfo_wtpa4[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/trpcycd" "$ymdh.trpcycd";	
+  
+  break;
+}
+
+# Tropical Cyclone Position Estimate
+lappend cond {
+  [regexp {phfo_wtpa50} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/trpcycp" "$ymdh.trpcycp";	
+  
+  break;
+}
+
+# Tropical Cyclone Update
+lappend cond {
+  [regexp {phfo_wtpa60} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/trpcycu" "$ymdh.trpcycu";	
+  
+  break;
+}
+
+# Unnumbered Depression and Suspicious Area Advisory
+lappend cond {
+  [regexp {phfo_(acpa80|fzhw50)} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/unnumdp" "$ymdh.unnumdp";	
+  
+  break;
+}
+
+#
+# Additional Recon Flights (USAF)
+#
+
+# Plan of the Day
+lappend cond {
+  [regexp {knhc_nous42} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.pod";	
+  
+  break;
+}
+
+# Tropical RECO (Atlantic)
+lappend cond {
+  [regexp {urnt11} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.areco";	
+  
+  break;
+}
+
+# Vortex Msg (Atlantic)
+lappend cond {
+  [regexp {urnt12} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.avortex";	
+  
+  break;
+}
+
+# Supp Vortex Msg (Atlantic)
+lappend cond {
+  [regexp {urnt14} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.asupvort";	
+  
+  break;
+}
+
+# Non-tropical RECO (Pacific)
+lappend cond {
+  [regexp {urpn10} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.pntreco";	
+  
+  break;
+}
+
+# Tropical RECO (Pacific)
+lappend cond {
+  [regexp {urpn11} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.preco";	
+  
+  break;
+}
+
+# Supp Vortex Msg (Pacific)
+lappend cond {
+  [regexp {urpn14} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.psupvort";	
+  
+  break;
+}
+
+# Drops (Atlantic)
+lappend cond {
+  [regexp {uznt13} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.adrops";	
+  
+  break;
+}
+
+# Drops (E Pacific)
+lappend cond {
+  [regexp {uzpn13} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.pdrops";	
+  
+  break;
+}
+
+# Drops (E Pacific) (I believe it is Western Pacific)
+lappend cond {
+  [regexp {uzpa13} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.wpdrops";	
+  
+  break;
+}
+
+# Hold recon pact stuff (testing)
+lappend cond {
+  [regexp {kbix_urnt1[13]|pgtw_(urpa11|urpa1[0-2])} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.tst";	
+  
+  break;
+}
+lappend cond {
+  [regexp {sxxx50} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/nhc/recon" "$ymdh.tst";	
+  
+  break;
+}
+
+#
+# Flash Flood Guidance
+#
+
+# Satellite Precipitaion Estimates
+lappend cond {
+  [regexp {^txus20} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/flood/satest" "$ymdh.satest";	
+  
+  break;
+}
+
+# Coast Guard Reports (SXUS08, SXUS86, SXUS40)
+lappend cond {
+  [regexp {cgr} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/marine/cguard" "$ymdh.cgr";	
+  
+  break;
+}
+
+#
+# Aviation Forecasts
+#
+
+# Area Forecasts
+lappend cond {
+  [regexp {faus0[1-5]|fahw0[1-5]|fahw31|faak0[1-5]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/old/aviation/area" "$ymdh.area";	
+  
+  break;
+}
+
+# Convective SIGMETS
+lappend cond {
+  [regexp {kkci_wsus3[1-3]|_wsus4[012]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/conv" "$ymdh.conv";	
+  
+  break;
+}
+lappend cond {
+  [regexp {phfo_wcpa3[1-5]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/conv" "$ymdh.conv";	
+  
+  break;
+}
+
+# International SIGMETS
+lappend cond {
+  [regexp {^k} $rc(station)] && [regexp {^ws} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/intlsig" "$ymdh.intl";
+  
+}
+lappend cond {
+  [regexp {kkci|phfo|pawu} $rc(station)] && [regexp {^w[scv](pn|nt|pa|ak)} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/intlsig" "$ymdh.intl";
+  
+}
+
+# SIGMETS
+lappend cond {
+  [regexp {^ws[^u]|^wsuk|wsus01} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/sigmet" "$ymdh.sgmt";	
+  
+  break;
+}
+lappend cond {
+  [regexp {kkci} $rc(station)] && [regexp {w[scv]us0[1-6]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/sigmet" "$ymdh.sgmt";
+  
+}
+
+# AIRMETS
+lappend cond {
+  [regexp {waus01|wahw[03]1|waak01} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/old/aviation/airmet" "$ymdh.airm";	
+  
+  break;
+}
+lappend cond {
+  [regexp {kkci} $rc(station)] && [regexp {waus4[1-5]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/old/aviation/airmet" "$ymdh.airm";
+  
+}
+
+# Offshore Area
+lappend cond {
+  [regexp {fant02} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/offshore" "$ymdh.offsh";	
+  
+  break;
+}
+
+# CWA
+lappend cond {
+  [regexp {kzan_faak2[1-6]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/cwa" "$ymdh.cwa";	
+  
+  break;
+}
+lappend cond {
+  [regexp {(kz..)_(faus2[1-6]|wcus2[1-6])} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/cwa" "$ymdh.cwa";	
+  
+  break;
+}
+
+# Meteorological Impact Statements (MIS)
+lappend cond {
+  [regexp {^(kz..|panc)_faus20} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/mis" "$ymdh.mis";	
+  
+  break;
+}
+
+#
+# MOS
+#
+
+# NGM MOS
+lappend cond {
+  [regexp {^fous14|foak1[34]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/mos/ngm" "$ymdh.ngmmos";	
+  
+  break;
+} 
+
+# NGM City Guidance -- US, Canada, and the Gulf of Mexico
+lappend cond {
+  [regexp {^(fou[emw][6-9]|focn7|fogx)} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/mos/ngm" "$ymdh.ngmgd";	
+  
+  break;
+}
+
+lappend cond {
+  [regexp {kwno_fous(8[6-9]|90)} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/mos/ngm" "$ymdh.ngmgd";	
+  
+  break;
+}
+
+# ETA City Guidance -- US, Canada, and the Gulf of Mexico
+lappend cond {
+  [regexp {kwno_fous67} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/mos/eta" "$ymdh.etagd";	
+  
+  break;
+}
+
+# GFS Marine
+lappend cond {
+  [regexp {kwno_fqus2[1-6]} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/mos/marine" "$ymdh.marnmos";	
+  
+  break;
+}
+
+#
+# HPC Discussions
+#
+
+# Model Discussion
+lappend cond {
+  [regexp {pmdhmd} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/prog" "$ymdh.disc";
+  
+}
+
+# Extended Forecast Discussion
+lappend cond {
+  [regexp {^fxus02} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/extend" "$ymdh.extend";
+  
+}
+
+# Hemispheric Map Discussion AND 500mb Map Type Correlations
+lappend cond {
+  [regexp {fxus03} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/hemi" "$ymdh.hemi";
+  
+}
+
+# NMC Prognostic Discussion (Basic Weather)
+lappend cond {
+  [regexp {^fx(us01|us10|ca20|sa20|hw01)} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/prog" "$ymdh.prog";
+  
+}
+
+# Quantitative Precipitation Forecast Discussion
+lappend cond {
+  [regexp {fxus04} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/qpf" "$ymdh.qpf";
+  
+}
+
+# Quantitative Precipitation Forecast Excessive Rainfall Discussion
+lappend cond {
+  [regexp {fous30} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/qpf" "$ymdh.qpferp";
+  
+}
+
+# Heavy Snowfall Discussion
+lappend cond {
+  [regexp {fous11} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/hvysnow" "$ymdh.hvysnow";
+  
+}
+
+# Coded Fronts Analysis
+lappend cond {
+  [regexp {asus01} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "nwx/hpc/fronts" "latest";
+  
+}
+lappend cond {
+  [regexp {asus01} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/fronts" "$ymdh.front";
+  
+}
+
+# Coded Fronts Forecast
+lappend cond {
+  [regexp {fsus02} $rc(wmoid)]
+} 
+lappend action {
+  set rc_status 0;
+  filter_file_noappend $rc(seq) $rc(fpath) "nwx/hpc/forecast" "latest";
+  
+}
+lappend cond {
+  [regexp {fsus02} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/forecast" "$ymdh.fcst";
+  
+}
+
+# Extended Pacific Forecast
+lappend cond {
+  [regexp {fxpa00} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/expac" "$ymdh.expac";
+  
+}
+
+# Heat Index - Mean
+lappend cond {
+  [regexp {prb[ew]hi} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/heat" "$ymdh.hmean";
+  
+}
+
+# Heat Index - Max
+lappend cond {
+  [regexp {prb[ew]hh} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/heat" "$ymdh.hmax";
+  
+}
+
+# Heat Index - Min
+lappend cond {
+  [regexp {prb[ew]hl} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/heat" "$ymdh.hmin";
+  
+}
+
+# SDM Messages
+lappend cond {
+  [regexp {(kwbc|kwno)_nous42} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/sdm" "$ymdh.sdm";
+  
+}
+
+# International Messages
+lappend cond {
+  [regexp {(kwbc|kwno)_npxx10} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/intl" "$ymdh.intl";
+  
+}
+
+# Storm Summaries
+lappend cond {
+  [regexp {acus4[1-5]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hpc/storm" "$ymdh.storm";
+  
+}
+
+#
+# CPC Products
+#
+
+# 6-10 Day Forecast
+lappend cond {
+  [regexp {kwbc_feus40} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/cpc/6_10_fcst" "$ymdh.f610";	
+  
+  break;
+}
+
+# 6-10 Day Narative
+lappend cond {
+  [regexp {kwbc_fxus06} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/cpc/6_10_nrtv" "$ymdh.n610";	
+  
+  break;
+}
+
+# 30 Day Narative
+lappend cond {
+  [regexp {kwbc_fxus07} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/cpc/30_nrtv" "$ymdh.n30";	
+  
+  break;
+}
+
+# 90 Day Narative
+lappend cond {
+  [regexp {kwbc_fxus05} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/cpc/90_nrtv" "$ymdh.n90";	
+  
+  break;
+}
+
+# 30 & 90 Day Narative for Hawaii
+lappend cond {
+  [regexp {kwbc_fxhw40} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/cpc/hawaii" "$ymdh.hawaii";	
+  
+  break;
+}
+
+# Threats Assessment Discussion
+lappend cond {
+  [regexp {kwnc_fxus21} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/cpc/threats" "$ymdh.threats";	
+  
+  break;
+}
+
+# U.S. Drought Monitor Analysis Discussion
+lappend cond {
+  [regexp {kwnc_fxus25} $rc(fname)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/cpc/drought" "$ymdh.drought";	
+  
+  break;
+}
+
+#
+# Volcano Products
+#
+
+# Volcanic Ash Advisory Statements
+lappend cond {
+  [regexp {(fvxx2|fvcn0|fvau0)[0-4]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/volcano/volcano" "$ymdh.volc";
+  
+}
+
+# Volcano Warnings/SIGMETS
+lappend cond {
+  [regexp {^wv} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/volcano/volcwarn" "$ymdh.vlcw";
+  
+}
+
+# Volcano Ash Forecast/Avalanch Forecast
+lappend cond {
+  [regexp {fvus2[01]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/volcano/volcfcst" "$ymdh.vlcf";
+  
+}
+
+# Alerts and Administrative Messages
+lappend cond {
+  [regexp {(ad(a|m|r|x)|ini)} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/admin/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Agricultural products
+lappend cond {
+  [regexp {agf|ago|fwl|saf|wcr|wda} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/ag_prod/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Air Quality Products
+lappend cond {
+  [regexp {apg|aqi|asa} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/air_qual/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# ASOS summaries
+lappend cond {
+  [regexp {rr[67]} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/asos/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Avalanche
+lappend cond {
+  [regexp {ava|avm|avw|sab|sag|swe|wsw} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/avalanche/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Aviation
+lappend cond {
+  [regexp {aww|oav|rfr|sad|sam|sig|wst|wsv} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+lappend cond {
+  [regexp {fa[0-9]} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/area" "$ymdh.area";	
+  
+  break;
+}
+lappend cond {
+  [regexp {wa[0-9]} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/airmet" "$ymdh.airm";	
+  
+  break;
+}
+lappend cond {
+  [regexp {w[scv][0-9]} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/aviation/sigmet" "$ymdh.sgmt";	
+  
+  break;
+}
+
+# Civil Advisory Products
+lappend cond {
+  [regexp {awg|cae|cdw|cem|evi|hmw|lae|lew|nuw|rhw|sds|spw|sto|toe} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/civil_advs/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Climate
+lappend cond {
+  [regexp {cf6|cli|clm|cmm} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/climate/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Fire
+lappend cond {
+  [regexp {fdi|frw|fwa|fwe|fwf|fwm|fwn|fwo|fws|fww|pbf|rfd|rfw|smf} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/fire/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Flood/Flash Flood Products
+lappend cond {
+  [regexp {esf|ffa|ffg|ffh|ffs|fln|fls|ffw|flw} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/flood/$rc(awips1)" "$ymdh.$rc(awips1)";
+  
+}
+
+# Coded analysis/forecast
+lappend cond {
+  [regexp {kwbc} $rc(station)] && [regexp {cod} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/fronts/$rc(awips1)" "$ymdh.$rc(awips1)";
+  
+}
+
+# Hydrometeorological Messages/Discussions/Products
+lappend cond {
+  [regexp {hcm|hmd|hyd|hym|hyw|rr[1-9am]} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hydro/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Coastal/Great Lakes/Offshore/Ice Marine Products
+lappend cond {
+  [regexp {cfw|cwf|glf|gls|hsf|ice|iob|lsh|maw|mim|mrp|mvf|mws|mww|nsh|ocd|off|omr|osw|pls|smw|srf|tid} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/marine/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+#
+# Miscellaneous Products
+#
+
+# ESG - Extended_Streamflow_Guidance
+# ESP - Extended_Streamflow_Prediction
+# ESS - Water_Supply_Outlook
+# GSM - General_Status_Message
+# STQ - Spot_Forecast_Request
+# TWB - Transcribed_Weather_Broadcast
+lappend cond {
+  [regexp {esg|esp|ess|gsm|stq|twb} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/misc/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# PMD - Prognostic_Meteorological_Discussion (Basic Weather)
+lappend cond {
+  [regexp {pmd(ca|hi|sa|epd|ep[3-7]|spd|thr|hmd)|preepd} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/misc/$rc(awips)" "$ymdh.$rc(awips)";	
+  
+  break;
+}
+
+# EFP - 3_to_5_Day_Extended_Forecast
+lappend cond {
+  [regexp {efp} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/extend/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Extended Forecast Discussion
+lappend cond {
+  [regexp {fxus02} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/extend" "$ymdh.extend";	
+  
+  break;
+}
+
+# Hemispheric Map Discussion AND 500mb Map Type Correlations
+lappend cond {
+  [regexp {fxus03} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/hemi" "$ymdh.hemi";	
+  
+  break;
+}
+
+# STQ - Spot_Forecast_Request
+# TWB - Transcribed_Weather_Broadcast
+lappend cond {
+  [regexp {stq|twb} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/misc/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+#
+# Model Products
+#
+lappend cond {
+  [regexp {fan|fmr|foh|frh|ftj|ftp|fwc|fzl|mav|met|mex|pfm|rdf|rdg} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/model/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+#
+# Non-Weather Events Productsdnl non_weather_events
+#
+# EQR - Earthquake_report
+# EQW - Earthquake_warning
+lappend cond {
+  [regexp {eqr|eqw} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/non_wx_events/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Observation Data Products
+lappend cond {
+  [regexp {lco|scd|taf} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/obs_data/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Outlook Products
+lappend cond {
+  [regexp {eol|eon|hwo} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/outlook/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Precipitation Products
+lappend cond {
+  [regexp {map} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/precip/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Public products
+lappend cond {
+  [regexp {afd|afm|afp|aws|awu|ccf|lfp|lsr|mis|now|opu|pns|rec|rer|rtp|rws|rzf|scc|scs|sfp|sft|sls|sps|stp|swr|tav|tpt|tvl|wcn|wvm|zfp} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/pub_prod/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+#
+# Quantitative Precipitation Forecast Products
+#
+# QPF - QPF - the PTR, RSA and STR products
+lappend cond {
+  [regexp {qpf(ptr|rsa|str)} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/qpf/qpf" "$ymdh.qpf";	
+  
+  break;
+}
+
+# QPFERD - QPF - Excessive Rainfall
+# QPFHSD - QPF - Heavy Snowfall
+# QPFPFD - QPF - Quantitative precipitation forecast discussion
+lappend cond {
+  [regexp {qpferd|qpfhsd|qpfpfd} $rc(awips)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/qpf/$rc(awips)" "$ymdh.$rc(awips)";	
+  
+  break;
+}
+
+# QPS - Quantitavive_Precipitation_Statement
+lappend cond {
+  [regexp {qps} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/qpf/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Radar Products
+# FTM - WSR88_Radar_Outage_Notification/Free_Text_Message
+# MRM - Missing_Radar_Message_(WSR_88D)
+lappend cond {
+  [regexp {ftm|mrm} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/radar/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# River Products
+lappend cond {
+  [regexp {rva|rvd|rvf|rvi|rvm|rvr|rvs} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/river/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Satellite Products
+lappend cond {
+  [regexp {scp|scv|sim} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/satellite/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Space Products
+lappend cond {
+  [regexp {mon} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/space/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Statistical Products
+lappend cond {
+  [regexp {mef|par|pvm|sta|ver} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/stats/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Tropical Products
+lappend cond {
+  [regexp {chg|dsa|hls|psh|tca|tcd|tce|tcm|tcp|tcs|tcu|tma|tsm|tsu|twd|two|tws} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/tropical/$rc(awips1)" "$ymdh.$rc(awips1)";
+  
+}
+
+# Ultraviolet Index Products
+lappend cond {
+  [regexp {uvi} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/uvi/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Volcano Products
+lappend cond {
+  [regexp {vaa|vow} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/volcano/$rc(awips1)" "$ymdh.$rc(awips1)";	
+  
+  break;
+}
+
+# Watch and Warning Products
+lappend cond {
+  [regexp {npw|svr|svs|tor} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/watch_warn/$rc(awips1)" "$ymdh.$rc(awips1)";
+  
+}
+
+# WSW - Winter_Weather_Warnings, watches, advisories
+# FFW, FLW - Flash flood and flood warning
+lappend cond {
+  [regexp {wsw|ffw|flw} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  filter_file rc $rc(seq) $rc(fpath) "nwx/watch_warn/$rc(awips1)" "$ymdh.$rc(awips1)";
+  
+}
+
+
+# This will store in the subdirectory "unprocessed" all the files that are
+# not processed by any of the rules. Instead of saving the file under
+# $rc(fname).$rc(seq) we use just the fname to keep just the newest instance
+# of each such product.
+if {[info exists dafilter(unprocessed_enable)] && \
+	($dafilter(unprocessed_enable) == 1)} {
+  lappend cond {
+      ($rc_status == 1)
+  }
+  lappend action {
+      filter_file_noappend $rc(seq) $rc(fpath) \
+	  "unprocessed/$rc(station)" $rc(fname);
+  }
+}

@@ -1,0 +1,49 @@
+#
+# $Id$
+#
+
+
+lappend cond {
+  [regexp {^sdus[2-8]} $rc(wmoid)]
+}
+lappend action {
+  set rc_status 0;
+  set rc_subgroup rad.raw.$rc(awips2);
+  set rc_stripccb 0;
+  break;
+}
+
+lappend cond {
+  [regexp {^ti(.{2})} $rc(wmoid) s s1]
+}
+lappend action {
+  set rc_status 0;
+  set rc_subgroup sat.raw.ti${s1};
+  set rc_stripccb 0;
+  break;
+}
+
+
+
+lappend cond {
+  $rc(txtflag) && ![regexp {^$} $rc(awips1)]
+}
+lappend action {
+  set rc_status 0;
+  set rc_subgroup txt.raw.$rc(station);
+  set rc_stripccb 0;
+  break;
+}
+
+
+
+lappend cond {
+  [regexp {^grib} $rc(nawips)]
+}
+lappend action {
+  set rc_status 0;
+  set rc_subgroup grib.raw.$rc(station);
+  set rc_stripccb 0;
+  break;
+}
+

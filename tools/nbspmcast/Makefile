@@ -1,0 +1,51 @@
+#
+# Copyright (c) 2024 Jose F. Nieves <nieves@ltp.uprrp.edu>
+#
+# See LICENSE
+#
+# $Id$
+#
+include ../../Makefile.inc
+
+TARGET = nbspmcast
+
+SOURCES = nbspmcast.c sbnpack_usleep.c err.c seqmun.c stoi.c
+OBJECTS = nbspmcast.o sbnpack_usleep.o err.o seqnum.o stoi.o
+HEADERS = sbnpack_usleep.h err.h seqnum.h stoi.h
+AUXFILES = config.h err.c err.h stoi.c stoi.h
+
+INCDIRS = -I sbnpack -I mcast
+LIBDIRS = -L sbnpack -L mcast
+LIBS = -lsbnpack -lmcast
+
+INSTALL =       install
+CC =            cc
+CCWFLAGS =      -Wall -Wextra -Wformat-security -Werror
+
+CFLAGS += -c ${CCWFLAGS} ${INCDIRS}
+
+all: ${TARGET}
+
+%.o: %.c ${HEADERS}
+	${CC} ${CFLAGS} $<
+
+lib:
+	cd sbnpack; make
+	cd mcast; make
+
+${TARGET}: ${OBJECTS} lib
+	${CC} -o ${TARGET} ${OBJECTS} ${LIBDIRS} ${LIBS}
+
+recv: recv.c
+	${CC} -o recv recv.c ${INCDIRS} ${LIBDIRS} ${LIBS}
+
+install: all
+	${INSTALL} -m 755 ${TARGET} ${BINDIR}
+
+clean:
+	rm -f *~
+	rm -f ${OBJECTS} ${TARGET} Makefile
+	rm -f recv recv.o
+	rm -f ${AUXFILES} 
+	cd sbnpack; ${MAKE} clean
+	cd mcast; ${MAKE} clean

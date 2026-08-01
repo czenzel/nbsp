@@ -18,6 +18,8 @@ DOCSAMPLES =	macosx-launchd.plist-sample
 READMES =	README CONFIGURING
 INITS =		features.init nbspd.init
 FILTERSCONF =	../filters/filterlib/tcl/filters.conf-sample
+FILTERSGRIBID =	../filters/filterlib/tcl/filters-gribid.def
+GEMPAKENV =	../filters/filterlib/tcl/gempak.env
 TOOLNAMES =	nbspreconfigure \
 		nbspconfigure-dvbs2 \
 		nbspconfigure-updatedb
@@ -93,6 +95,8 @@ install:
 	${INSTALL} -m 644 ${EXAMPLES} ${MYCONFDIR}
 	${INSTALL} -m 644 ${READMES} ${MYCONFDIR}
 	${INSTALL} -m 644 ${FILTERSCONF} ${MYCONFDIR}/filters.conf
+	${INSTALL} -m 644 ${FILTERSGRIBID} ${MYCONFDIR}/filters-gribid.def
+	${INSTALL} -m 644 ${GEMPAKENV} ${MYCONFDIR}/gempak.env
 	${INSTALL} -m 644 ${INITS} ${MYLIBEXECDIR}
 	${INSTALL} -m 644 ${DOCSAMPLES} ${MYDOCDIR}
 	${INSTALL} -m 755 ${TOOLNAMES} ${BINDIR}

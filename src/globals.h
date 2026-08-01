@@ -14,6 +14,7 @@
 #include <db.h>		
 #include "libqdb/qdb.h"		/* nbspqtable_t */
 #include "libspoolbdb/mspoolbdb.h"
+#include "internet_ingest/module.h"
 #include "ure.h"
 #include "pctl.h"
 #include "stats.h"
@@ -76,6 +77,25 @@ struct nbsp_globals {
   char *netfilter;
   int httpd_enable;
   char *httpd;			/* tclhttpd script */
+  int internet_ingest_enable;
+  char *internet_ingest_root;
+  char *internet_ingest_statefile;
+  char *internet_ingest_fifo;
+  mode_t internet_ingest_fifo_mode;
+  int internet_ingest_poll_interval_secs;
+  int internet_ingest_concurrency;
+  char *internet_ingest_user_agent;
+  char *internet_ingest_tgftp_families;
+  int internet_ingest_tgftp_text_enable;
+  int internet_ingest_weather_gov_alerts_enable;
+  int internet_ingest_metar_tgftp_enable;
+  int internet_ingest_goes_s3_enable;
+  int internet_ingest_goes_star_tiff_enable;
+  int internet_ingest_nexrad_l2_s3_enable;
+  int internet_ingest_nexrad_l3_s3_enable;
+  int internet_ingest_mrms_s3_enable;
+  int internet_ingest_uv_index_nomads_enable;
+  int internet_ingest_eemwin_ftp_enable;
   char *pidfile;
   mode_t pidfile_mode;
   char *qstatefifo;		/* state of the queues (continuous) */

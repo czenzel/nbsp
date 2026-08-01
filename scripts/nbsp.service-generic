@@ -5,9 +5,15 @@ After=network-online.target
 
 [Service]
 Type=simple
-ExecStartPre=/usr/bin/install -d -m 755 /var/noaaport /var/noaaport/nbsp \
-	/var/noaaport/nbsp/spool /var/noaaport/nbsp/db \
-	/var/noaaport/nbsp/stats /var/noaaport/nbsp/dev /var/run/nbsp
+User=nbspd
+Group=nbspd
+PermissionsStartOnly=true
+RuntimeDirectory=nbsp
+RuntimeDirectoryMode=0755
+ExecStartPre=/usr/bin/install -d -m 755 -o nbspd -g nbspd \
+	/var/noaaport /var/noaaport/nbsp /var/noaaport/nbsp/spool \
+	/var/noaaport/nbsp/db /var/noaaport/nbsp/stats \
+	/var/noaaport/nbsp/dev /var/noaaport/www /var/noaaport/www/auth
 ExecStart=/usr/local/sbin/nbspd -F -c /usr/local/etc/nbsp/nbspd-systemd.conf
 ExecStop=/bin/kill -TERM $MAINPID
 KillSignal=SIGTERM

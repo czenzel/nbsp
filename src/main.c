@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <fcntl.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/time.h>
@@ -38,6 +39,7 @@
 
 static int parse_args(int argc, char **argv);
 static int loop(void);
+static void init_tcllibpath(void);
 
 int main(int argc, char **argv){
 
@@ -45,6 +47,7 @@ int main(int argc, char **argv){
 
   init_globals();
   atexit(cleanup);
+  init_tcllibpath();
 
   /* the readn interrupt function */
   init_readn(get_quit_flag);
@@ -166,6 +169,9 @@ int main(int argc, char **argv){
     status = init_queues();
 
   if(status == 0)
+    status = internet_ingest_init();
+
+  if(status == 0)
     init_periodic();
 
   /*
@@ -173,6 +179,9 @@ int main(int argc, char **argv){
    */
   if(status == 0)
     status = spawn_processor();
+
+  if(status == 0)
+    status = internet_ingest_spawn();
 
   if((status == 0) && (g.option_disable_filters == 0)){
     if(g.filterserver_enable > 0)
@@ -223,6 +232,32 @@ static int loop(void){
   periodic();
 
   return(status);
+}
+
+static void init_tcllibpath(void){
+  const char *tcllib = "/usr/local/libexec/nbsp/lib/tcllib";
+  const char *current = getenv("TCLLIBPATH");
+  size_t len;
+  char *combined = NULL;
+
+  if(current == NULL || *current == '\0'){
+    setenv("TCLLIBPATH", tcllib, 1);
+    return;
+  }
+
+  if(strstr(current, tcllib) != NULL){
+    return;
+  }
+
+  len = strlen(tcllib) + 1 + strlen(current) + 1;
+  combined = malloc(len);
+  if(combined == NULL){
+    return;
+  }
+
+  snprintf(combined, len, "%s %s", tcllib, current);
+  setenv("TCLLIBPATH", combined, 1);
+  free(combined);
 }
 
 static int parse_args(int argc, char **argv){

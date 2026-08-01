@@ -141,6 +141,72 @@
 #define CONFOPT_HTTPD			@counter@
 #define DFEVAL_HTTPPD			NBSP_HTTPD
 
+#define CONFOPT_INTERNET_INGEST_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_ENABLE	NBSP_INTERNET_INGEST_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_ROOT	@counter@
+#define DEFVAL_INTERNET_INGEST_ROOT	NBSP_INTERNET_INGEST_ROOT
+
+#define CONFOPT_INTERNET_INGEST_STATEFILE	@counter@
+#define DEFVAL_INTERNET_INGEST_STATEFILE	NBSP_INTERNET_INGEST_STATEFILE
+
+#define CONFOPT_INTERNET_INGEST_FIFO	@counter@
+#define DEFVAL_INTERNET_INGEST_FIFO	NBSP_INTERNET_INGEST_FIFO
+
+#define CONFOPT_INTERNET_INGEST_FIFO_MODE	@counter@
+#define DEFVAL_INTERNET_INGEST_FIFO_MODE	NBSP_INTERNET_INGEST_FIFO_MODE
+
+#define CONFOPT_INTERNET_INGEST_POLL_INTERVAL_SECS	@counter@
+#define DEFVAL_INTERNET_INGEST_POLL_INTERVAL_SECS \
+	NBSP_INTERNET_INGEST_POLL_INTERVAL_SECS
+
+#define CONFOPT_INTERNET_INGEST_CONCURRENCY	@counter@
+#define DEFVAL_INTERNET_INGEST_CONCURRENCY	NBSP_INTERNET_INGEST_CONCURRENCY
+
+#define CONFOPT_INTERNET_INGEST_USER_AGENT	@counter@
+#define DEFVAL_INTERNET_INGEST_USER_AGENT	NBSP_INTERNET_INGEST_USER_AGENT
+
+#define CONFOPT_INTERNET_INGEST_TGFTP_FAMILIES	@counter@
+#define DEFVAL_INTERNET_INGEST_TGFTP_FAMILIES	NBSP_INTERNET_INGEST_TGFTP_FAMILIES
+
+#define CONFOPT_INTERNET_INGEST_TGFTP_TEXT_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_TGFTP_TEXT_ENABLE \
+	NBSP_INTERNET_INGEST_TGFTP_TEXT_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_WEATHER_GOV_ALERTS_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_WEATHER_GOV_ALERTS_ENABLE \
+	NBSP_INTERNET_INGEST_WEATHER_GOV_ALERTS_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_METAR_TGFTP_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_METAR_TGFTP_ENABLE \
+	NBSP_INTERNET_INGEST_METAR_TGFTP_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_GOES_S3_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_GOES_S3_ENABLE	NBSP_INTERNET_INGEST_GOES_S3_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_GOES_STAR_TIFF_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_GOES_STAR_TIFF_ENABLE \
+	NBSP_INTERNET_INGEST_GOES_STAR_TIFF_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_NEXRAD_L2_S3_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_NEXRAD_L2_S3_ENABLE \
+	NBSP_INTERNET_INGEST_NEXRAD_L2_S3_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_NEXRAD_L3_S3_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_NEXRAD_L3_S3_ENABLE \
+	NBSP_INTERNET_INGEST_NEXRAD_L3_S3_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_MRMS_S3_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_MRMS_S3_ENABLE	NBSP_INTERNET_INGEST_MRMS_S3_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_UV_INDEX_NOMADS_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_UV_INDEX_NOMADS_ENABLE \
+	NBSP_INTERNET_INGEST_UV_INDEX_NOMADS_ENABLE
+
+#define CONFOPT_INTERNET_INGEST_EEMWIN_FTP_ENABLE	@counter@
+#define DEFVAL_INTERNET_INGEST_EEMWIN_FTP_ENABLE \
+	NBSP_INTERNET_INGEST_EEMWIN_FTP_ENABLE
+
 #define CONFOPT_PIDFILE			@counter@
 #define DEFVAL_PIDFILE			NBSP_PIDFILE
 
@@ -469,6 +535,53 @@ static struct confoption_st confoptions[] = {
   {"httpd_enable", CONFOPT_HTTPD_ENABLE, TCL_LINK_INT, NULL,
 	DEFVAL_HTTPD_ENABLE},
   {"httpd", CONFOPT_HTTPD, TCL_LINK_STRING, NULL, 0},
+  {"internet_ingest_enable", CONFOPT_INTERNET_INGEST_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_ENABLE},
+  {"internet_ingest_root", CONFOPT_INTERNET_INGEST_ROOT,
+	TCL_LINK_STRING, NULL, 0},
+  {"internet_ingest_statefile", CONFOPT_INTERNET_INGEST_STATEFILE,
+	TCL_LINK_STRING, NULL, 0},
+  {"internet_ingest_fifo", CONFOPT_INTERNET_INGEST_FIFO,
+	TCL_LINK_STRING, NULL, 0},
+  {"internet_ingest_fifo_mode", CONFOPT_INTERNET_INGEST_FIFO_MODE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_FIFO_MODE},
+  {"internet_ingest_poll_interval_secs",
+	CONFOPT_INTERNET_INGEST_POLL_INTERVAL_SECS,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_POLL_INTERVAL_SECS},
+  {"internet_ingest_concurrency", CONFOPT_INTERNET_INGEST_CONCURRENCY,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_CONCURRENCY},
+  {"internet_ingest_user_agent", CONFOPT_INTERNET_INGEST_USER_AGENT,
+	TCL_LINK_STRING, NULL, 0},
+  {"internet_ingest_tgftp_families", CONFOPT_INTERNET_INGEST_TGFTP_FAMILIES,
+	TCL_LINK_STRING, NULL, 0},
+  {"internet_ingest_tgftp_text_enable",
+	CONFOPT_INTERNET_INGEST_TGFTP_TEXT_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_TGFTP_TEXT_ENABLE},
+  {"internet_ingest_weather_gov_alerts_enable",
+	CONFOPT_INTERNET_INGEST_WEATHER_GOV_ALERTS_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_WEATHER_GOV_ALERTS_ENABLE},
+  {"internet_ingest_metar_tgftp_enable",
+	CONFOPT_INTERNET_INGEST_METAR_TGFTP_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_METAR_TGFTP_ENABLE},
+  {"internet_ingest_goes_s3_enable", CONFOPT_INTERNET_INGEST_GOES_S3_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_GOES_S3_ENABLE},
+  {"internet_ingest_goes_star_tiff_enable",
+	CONFOPT_INTERNET_INGEST_GOES_STAR_TIFF_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_GOES_STAR_TIFF_ENABLE},
+  {"internet_ingest_nexrad_l2_s3_enable",
+	CONFOPT_INTERNET_INGEST_NEXRAD_L2_S3_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_NEXRAD_L2_S3_ENABLE},
+  {"internet_ingest_nexrad_l3_s3_enable",
+	CONFOPT_INTERNET_INGEST_NEXRAD_L3_S3_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_NEXRAD_L3_S3_ENABLE},
+  {"internet_ingest_mrms_s3_enable", CONFOPT_INTERNET_INGEST_MRMS_S3_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_MRMS_S3_ENABLE},
+  {"internet_ingest_uv_index_nomads_enable",
+	CONFOPT_INTERNET_INGEST_UV_INDEX_NOMADS_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_UV_INDEX_NOMADS_ENABLE},
+  {"internet_ingest_eemwin_ftp_enable",
+	CONFOPT_INTERNET_INGEST_EEMWIN_FTP_ENABLE,
+	TCL_LINK_INT, NULL, DEFVAL_INTERNET_INGEST_EEMWIN_FTP_ENABLE},
   {"pidfile", CONFOPT_PIDFILE, TCL_LINK_STRING, NULL, 0},
   {"pidfilemode", CONFOPT_PIDFILEMODE, TCL_LINK_INT, NULL,
 	DEFVAL_PIDFILEMODE},
@@ -676,6 +789,44 @@ int configure(void){
   setoptval(&g.netfilter, confoptions, CONFOPT_NETFILTER);
   setoptval(&g.httpd_enable, confoptions, CONFOPT_HTTPD_ENABLE);
   setoptval(&g.httpd, confoptions, CONFOPT_HTTPD);
+  setoptval(&g.internet_ingest_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_ENABLE);
+  setoptval(&g.internet_ingest_root, confoptions,
+	CONFOPT_INTERNET_INGEST_ROOT);
+  setoptval(&g.internet_ingest_statefile, confoptions,
+	CONFOPT_INTERNET_INGEST_STATEFILE);
+  setoptval(&g.internet_ingest_fifo, confoptions,
+	CONFOPT_INTERNET_INGEST_FIFO);
+  setoptval(&g.internet_ingest_fifo_mode, confoptions,
+	CONFOPT_INTERNET_INGEST_FIFO_MODE);
+  setoptval(&g.internet_ingest_poll_interval_secs, confoptions,
+	CONFOPT_INTERNET_INGEST_POLL_INTERVAL_SECS);
+  setoptval(&g.internet_ingest_concurrency, confoptions,
+	CONFOPT_INTERNET_INGEST_CONCURRENCY);
+  setoptval(&g.internet_ingest_user_agent, confoptions,
+	CONFOPT_INTERNET_INGEST_USER_AGENT);
+  setoptval(&g.internet_ingest_tgftp_families, confoptions,
+	CONFOPT_INTERNET_INGEST_TGFTP_FAMILIES);
+  setoptval(&g.internet_ingest_tgftp_text_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_TGFTP_TEXT_ENABLE);
+  setoptval(&g.internet_ingest_weather_gov_alerts_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_WEATHER_GOV_ALERTS_ENABLE);
+  setoptval(&g.internet_ingest_metar_tgftp_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_METAR_TGFTP_ENABLE);
+  setoptval(&g.internet_ingest_goes_s3_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_GOES_S3_ENABLE);
+  setoptval(&g.internet_ingest_goes_star_tiff_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_GOES_STAR_TIFF_ENABLE);
+  setoptval(&g.internet_ingest_nexrad_l2_s3_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_NEXRAD_L2_S3_ENABLE);
+  setoptval(&g.internet_ingest_nexrad_l3_s3_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_NEXRAD_L3_S3_ENABLE);
+  setoptval(&g.internet_ingest_mrms_s3_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_MRMS_S3_ENABLE);
+  setoptval(&g.internet_ingest_uv_index_nomads_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_UV_INDEX_NOMADS_ENABLE);
+  setoptval(&g.internet_ingest_eemwin_ftp_enable, confoptions,
+	CONFOPT_INTERNET_INGEST_EEMWIN_FTP_ENABLE);
   setoptval(&g.pidfile, confoptions, CONFOPT_PIDFILE);
   setoptval(&g.pidfile_mode, confoptions, CONFOPT_PIDFILEMODE);
   setoptval(&g.qstatefifo, confoptions, CONFOPT_QSTATEFIFO);
@@ -862,6 +1013,41 @@ void print_confoptions(void){
   fprintf_str(stdout, fmt, "netfilter", g.netfilter);
   fprintf(stdout, "httpd_enable %d\n", g.httpd_enable); 
   fprintf_str(stdout, fmt, "httpd", g.httpd);
+  fprintf(stdout, "internet_ingest_enable %d\n", g.internet_ingest_enable);
+  fprintf_str(stdout, fmt, "internet_ingest_root", g.internet_ingest_root);
+  fprintf_str(stdout, fmt, "internet_ingest_statefile",
+	g.internet_ingest_statefile);
+  fprintf_str(stdout, fmt, "internet_ingest_fifo", g.internet_ingest_fifo);
+  fprintf(stdout, "internet_ingest_fifo_mode %o\n",
+	g.internet_ingest_fifo_mode);
+  fprintf(stdout, "internet_ingest_poll_interval_secs %d\n",
+	g.internet_ingest_poll_interval_secs);
+  fprintf(stdout, "internet_ingest_concurrency %d\n",
+	g.internet_ingest_concurrency);
+  fprintf_str(stdout, fmt, "internet_ingest_user_agent",
+	g.internet_ingest_user_agent);
+  fprintf_str(stdout, fmt, "internet_ingest_tgftp_families",
+	g.internet_ingest_tgftp_families);
+  fprintf(stdout, "internet_ingest_tgftp_text_enable %d\n",
+	g.internet_ingest_tgftp_text_enable);
+  fprintf(stdout, "internet_ingest_weather_gov_alerts_enable %d\n",
+	g.internet_ingest_weather_gov_alerts_enable);
+  fprintf(stdout, "internet_ingest_metar_tgftp_enable %d\n",
+	g.internet_ingest_metar_tgftp_enable);
+  fprintf(stdout, "internet_ingest_goes_s3_enable %d\n",
+	g.internet_ingest_goes_s3_enable);
+  fprintf(stdout, "internet_ingest_goes_star_tiff_enable %d\n",
+	g.internet_ingest_goes_star_tiff_enable);
+  fprintf(stdout, "internet_ingest_nexrad_l2_s3_enable %d\n",
+	g.internet_ingest_nexrad_l2_s3_enable);
+  fprintf(stdout, "internet_ingest_nexrad_l3_s3_enable %d\n",
+	g.internet_ingest_nexrad_l3_s3_enable);
+  fprintf(stdout, "internet_ingest_mrms_s3_enable %d\n",
+	g.internet_ingest_mrms_s3_enable);
+  fprintf(stdout, "internet_ingest_uv_index_nomads_enable %d\n",
+	g.internet_ingest_uv_index_nomads_enable);
+  fprintf(stdout, "internet_ingest_eemwin_ftp_enable %d\n",
+	g.internet_ingest_eemwin_ftp_enable);
   fprintf_str(stdout, fmt, "pidfile", g.pidfile);
   fprintf(stdout, "pidfilemode %o\n", g.pidfile_mode);
   fprintf_str(stdout, fmt, "qstatefifo", g.qstatefifo);
@@ -1034,6 +1220,42 @@ int validate_configuration(void){
   /* char* netfilter can be NULL or empty */
   VALIDATE_PARAMETER(g.httpd_enable, 0, 1, "httpd_enable");
   VALIDATE_STR(g.httpd, "httpd");
+  VALIDATE_PARAMETER(g.internet_ingest_enable, 0, 1,
+	"internet_ingest_enable");
+  if(g.internet_ingest_enable == 1){
+    VALIDATE_STR(g.internet_ingest_root, "internet_ingest_root");
+    VALIDATE_STR(g.internet_ingest_statefile, "internet_ingest_statefile");
+    VALIDATE_STR(g.internet_ingest_fifo, "internet_ingest_fifo");
+    VALIDATE_PARAM_H(g.internet_ingest_fifo_mode, 07777,
+	"internet_ingest_fifo_mode");
+    VALIDATE_PARAM_L(g.internet_ingest_poll_interval_secs, 1,
+	"internet_ingest_poll_interval_secs");
+    VALIDATE_PARAM_L(g.internet_ingest_concurrency, 1,
+	"internet_ingest_concurrency");
+    VALIDATE_STR(g.internet_ingest_user_agent, "internet_ingest_user_agent");
+    VALIDATE_STR(g.internet_ingest_tgftp_families,
+	"internet_ingest_tgftp_families");
+  }
+  VALIDATE_PARAMETER(g.internet_ingest_tgftp_text_enable, 0, 1,
+	"internet_ingest_tgftp_text_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_weather_gov_alerts_enable, 0, 1,
+	"internet_ingest_weather_gov_alerts_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_metar_tgftp_enable, 0, 1,
+	"internet_ingest_metar_tgftp_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_goes_s3_enable, 0, 1,
+	"internet_ingest_goes_s3_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_goes_star_tiff_enable, 0, 1,
+	"internet_ingest_goes_star_tiff_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_nexrad_l2_s3_enable, 0, 1,
+	"internet_ingest_nexrad_l2_s3_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_nexrad_l3_s3_enable, 0, 1,
+	"internet_ingest_nexrad_l3_s3_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_mrms_s3_enable, 0, 1,
+	"internet_ingest_mrms_s3_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_uv_index_nomads_enable, 0, 1,
+	"internet_ingest_uv_index_nomads_enable");
+  VALIDATE_PARAMETER(g.internet_ingest_eemwin_ftp_enable, 0, 1,
+	"internet_ingest_eemwin_ftp_enable");
   VALIDATE_STR(g.pidfile, "pidfile");
   VALIDATE_STR(g.qstatefifo, "qstatefifo");
   VALIDATE_STR(g.statusfile, "statusfile");

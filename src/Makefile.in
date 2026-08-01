@@ -31,6 +31,8 @@ SOURCES =	main.c access.c appdata.c \
 		slavenbs/framep.c slavenbs/reader.c \
 		slavefp/framep.c slavefp/reader.c \
 		slavein/framep.c slavein/reader.c \
+		internet_ingest/module.c internet_ingest/test_ingest.c \
+		internet_ingest/test_globals.c \
 		httpd.c tclevalfile.c \
 		pfilter.c \
 		oscompat.c
@@ -51,6 +53,7 @@ OBJECTS =	main.o access.o appdata.o \
 		slavenbs/framep.o slavenbs/reader.o \
 		slavefp/framep.o slavefp/reader.o \
 		slavein/framep.o slavein/reader.o \
+		internet_ingest/module.o \
 		httpd.o tclevalfile.o \
 		pfilter.o \
 		oscompat.o
@@ -71,16 +74,23 @@ HEADERS =	config.h const.h common.h defaults.h globals.h \
 		slavenbs/slavenbs.h \
 		slavefp/slavefp.h \
 		slavein/slavein.h \
+		internet_ingest/module.h \
 		httpd.h tclevalfile.h \
 		pfilter.h \
 		oscompat.h
 
 TOOLOBJECTS =	nreadn.o util.o file.o nbs1r.o pack.o stoi.o
 ALLOBJECTS =	nbspmon.o rnbspmon1.o rnbspmon2.o nbspstate.o ${OBJECTS} \
+		internet_ingest/test_ingest.o \
+		internet_ingest/test_globals.o \
+		internet_ingest/module.o \
 		${INOBJECTS}
+
+TEST_OBJECTS =	$(filter-out main.o,$(OBJECTS))
 
 DAEMON =	nbspd
 TOOLS =		nbspmon rnbspmon1 rnbspmon2 nbspstate
+TESTS =		internet_ingest/test_ingest
 
 TARGET =	${DAEMON} ${TOOLS}
 
@@ -104,6 +114,8 @@ LDFLAGS +=	${LIBDIRS} ${LIBS}
 
 all: ${TARGET}
 
+check: ${TESTS}
+
 lib:
 	for dir in ${LIBSUBDIRS}; do \
 	(cd $$dir; ${MAKE}) \
@@ -123,6 +135,12 @@ rnbspmon2: rnbspmon2.o ${TOOLOBJECTS}
 
 nbspstate: nbspstate.o ${TOOLOBJECTS}
 	${CC} -o $@ nbspstate.o ${TOOLOBJECTS} ${LIBDIRS} -lncurses -lconn
+
+internet_ingest/test_ingest: internet_ingest/test_ingest.o ${TEST_OBJECTS} lib
+	${CC} -o $@ internet_ingest/test_ingest.o internet_ingest/test_globals.o ${TEST_OBJECTS} ${LIBOBJECTS} ${LDFLAGS}
+
+internet_ingest/%.o: internet_ingest/%.c ${HEADERS}
+	${CC} ${CFLAGS} -I. -o $@ $<
 
 @SUFFIXRULES@ ${HEADERS}
 	${CC} ${CFLAGS} -o $*.o $< 

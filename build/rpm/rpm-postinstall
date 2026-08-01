@@ -1,7 +1,7 @@
 #
 # nbsp user/group, directories owned by user, and directories owned by root
 #
-user=noaaport
+user=nbspd
 home=/var/noaaport
 #
 userdirs="/var/run/nbsp
@@ -32,6 +32,8 @@ userdirs="/var/run/nbsp
 /var/noaaport/data/grib
 /var/noaaport/data/track
 /var/noaaport/data/weatherscope
+/var/noaaport/www
+/var/noaaport/www/auth
 /var/noaaport/data/inv
 /var/noaaport/data/inv/rst
 /var/noaaport/data/inv/digatmos
@@ -78,7 +80,11 @@ systemddir=/usr/local/lib/systemd/system
 nexraddir=/var/noaaport/data/digatmos/nexrad
 logrotatedir=/etc/logrotate.d
 
-useradd -M -d $home $user > /dev/null 2>&1
+if ! getent group $user >/dev/null 2>&1; then
+    groupadd --system $user > /dev/null 2>&1
+fi
+useradd --system --no-create-home --home-dir $home \
+    --shell /usr/sbin/nologin --gid $user $user > /dev/null 2>&1
 status=$?
 if [ $status -ne 9 -a $status -ne 0 ]
 then
@@ -90,6 +96,11 @@ for d in $userdirs
 do
   [ -e $d ] || install -d -m 755 -o $user -g $user $d
 done
+
+chown -R $user:$user /var/noaaport/nbsp
+chown -R $user:$user /var/noaaport/www
+chown -R $user:$user /var/run/nbsp
+chown -R $user:$user /var/log/nbsp
 
 for d in $rootdirs
 do
@@ -110,8 +121,8 @@ done
 #fi
 
 [ -d $systemddir ] || mkdir -p $systemddir
-install -m 0644 $docdir/nbsp.service-redhat $systemddir/nbsp.service
-systemctl enable nbsp
+install -m 0644 $docdir/nbsp.service-redhat $systemddir/nbspd.service
+systemctl enable nbspd
 
 savedir=`pwd`
 cd $nexraddir

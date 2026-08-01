@@ -38,8 +38,8 @@ int exec_startscript(void){
     return(0);
   
   if(file_exists(s) != 0){
-    log_errx("Start script %s not found.", s);
-    return(1);
+    log_info("Start script %s not found; skipping.", s);
+    return(0);
   }
 
   status = tcl_eval_file(s, NULL);
@@ -56,8 +56,8 @@ int exec_stopscript(void){
     return(0);
   
   if(file_exists(s) != 0){
-    log_errx("Stop script %s not found.", s);
-    return(1);
+    log_info("Stop script %s not found; skipping.", s);
+    return(0);
   }
 
   status = tcl_eval_file(s, NULL);

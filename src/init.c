@@ -115,6 +115,34 @@ void init_globals(void){
   g.netfilter = NBSP_NETFILTER;
   g.httpd_enable = NBSP_HTTPD_ENABLE;
   g.httpd = NBSP_HTTPD;
+  g.internet_ingest_enable = NBSP_INTERNET_INGEST_ENABLE;
+  g.internet_ingest_root = NBSP_INTERNET_INGEST_ROOT;
+  g.internet_ingest_statefile = NBSP_INTERNET_INGEST_STATEFILE;
+  g.internet_ingest_fifo = NBSP_INTERNET_INGEST_FIFO;
+  g.internet_ingest_fifo_mode = NBSP_INTERNET_INGEST_FIFO_MODE;
+  g.internet_ingest_poll_interval_secs =
+    NBSP_INTERNET_INGEST_POLL_INTERVAL_SECS;
+  g.internet_ingest_concurrency = NBSP_INTERNET_INGEST_CONCURRENCY;
+  g.internet_ingest_user_agent = NBSP_INTERNET_INGEST_USER_AGENT;
+  g.internet_ingest_tgftp_families = NBSP_INTERNET_INGEST_TGFTP_FAMILIES;
+  g.internet_ingest_tgftp_text_enable =
+    NBSP_INTERNET_INGEST_TGFTP_TEXT_ENABLE;
+  g.internet_ingest_weather_gov_alerts_enable =
+    NBSP_INTERNET_INGEST_WEATHER_GOV_ALERTS_ENABLE;
+  g.internet_ingest_metar_tgftp_enable =
+    NBSP_INTERNET_INGEST_METAR_TGFTP_ENABLE;
+  g.internet_ingest_goes_s3_enable = NBSP_INTERNET_INGEST_GOES_S3_ENABLE;
+  g.internet_ingest_goes_star_tiff_enable =
+    NBSP_INTERNET_INGEST_GOES_STAR_TIFF_ENABLE;
+  g.internet_ingest_nexrad_l2_s3_enable =
+    NBSP_INTERNET_INGEST_NEXRAD_L2_S3_ENABLE;
+  g.internet_ingest_nexrad_l3_s3_enable =
+    NBSP_INTERNET_INGEST_NEXRAD_L3_S3_ENABLE;
+  g.internet_ingest_mrms_s3_enable = NBSP_INTERNET_INGEST_MRMS_S3_ENABLE;
+  g.internet_ingest_uv_index_nomads_enable =
+    NBSP_INTERNET_INGEST_UV_INDEX_NOMADS_ENABLE;
+  g.internet_ingest_eemwin_ftp_enable =
+    NBSP_INTERNET_INGEST_EEMWIN_FTP_ENABLE;
   g.pidfile = NBSP_PIDFILE;
   g.pidfile_mode = NBSP_PIDFILE_MODE;
   g.qstatefifo = NBSP_QSTATEFIFO;
@@ -269,6 +297,7 @@ void init_globals(void){
 
 void cleanup(void){
 
+  internet_ingest_cleanup();
   kill_httpd_server();
   kill_reader_threads();
   kill_filter_thread();
@@ -344,10 +373,16 @@ int init_lock(void){
   int status = 0;
 
   if(create_pidfile(g.pidfile, g.pidfile_mode) != 0){
-    log_err2("Could not create", g.pidfile);
-    status = 1;
-  }else
+    if(g.option_F == 1){
+      log_info("Could not create %s; continuing without pidfile in -F mode.",
+	       g.pidfile);
+    }else{
+      log_err2("Could not create", g.pidfile);
+      status = 1;
+    }
+  }else{
     g.f_lock = 1;
+  }
 
   return(status);
 }
